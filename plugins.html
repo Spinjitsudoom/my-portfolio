@@ -128,6 +128,13 @@ footer a{color:var(--pg-fg2)}
 .meta{color:var(--pg-fg3);font-size:.8rem}
 .install{background:var(--pg-surface);border:1px solid rgba(91,141,238,.35);border-radius:12px;padding:1rem 1.1rem;margin-top:1.2rem}
 .install b{color:var(--pg-fg)}
+.soon{color:var(--pg-fg3);font-size:.84rem}
+.hero .soon{margin:-1rem auto 1.6rem}
+.install .soon{margin-top:.45rem}
+.sets{list-style:none;padding:0;margin:0}
+.sets li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid var(--pg-border);overflow-wrap:anywhere}
+.sets li:first-child{border-top:0}
+.sets small{color:var(--pg-fg3);font-size:.78rem;flex:none}
 .ver{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;padding:.45rem 0;border-top:1px solid var(--pg-border);color:var(--pg-fg2)}
 .ver:first-of-type{border-top:0}
 .author-box{display:flex;gap:.8rem;align-items:center;background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:12px;padding:.8rem 1rem;margin-top:1rem;flex-wrap:wrap}
@@ -239,6 +246,8 @@ footer a{color:var(--pg-fg2)}
   <div class="tag">Shelf · Plugin store</div>
   <h1>Shelf <span class="grad">Plugins</span></h1>
   <p>New Home rows, lyrics sources, themes and more for your Shelf server. Every plugin here was read and tested before it was listed. Install them from <strong>Admin → Plugins</strong> on your server.</p>
+  <!-- Until Shelf's plugin release ships: delete this line, and set SOON in the script to ''. -->
+  <p class="soon" id="soon">Plugins arrive in the next Shelf update.</p>
   <div class="hero-btns">
     <a class="btn btn-primary" href="#browse"><svg class="pi"><use href="#p-search"/></svg>Browse plugins</a>
     <button class="btn btn-secondary" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Submit a plugin</button>
@@ -289,11 +298,16 @@ footer a{color:var(--pg-fg2)}
 <div id="dr"><div class="scrim" onclick="closeDr()"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Plugin details"></aside></div>
 
 <script>
-// ---- Where the data lives. ?fixtures=1 reads test files instead (tests only). ----
+// ---- Where the data lives. ?fixtures=1 reads test files instead (tests only, and only on this computer). ----
 const STORE_INDEX = 'https://raw.githubusercontent.com/Spinjitsudoom/shelf-plugins/main/index.json';
 const SERVICE = 'https://shelf-plugin-store.spinjitsudoom.workers.dev';
 const STORE_REPO = 'https://github.com/Spinjitsudoom/shelf-plugins';
-const FIXTURES = new URLSearchParams(location.search).get('fixtures');
+// Until Shelf's plugin release ships: the details' install box says so. Set to '' to drop it.
+const SOON = 'Plugins arrive in the next Shelf update.';
+// ?fixtures counts only on localhost, 127.0.0.1 or a file opened from disk; anywhere else it's ignored.
+const fixturesFor = loc => (loc.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(loc.hostname))
+  ? new URLSearchParams(loc.search).get('fixtures') : null;
+const FIXTURES = fixturesFor(location);
 const URLS = (() => {
   const f = FIXTURES;
   const dir = 'tools/plugins-page/fixtures/';
@@ -321,6 +335,7 @@ async function getJson(url) {
 }
 // One bad entry is skipped; the rest still show.
 const str = v => typeof v === 'string' ? v : '';
+const strs = v => Array.isArray(v) ? v.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()) : [];
 function normalize(p) {
   if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !p.id) return null;
   if (!Array.isArray(p.tags) || !p.tags.every(t => typeof t === 'string')) return null;
@@ -328,12 +343,15 @@ function normalize(p) {
   return {
     id: p.id, name: str(p.name) || p.id, author: str(p.author), author_avatar: str(p.author_avatar), official: p.official === true,
     icon: str(p.icon), tags: p.tags.slice(), summary: str(p.summary), what_it_uses: str(p.what_it_uses), homepage: str(p.homepage),
+    settings: strs(p.settings), server_settings: strs(p.server_settings),
     versions: p.versions.map(v => ({ version: v.version, toolkit: str(v.toolkit), published: str(v.published) }))
   };
 }
+// index.json is {"format": 1, "plugins": [...]} (what the store's publish.py writes); a bare list is read too.
 async function loadStore() {
-  const list = await getJson(URLS.index);
-  if (!Array.isArray(list)) throw new Error('index is not a list');
+  const data = await getJson(URLS.index);
+  const list = Array.isArray(data) ? data : data && Array.isArray(data.plugins) ? data.plugins : null;
+  if (!list) throw new Error('index has no list of plugins');
   PLUGINS.length = 0;
   PLUGINS.push(...list.map(normalize).filter(Boolean));
   return PLUGINS;
@@ -431,13 +449,18 @@ function openDetails(id) {
     + (!p.author ? '' : `<div class="author-box">${avatar(p.author, p.author_avatar)}<div><b>${esc(p.author)} ${p.official ? '<span class="off">OFFICIAL</span>' : ''}</b><span class="n">${n} plugin${n > 1 ? 's' : ''} in the store</span></div><a href="#" data-dev="${esc(p.author)}">More by ${esc(p.author)} →</a></div>`)
     + `<p style="margin-top:1rem">${esc(p.summary)}</p>`
     + (tagsOf(p).length ? `<div class="badges" style="margin-top:.8rem">${tagsOf(p).map(t => `<button class="b" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '')
-    + `<div class="install"><p><b>To install:</b> open <b>Admin → Plugins</b> on your Shelf server, find <b>${esc(p.name)}</b> and press <b>Install</b>.</p></div>`
+    + `<div class="install"><p><b>To install:</b> open <b>Admin → Plugins</b> on your Shelf server, find <b>${esc(p.name)}</b> and press <b>Install</b>.</p>${SOON ? `<p class="soon">${esc(SOON)}</p>` : ''}</div>`
     + `<h4>What it uses and sends</h4><p>${esc(p.what_it_uses)}</p>`
+    + `<h4>Settings it asks for</h4>${settingsList(p)}`
     + `<h4>Versions</h4>${vs.map(x => `<div class="ver"><span>v${esc(x.version)} · needs toolkit ${esc(x.toolkit)}</span><span>${esc(dateOf(x.published))}</span></div>`).join('') || '<p>None yet.</p>'}`
     + `<h4>Review</h4><p style="display:flex;gap:.5rem;align-items:center"><svg class="pi" style="color:var(--ok)"><use href="#p-check"/></svg>Code read and tested before listing.</p>`
     + `<p style="margin-top:.4rem"><a href="${STORE_REPO}/tree/main/plugins/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">See the reviewed source on GitHub →</a>${home ? ` · <a href="${esc(home)}" target="_blank" rel="noopener">Plugin homepage ↗</a>` : ''}</p>`;
   $('#dr').className = 'open';
   $('#drawer').scrollTop = 0;
+}
+function settingsList(p) {
+  const rows = p.settings.map(l => [l, 'each person']).concat(p.server_settings.map(l => [l, 'the server, set by the admin']));
+  return rows.length ? `<ul class="sets">${rows.map(([l, who]) => `<li><span>${esc(l)}</span><small>${who}</small></li>`).join('')}</ul>` : '<p>None.</p>';
 }
 function closeDr() { $('#dr').className = ''; }
 
@@ -488,8 +511,8 @@ const TAG_RE = /^[a-z0-9][a-z0-9-]{0,19}$/;
 const STARTER_TAGS = ['home', 'lyrics', 'covers', 'sharing', 'discord', 'last-fm', 'theme', 'playlists', 'autoplay', 'stats'];
 // "Last FM", " Lyrics", "last_fm" -> "last-fm", "lyrics", "last-fm"
 const normTag = t => String(t ?? '').trim().toLowerCase().replace(/[\s_]+/g, '-');
-// Dotfiles, dot-folders (.git, .venv, .DS_Store) and __pycache__ are never sent.
-const isJunk = rel => rel.split('/').some(seg => seg.startsWith('.') || seg === '__pycache__');
+// Dotfiles, dot-folders (.git, .venv, .DS_Store), __pycache__ and compiled Python (.pyc, .pyo) anywhere are never sent.
+const isJunk = rel => rel.split('/').some(seg => seg.startsWith('.') || seg === '__pycache__') || /\.py[co]$/.test(rel);
 // ===== end of the shared rules =====
 
 const F = { user: null, avatar: '', token: null, plugin: null, files: [], tags: [], notes: '', agree: [false, false], known: {}, tagMsg: '', error: '', expired: false, signinError: '', down: false, sending: false, sent: null, left: 0, iconUrl: '', pendingTags: null };
@@ -499,13 +522,87 @@ const SS = {
   del(k) { try { sessionStorage.removeItem(k); } catch { /* ignore */ } }
 };
 
-// plugin.toml: only the plain top-level keys the checks need (everything before the first [table])
-function tomlTop(t) { const i = t.search(/^\s*\[/m); return i < 0 ? t : t.slice(0, i); }
-function tomlStr(t, k) { const m = tomlTop(t).match(new RegExp('^\\s*' + k + '\\s*=\\s*(?:"((?:[^"\\\\]|\\\\.)*)"|\'([^\']*)\')', 'm')); return m ? (m[1] ?? m[2] ?? '').replace(/\\(["\\])/g, '$1') : ''; }
-function tomlList(t, k) {
-  const m = tomlTop(t).match(new RegExp('^\\s*' + k + '\\s*=\\s*\\[([\\s\\S]*?)\\]', 'm'));
-  return m ? [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"|'([^']*)'/g)].map(x => x[1] ?? x[2] ?? '') : [];
+// ---- plugin.toml: the flat keys before the first [table], as store/worker/src/rules.js reads them ----
+const TOML_KEY = /([A-Za-z0-9_.-]+|"[^"\n]*"|'[^'\n]*')[ \t]*=[ \t]*/y;
+const TOML_ESC = { b: '\b', t: '\t', n: '\n', f: '\f', r: '\r', e: '\x1b', '"': '"', '\\': '\\' };
+// A basic string's escapes; in a multi-line one, a backslash at a line's end joins it to the next.
+function tomlUnquote(inner, multiline) {
+  let out = '';
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c !== '\\') { out += c; continue; }
+    let m;
+    if (multiline && (m = /^\\[ \t]*\r?\n[ \t\r\n]*/.exec(inner.slice(i)))) { i += m[0].length - 1; continue; }
+    if (inner[i + 1] in TOML_ESC) { out += TOML_ESC[inner[i + 1]]; i++; continue; }
+    if ((m = /^\\(?:u([0-9A-Fa-f]{4})|U([0-9A-Fa-f]{8}))/.exec(inner.slice(i)))) {
+      const code = parseInt(m[1] ?? m[2], 16);
+      out += code <= 0x10ffff ? String.fromCodePoint(code) : m[0];
+      i += m[0].length - 1; continue;
+    }
+    out += c;
+  }
+  return out;
 }
+// Where the value starting at t[i] ends (strings, arrays and inline tables can span lines).
+function tomlEnd(t, i) {
+  for (const q of ['"""', "'''"]) if (t.startsWith(q, i)) { const j = t.indexOf(q, i + 3); return j < 0 ? t.length : j + 3; }
+  if (t[i] === '"') { for (let j = i + 1; j < t.length && t[j] !== '\n'; j++) { if (t[j] === '\\') j++; else if (t[j] === '"') return j + 1; } return t.length; }
+  if (t[i] === "'") { const j = t.indexOf("'", i + 1); return j < 0 ? t.length : j + 1; }
+  if (t[i] === '[' || t[i] === '{') {
+    let depth = 0;
+    for (let j = i; j < t.length; j++) {
+      const c = t[j];
+      if (c === '"' || c === "'") j = tomlEnd(t, j) - 1;
+      else if (c === '#') while (j + 1 < t.length && t[j + 1] !== '\n') j++;
+      else if (c === '[' || c === '{') depth++;
+      else if ((c === ']' || c === '}') && --depth === 0) return j + 1;
+    }
+    return t.length;
+  }
+  const nl = t.indexOf('\n', i); return nl < 0 ? t.length : nl;
+}
+// A multi-line string drops a line break straight after its opening quotes.
+const firstBreak = s => s.replace(/^\r?\n/, '');
+function tomlValue(raw) {
+  let m;
+  if (raw.length >= 6 && raw.startsWith('"""') && raw.endsWith('"""')) return tomlUnquote(firstBreak(raw.slice(3, -3)), true);
+  if (raw.length >= 6 && raw.startsWith("'''") && raw.endsWith("'''")) return firstBreak(raw.slice(3, -3));
+  if ((m = /^"((?:[^"\\\n]|\\.)*)"$/.exec(raw))) return tomlUnquote(m[1], false);
+  if ((m = /^'([^'\n]*)'$/.exec(raw))) return m[1];
+  if (raw.startsWith('[') && raw.endsWith(']')) {
+    const items = []; let rest = raw.slice(1, -1);
+    for (;;) {
+      rest = rest.replace(/^(?:\s|,|#[^\n]*)+/, '');
+      if (!rest) return items;
+      if ((m = /^"((?:[^"\\\n]|\\.)*)"/.exec(rest))) items.push(tomlUnquote(m[1], false));
+      else if ((m = /^'([^'\n]*)'/.exec(rest))) items.push(m[1]);
+      else return undefined;   // not a list of strings
+      rest = rest.slice(m[0].length);
+    }
+  }
+  return undefined;
+}
+// {key: value} for the top-level keys (the first of each), up to the first [table]
+function tomlRead(t) {
+  t = String(t); const out = {}; let i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (c === ' ' || c === '\t' || c === '\r' || c === '\n') { i++; continue; }
+    if (c === '#') { const nl = t.indexOf('\n', i); i = nl < 0 ? t.length : nl; continue; }
+    if (c === '[') break;
+    TOML_KEY.lastIndex = i;
+    const m = TOML_KEY.exec(t); if (!m) break;
+    const vs = i + m[0].length, ve = tomlEnd(t, vs);
+    let raw = t.slice(vs, ve);
+    if (!/^["'[{]/.test(raw)) raw = raw.replace(/#.*$/, '');
+    const key = m[1].replace(/^["']|["']$/g, '');
+    if (!(key in out)) out[key] = tomlValue(raw.trim());
+    const nl = t.indexOf('\n', ve); i = nl < 0 ? t.length : nl;
+  }
+  return out;
+}
+function tomlStr(t, k) { const v = tomlRead(t)[k]; return typeof v === 'string' ? v : ''; }
+function tomlList(t, k) { const v = tomlRead(t)[k]; return Array.isArray(v) ? v : []; }
 // PNG: signature, then IHDR holds width and height as big-endian numbers
 async function pngSize(file) {
   const b = new Uint8Array(await file.slice(0, 24).arrayBuffer());
@@ -524,8 +621,9 @@ function checks(p) {
     if (ID_RE.test(p.id)) add(p.top === p.id, 'Folder is named ' + p.id, `The folder must be named after the id: rename "${p.top || '(none)'}" to "${p.id}"`);
     add(!!p.name, 'Name: ' + p.name, 'plugin.toml needs name.');
     add(VERSION_RE.test(p.version), 'Version: ' + p.version, p.version ? `The version in plugin.toml should be like 1.2.0 (it's "${p.version.slice(0, 40)}").` : 'plugin.toml needs version.');
-    add(!!p.summary, 'Summary', 'No summary');
-    add(!!p.uses, 'Says what it uses and sends', 'No what_it_uses');
+    // Shelf's checker only notes these for the reviewer, so they don't stop a send.
+    add(!!p.summary.trim(), 'Summary', 'No summary: the store shows it on the card', 'warn');
+    add(!!p.uses.trim(), 'Says what it uses and sends', 'No what_it_uses: the reviewer will ask what it sends', 'warn');
   }
   add(p.hasPy, 'plugin.py found', 'No plugin.py');
   add(p.hasIcon, 'icon.png found', 'No icon.png (a square PNG, at least 256×256)');
@@ -633,7 +731,13 @@ function tagsChanged() {
 function takeSignIn(hash) {
   const h = new URLSearchParams(String(hash || '').replace(/^#/, ''));
   const err = h.get('signin-error');
-  if (err) { F.signinError = err; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ } return 'error'; }
+  if (err) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
+    // Shown only when this tab started a sign-in (it kept a nonce); a link from anywhere else is ignored.
+    if (!SS.get('sf-nonce')) return '';
+    SS.del('sf-nonce');
+    F.signinError = err; return 'error';
+  }
   const token = h.get('session');
   if (!token) return '';
   // Only a sign-in this page started counts: the nonce we kept comes back with the session.

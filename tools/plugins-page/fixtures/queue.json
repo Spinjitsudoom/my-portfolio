@@ -2,7 +2,7 @@
  "items": [
   {
    "number": 14,
-   "url": "https://github.com/shelf-plugin-inbox/shelf-plugins/pull/14",
+   "url": "https://github.com/Spinjitsudoom/shelf-plugins/pull/14",
    "title": "Update Rainy Day Mix to 1.2.0",
    "id": "rainy-day-mix",
    "version": "1.2.0",
@@ -14,7 +14,7 @@
   },
   {
    "number": 13,
-   "url": "https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13",
+   "url": "https://github.com/Spinjitsudoom/shelf-plugins/pull/13",
    "title": "Add Genius Lyrics 0.3.0",
    "id": "genius-lyrics",
    "version": "0.3.0",
@@ -26,7 +26,7 @@
   },
   {
    "number": 12,
-   "url": "https://github.com/shelf-plugin-inbox/shelf-plugins/pull/12",
+   "url": "https://github.com/Spinjitsudoom/shelf-plugins/pull/12",
    "title": "Add Vinyl theme 1.0.0",
    "id": "vinyl",
    "version": "1.0.0",
@@ -38,7 +38,7 @@
   },
   {
    "number": 15,
-   "url": "https://github.com/shelf-plugin-inbox/shelf-plugins/pull/15",
+   "url": "https://github.com/Spinjitsudoom/shelf-plugins/pull/15",
    "title": "Add Tape Hiss 0.1.0",
    "id": "tape-hiss",
    "version": "0.1.0",

@@ -1,0 +1,6 @@
+id = "plugin-bare"
+name = "Fixture Bare"
+version = "1.0.0"
+author = "Test"
+toolkit = ">=1.0, <2"
+tags = ["home"]

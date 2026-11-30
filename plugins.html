@@ -261,7 +261,7 @@ footer a{color:var(--pg-fg2)}
     <p class="sub">Anyone can write a plugin. Each one is reviewed before it's listed, because plugins run on people's servers with the same access as Shelf itself.</p>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Check it</h3><p>Run the same check the store runs. It loads your plugin, runs its tests and flags anything risky.</p><code>python -m shelf.plugins.check my-plugin</code></div>
-      <div class="step"><div class="num">2</div><h3>Send it</h3><p>Sign in with GitHub so it's listed under your name, drop in your plugin's folder and press <strong>Send for review</strong>. It's checked in your browser before it goes.</p><button class="btn btn-primary btn-sm" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Open the submission form</button></div>
+      <div class="step"><div class="num">2</div><h3>Send it</h3><p>Sign in with GitHub so it's listed under your name, drop in your plugin's folder and press <strong>Send for review</strong>. It's checked in your browser before it goes. Up to 300 files, 5 MB, and 24 images or other non-text files.</p><button class="btn btn-primary btn-sm" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Open the submission form</button></div>
       <div class="step"><div class="num">3</div><h3>Review</h3><p>The code is read line by line. You'll get comments on GitHub if anything needs changing. Once approved, it appears here and in Admin → Plugins within minutes.</p><a class="btn btn-secondary btn-sm" href="#queue"><svg class="pi"><use href="#p-clock"/></svg>See the queue</a></div>
     </div>
     <p class="alt-path">Already use Git? You can open a pull request adding <code>plugins/&lt;your-id&gt;/</code> instead. Updating a plugin? Change <code>version</code> and send it again. &nbsp;<a href="https://github.com/Spinjitsudoom/shelf-plugins#readme" target="_blank" rel="noopener">Read the developer guide →</a></p>
@@ -479,7 +479,10 @@ $('#q').addEventListener('input', e => { view.q = e.target.value; drawBrowse(); 
 
 // ---- Submission form ----
 // ===== Same rules as store/worker/src/rules.js and shelf/plugins/manifest.py: keep them in step. =====
-const RULES = { maxFiles: 300, maxBytes: 5 * 1024 * 1024, iconMin: 256, iconMaxBytes: 500 * 1024, maxTags: 5 };
+const RULES = { maxFiles: 300, maxBytes: 5_000_000, iconMin: 256, iconMaxBytes: 500_000, maxTags: 5, maxBinary: 24 };
+const VERSION_RE = /^\d+(\.\d+){0,2}$/;
+// The service's "is it text" test (submit.js asText): valid UTF-8 with no NUL. Anything else counts as an image or other non-text file.
+const isText = bytes => { try { return !new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes).includes('\u0000'); } catch { return false; } };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,62}$/;
 const TAG_RE = /^[a-z0-9][a-z0-9-]{0,19}$/;
 const STARTER_TAGS = ['home', 'lyrics', 'covers', 'sharing', 'discord', 'last-fm', 'theme', 'playlists', 'autoplay', 'stats'];
@@ -517,9 +520,10 @@ function checks(p) {
   const add = (good, yes, no, bad = 'bad') => c.push([good ? 'ok' : bad, good ? yes : no]);
   add(p.hasToml, 'plugin.toml found', 'No plugin.toml in the folder');
   if (p.hasToml) {
-    add(ID_RE.test(p.id), 'Id: ' + p.id, 'Id is missing or not lowercase letters, digits and dashes');
+    add(ID_RE.test(p.id), 'Id: ' + p.id, p.id ? `The id "${p.id.slice(0, 40)}" must be lowercase letters, digits and dashes.` : 'plugin.toml needs id.');
     if (ID_RE.test(p.id)) add(p.top === p.id, 'Folder is named ' + p.id, `The folder must be named after the id: rename "${p.top || '(none)'}" to "${p.id}"`);
-    add(!!p.name && !!p.version, 'Name and version: ' + p.name + ' ' + p.version, 'Name or version is missing');
+    add(!!p.name, 'Name: ' + p.name, 'plugin.toml needs name.');
+    add(VERSION_RE.test(p.version), 'Version: ' + p.version, p.version ? `The version in plugin.toml should be like 1.2.0 (it's "${p.version.slice(0, 40)}").` : 'plugin.toml needs version.');
     add(!!p.summary, 'Summary', 'No summary');
     add(!!p.uses, 'Says what it uses and sends', 'No what_it_uses');
   }
@@ -532,11 +536,12 @@ function checks(p) {
       add(w === h, `Image is ${w}×${h} and square`, `Image must be square (it's ${w}×${h})`);
       if (w === h) add(w >= RULES.iconMin, 'Image is at least 256×256', `Image must be at least 256×256 (it's ${w}×${h})`);
     }
-    add(p.iconBytes <= RULES.iconMaxBytes, 'Image is under 500 KB', `Image must be at most 500 KB (it's ${Math.ceil(p.iconBytes / 1024)} KB)`);
+    add(p.iconBytes <= RULES.iconMaxBytes, 'Image is under 500 KB', `Image must be at most ${RULES.iconMaxBytes / 1000} KB (it's ${Math.ceil(p.iconBytes / 1000)} KB)`);
   }
-  const kb = Math.max(1, Math.round(p.bytes / 1024));
+  const kb = Math.max(1, Math.round(p.bytes / 1000));
   add(p.count <= RULES.maxFiles && p.bytes <= RULES.maxBytes, `${p.count} files, ${kb} KB` + (p.left ? ` (${p.left} hidden or cache files left out)` : ''),
-    `${p.count} files, ${kb} KB: at most ${RULES.maxFiles} files and 5 MB`);
+    p.count > RULES.maxFiles ? `The folder has ${p.count} files: at most ${RULES.maxFiles} can be sent.` : 'The folder is over 5 MB: at most 5 MB can be sent.');
+  if (p.binary > RULES.maxBinary) c.push(['bad', `This plugin has ${p.binary} image or other non-text files; the form takes at most ${RULES.maxBinary}. Send it as a pull request instead.`]);
   add(p.hasTests, 'Has tests', 'No tests/ folder: the reviewer will ask for some', 'warn');
   return c;
 }
@@ -562,6 +567,12 @@ async function readFolder(list) {
     hasToml: !!toml, hasPy: !!at('plugin.py'), hasIcon: !!icon, hasTests: kept.some(e => rel(e).startsWith('tests/')),
     size, iconBytes: icon ? icon.file.size : 0, count: kept.length, left: all.length - kept.length, bytes: kept.reduce((n, e) => n + e.file.size, 0), tomlTags: tomlList(t, 'tags')
   };
+  // images and other non-text files: the service takes at most 24 (only counted when the folder is within the other limits)
+  if (F.plugin.count <= RULES.maxFiles && F.plugin.bytes <= RULES.maxBytes) {
+    let n = 0;
+    for (const e of kept) { try { if (!isText(new Uint8Array(await e.file.arrayBuffer()))) n++; } catch { n++; } }
+    F.plugin.binary = n;
+  } else F.plugin.binary = 0;
   F.error = '';
   const initial = F.pendingTags || F.plugin.tomlTags;
   F.pendingTags = null;
@@ -574,7 +585,7 @@ async function readFolder(list) {
 function addTag(raw) {
   const t = normTag(raw);
   if (!t) return '';
-  if (!TAG_RE.test(t)) { F.tagMsg = `"${t.slice(0, 30)}" can only have lowercase letters, digits and dashes, at most 20 characters`; tagsChanged(); return F.tagMsg; }
+  if (!TAG_RE.test(t)) { F.tagMsg = `Tag '${t.slice(0, 30)}' must be lowercase letters, digits and dashes, at most 20 characters`; tagsChanged(); return F.tagMsg; }
   if (F.tags.includes(t)) { F.tagMsg = ''; tagsChanged(); return ''; }
   if (F.tags.length >= RULES.maxTags) { F.tagMsg = `At most ${RULES.maxTags} tags: remove one to add "${t}"`; tagsChanged(); return F.tagMsg; }
   F.tags.push(t); F.tagMsg = '';
@@ -625,18 +636,30 @@ function takeSignIn(hash) {
   if (err) { F.signinError = err; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ } return 'error'; }
   const token = h.get('session');
   if (!token) return '';
+  // Only a sign-in this page started counts: the nonce we kept comes back with the session.
+  const mine = SS.get('sf-nonce'), got = h.get('nonce');
+  SS.del('sf-nonce');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
+  if (!mine || !got || mine !== got) { F.signinError = "That sign-in link didn't come from this page. Sign in again."; return 'error'; }
   F.token = token; F.user = h.get('login') || '';
   F.avatar = h.get('avatar') || '';
   F.expired = false; F.signinError = '';
   SS.set('sf-session', token); SS.set('sf-login', F.user); SS.set('sf-avatar', F.avatar);
-  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
   return 'ok';
 }
 function loadSession() {
   const t = SS.get('sf-session');
   if (t && !F.token) { F.token = t; F.user = SS.get('sf-login') || ''; F.avatar = SS.get('sf-avatar') || ''; }
 }
-async function signIn() { await saveDraft(); location.href = SERVICE + '/login'; }
+async function signIn() {
+  // The service needs a nonce it hands back with the session; we keep ours in sessionStorage to check it.
+  const a = new Uint8Array(24); crypto.getRandomValues(a);
+  const nonce = btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_');   // 32 characters of A-Za-z0-9_-
+  SS.set('sf-nonce', nonce);
+  if (SS.get('sf-nonce') !== nonce) { F.signinError = 'Signing in needs your browser to allow site storage for this page. Allow it, then reload.'; renderForm(); return; }
+  await saveDraft();
+  location.href = SERVICE + '/login?nonce=' + nonce;
+}
 function signOut() { F.token = null; F.user = null; F.avatar = ''; ['sf-session', 'sf-login', 'sf-avatar'].forEach(SS.del); renderForm(); }
 
 // ---- Keeping the draft across the sign-in redirect ----

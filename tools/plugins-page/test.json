@@ -137,10 +137,10 @@
   "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
  },
  {
-  "js": "(async()=>{(()=>{window.mk=async(dir,names,extra=[])=>{const out=[];const add=(n,blob)=>{const f=new File([blob],n.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:dir+'/'+n});out.push(f)};\nfor(const n of names){const r=await fetch('tools/plugins-page/fixtures/'+dir+'/'+n);add(n,await r.blob())}for(const n of extra)add(n,'x');return out};\nwindow.realFetch=window.fetch;window.mode='ok';window.sent=null;\nwindow.fetch=(u,o)=>{if(String(u).startsWith(SERVICE+'/submit')){window.sent=JSON.parse(o.body);window.sentAuth=o.headers.Authorization;\n return Promise.resolve(window.mode==='401'?new Response(JSON.stringify({error:'Your sign-in ran out'}),{status:401}):window.mode==='409'?new Response(JSON.stringify({error:'Version 1.0.0 of plugin-ok is already published: change version in plugin.toml'}),{status:409}):new Response(JSON.stringify({number:13,url:'https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13',updated:false}),{status:200}))}\n return window.realFetch(u,o)};\nwindow.ok=()=>mk('plugin-ok',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"])})()})()"
+  "js": "(async()=>{await (()=>{window.mk=async(dir,names,extra=[])=>{const out=[];const add=(n,blob)=>{const f=new File([blob],n.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:dir+'/'+n});out.push(f)};\nfor(const n of names){const r=await fetch('tools/plugins-page/fixtures/'+dir+'/'+n);add(n,await r.blob())}for(const n of extra)add(n,'x');return out};\nwindow.realFetch=window.fetch;window.mode='ok';window.sent=null;\nwindow.fetch=(u,o)=>{if(String(u).startsWith(SERVICE+'/submit')){window.sent=JSON.parse(o.body);window.sentAuth=o.headers.Authorization;\n return Promise.resolve(window.mode==='401'?new Response(JSON.stringify({error:'Your sign-in ran out'}),{status:401}):window.mode==='409'?new Response(JSON.stringify({error:'Version 1.0.0 of plugin-ok is already published: change version in plugin.toml'}),{status:409}):new Response(JSON.stringify({number:13,url:'https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13',updated:false}),{status:200}))}\n return window.realFetch(u,o)};\nwindow.ok=()=>mk('plugin-ok',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"])})()})()"
  },
  {
-  "js": "takeSignIn('#session=tok123&login=marlow-dev&avatar=https%3A%2F%2Fgithub.com%2Fmarlow-dev.png')"
+  "js": "(SS.set('sf-nonce','n'.repeat(32)),takeSignIn('#nonce='+'n'.repeat(32)+'&session=tok123&login=marlow-dev&avatar=https%3A%2F%2Fgithub.com%2Fmarlow-dev.png'))"
  },
  {
   "print": "'signed in: '+F.user+' token stored: '+(sessionStorage.getItem('sf-session')==='tok123')+' hash left: ['+location.hash+']'"
@@ -153,8 +153,8 @@
   "print": "'form open: '+document.body.classList.contains('sf-on')+' step1: '+$('#sf .who')?.textContent.trim().slice(0,40)"
  },
  {
-  "js": "(async()=>{readFolder(await ok())})()",
-  "wait": 600
+  "js": "(async()=>{await readFolder(await ok())})()",
+  "wait": 1500
  },
  {
   "print": "'plugin-ok marks: '+[...document.querySelectorAll('#sf .chk .k')].map(k=>k.className.replace('k ','')).join(',')"
@@ -216,8 +216,8 @@
   "shot": "tools/plugins-page/out/p9-tags-1366.png"
  },
  {
-  "js": "(async()=>{readFolder(await mk('plugin-junk',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"].concat(['__pycache__/x.pyc']),['.git/HEAD','.git/config','.DS_Store','.venv/lib/a.py','sub/.hidden/x.py']))})()",
-  "wait": 600
+  "js": "(async()=>{await readFolder(await mk('plugin-junk',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"].concat(['__pycache__/x.pyc']),['.git/HEAD','.git/config','.DS_Store','.venv/lib/a.py','sub/.hidden/x.py']))})()",
+  "wait": 1500
  },
  {
   "print": "'plugin-junk: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).find(t=>/files/.test(t))+' | counted '+F.files.length+' | paths '+F.files.map(f=>f.path).join(',')"
@@ -226,8 +226,8 @@
   "print": "'plugin-junk marks: '+[...document.querySelectorAll('#sf .chk .k')].map(k=>k.className.replace('k ','')).join(',')"
  },
  {
-  "js": "(async()=>{readFolder(await mk('plugin-small',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"]))})()",
-  "wait": 600
+  "js": "(async()=>{await readFolder(await mk('plugin-small',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"]))})()",
+  "wait": 1500
  },
  {
   "print": "'small icon line: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).filter(t=>/256|icon/.test(t)).join(' || ')"
@@ -236,22 +236,22 @@
   "print": "'small icon send disabled: '+$('#send').disabled+' / '+$('.sf-foot .why').textContent+' / preview: '+!!document.querySelector('#sf .prev .card')"
  },
  {
-  "js": "(async()=>{readFolder((await ok()).map(f=>{const g=new File([f],f.name);Object.defineProperty(g,'webkitRelativePath',{value:'wrong-name/'+f.webkitRelativePath.split('/').slice(1).join('/')});return g}))})()",
-  "wait": 600
+  "js": "(async()=>{await readFolder((await ok()).map(f=>{const g=new File([f],f.name);Object.defineProperty(g,'webkitRelativePath',{value:'wrong-name/'+f.webkitRelativePath.split('/').slice(1).join('/')});return g}))})()",
+  "wait": 1500
  },
  {
   "print": "'wrong folder: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).find(t=>/folder/i.test(t))"
  },
  {
-  "js": "(async()=>{readFolder(await ok())})()",
-  "wait": 600
+  "js": "(async()=>{await readFolder(await ok())})()",
+  "wait": 1500
  },
  {
   "js": "(()=>{['#t1','#t2'].forEach(q=>{if(!$(q).checked)$(q).click()});$('#notes').value='Try the Home row.';$('#notes').dispatchEvent(new Event('input',{bubbles:true}));addTag('extra');window.mode='401'})()",
   "wait": 100
  },
  {
-  "js": "sendSubmission()",
+  "js": "(async()=>{await sendSubmission()})()",
   "wait": 600
  },
  {
@@ -270,7 +270,7 @@
   "print": "'wiped in memory: plugin='+F.plugin+' tags='+JSON.stringify(F.tags)+' notes=['+F.notes+']'"
  },
  {
-  "js": "resumeAfterSignIn('#session=tok456&login=marlow-dev&avatar=')",
+  "js": "(async()=>{await (SS.set('sf-nonce','n'.repeat(32)),resumeAfterSignIn('#nonce='+'n'.repeat(32)+'&session=tok456&login=marlow-dev&avatar='))})()",
   "wait": 900
  },
  {
@@ -283,7 +283,7 @@
   "js": "window.mode='409'"
  },
  {
-  "js": "sendSubmission()",
+  "js": "(async()=>{await sendSubmission()})()",
   "wait": 600
  },
  {
@@ -293,7 +293,7 @@
   "js": "window.mode='ok'"
  },
  {
-  "js": "sendSubmission()",
+  "js": "(async()=>{await sendSubmission()})()",
   "wait": 800
  },
  {
@@ -326,18 +326,18 @@
   "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
  },
  {
-  "js": "(async()=>{(()=>{window.mk=async(dir,names,extra=[])=>{const out=[];const add=(n,blob)=>{const f=new File([blob],n.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:dir+'/'+n});out.push(f)};\nfor(const n of names){const r=await fetch('tools/plugins-page/fixtures/'+dir+'/'+n);add(n,await r.blob())}for(const n of extra)add(n,'x');return out};\nwindow.realFetch=window.fetch;window.mode='ok';window.sent=null;\nwindow.fetch=(u,o)=>{if(String(u).startsWith(SERVICE+'/submit')){window.sent=JSON.parse(o.body);window.sentAuth=o.headers.Authorization;\n return Promise.resolve(window.mode==='401'?new Response(JSON.stringify({error:'Your sign-in ran out'}),{status:401}):window.mode==='409'?new Response(JSON.stringify({error:'Version 1.0.0 of plugin-ok is already published: change version in plugin.toml'}),{status:409}):new Response(JSON.stringify({number:13,url:'https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13',updated:false}),{status:200}))}\n return window.realFetch(u,o)};\nwindow.ok=()=>mk('plugin-ok',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"])})()})()"
+  "js": "(async()=>{await (()=>{window.mk=async(dir,names,extra=[])=>{const out=[];const add=(n,blob)=>{const f=new File([blob],n.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:dir+'/'+n});out.push(f)};\nfor(const n of names){const r=await fetch('tools/plugins-page/fixtures/'+dir+'/'+n);add(n,await r.blob())}for(const n of extra)add(n,'x');return out};\nwindow.realFetch=window.fetch;window.mode='ok';window.sent=null;\nwindow.fetch=(u,o)=>{if(String(u).startsWith(SERVICE+'/submit')){window.sent=JSON.parse(o.body);window.sentAuth=o.headers.Authorization;\n return Promise.resolve(window.mode==='401'?new Response(JSON.stringify({error:'Your sign-in ran out'}),{status:401}):window.mode==='409'?new Response(JSON.stringify({error:'Version 1.0.0 of plugin-ok is already published: change version in plugin.toml'}),{status:409}):new Response(JSON.stringify({number:13,url:'https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13',updated:false}),{status:200}))}\n return window.realFetch(u,o)};\nwindow.ok=()=>mk('plugin-ok',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"])})()})()"
  },
  {
-  "js": "takeSignIn('#session=tok1&login=marlow-dev&avatar=')"
+  "js": "(SS.set('sf-nonce','n'.repeat(32)),takeSignIn('#nonce='+'n'.repeat(32)+'&session=tok1&login=marlow-dev&avatar='))"
  },
  {
   "js": "openForm()",
   "wait": 300
  },
  {
-  "js": "(async()=>{readFolder(await ok())})()",
-  "wait": 600
+  "js": "(async()=>{await readFolder(await ok())})()",
+  "wait": 1500
  },
  {
   "js": "(()=>{['#t1','#t2'].forEach(q=>{if(!$(q).checked)$(q).click()})})()",
@@ -370,7 +370,7 @@
   "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
  },
  {
-  "js": "takeSignIn('#session=t&login=marlow-dev&avatar=')"
+  "js": "(SS.set('sf-nonce','n'.repeat(32)),takeSignIn('#nonce='+'n'.repeat(32)+'&session=t&login=marlow-dev&avatar='))"
  },
  {
   "js": "openForm()",
@@ -387,13 +387,68 @@
   "js": "(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked')}})})()"
  },
  {
-  "js": "takeSignIn('#session=t&login=marlow-dev&avatar=')"
- },
- {
   "js": "openForm()",
   "wait": 300
  },
  {
-  "print": "'no sessionStorage: user='+F.user+' form open='+document.body.classList.contains('sf-on')"
+  "js": "signIn()",
+  "wait": 200
+ },
+ {
+  "print": "'no sessionStorage: signIn blocked message: '+F.signinError+' | form open='+document.body.classList.contains('sf-on')+' | location unchanged: '+(location.pathname.endsWith('plugins.html'))"
+ },
+ {
+  "size": [
+   1366,
+   900
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=1",
+  "wait": 1000
+ },
+ {
+  "js": "(()=>{window.nn='n'.repeat(32);SS.del('sf-session');SS.del('sf-login');F.user=null;F.token=null;SS.set('sf-nonce',nn);takeSignIn('#nonce=WRONGWRONGWRONGWRONGWRONGWRONG12&session=evil&login=victim&avatar=')})()"
+ },
+ {
+  "print": "'wrong nonce: user='+F.user+' token='+F.token+' stored session='+sessionStorage.getItem('sf-session')+' msg='+F.signinError+' nonce kept='+sessionStorage.getItem('sf-nonce')"
+ },
+ {
+  "js": "(()=>{SS.set('sf-nonce',nn);takeSignIn('#session=evil&login=victim&avatar=')})()"
+ },
+ {
+  "print": "'missing nonce: user='+F.user+' token='+F.token+' msg='+F.signinError"
+ },
+ {
+  "js": "(()=>{SS.del('sf-nonce');takeSignIn('#nonce='+nn+'&session=evil&login=victim&avatar=')})()"
+ },
+ {
+  "print": "'no stored nonce: user='+F.user+' token='+F.token"
+ },
+ {
+  "js": "(()=>{SS.set('sf-nonce',nn);takeSignIn('#nonce='+nn+'&session=good&login=marlow-dev&avatar=')})()"
+ },
+ {
+  "print": "'matching nonce: user='+F.user+' token='+F.token+' nonce cleared='+(sessionStorage.getItem('sf-nonce')===null)+' hash=['+location.hash+']'"
+ },
+ {
+  "js": "(()=>{resetForm();SS.del('sf-session');window.__nonceUrl=null;const o=Object.getOwnPropertyDescriptor(Location.prototype,'href');})()"
+ },
+ {
+  "js": "(()=>{window.mk2=async(n)=>{const out=[];const add=(nm,blob)=>{const f=new File([blob],nm.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:'plugin-ok/'+nm});out.push(f)};for(const nm of ['plugin.toml','plugin.py','icon.png','tests/test_it.py']){add(nm,await (await fetch('tools/plugins-page/fixtures/plugin-ok/'+nm)).blob())}for(let i=0;i<n;i++)add('img/'+i+'.bin',new Uint8Array([0xff,0xfe,0x00,i]));return out}})()"
+ },
+ {
+  "js": "(async()=>{await readFolder(await mk2(23))})()",
+  "wait": 1500
+ },
+ {
+  "print": "'23+icon binary files: binary='+F.plugin.binary+' lines='+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).filter(t=>/non-text/.test(t)).join('|')"
+ },
+ {
+  "js": "(async()=>{await readFolder(await mk2(24))})()",
+  "wait": 1500
+ },
+ {
+  "print": "'24+icon binary files: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).filter(t=>/non-text/.test(t)).join('|')+' | Fix msg shown: '+/Fix/.test(document.querySelector('.linkbtn').textContent)"
  }
 ]

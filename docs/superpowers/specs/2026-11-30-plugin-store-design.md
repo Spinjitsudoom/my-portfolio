@@ -77,7 +77,7 @@ image to identify it**.
 | Submission service | Cloudflare Worker; code in `shelf-plugins/worker/` | GitHub sign-in, receives the form, opens/updates the pull request, serves the queue |
 | GitHub App "Shelf Plugin Store" | the owner's GitHub account | Sign-in for developers (identity only), and the bot that opens pull requests |
 | Store repository | `Spinjitsudoom/shelf-plugins` (seed in `shelf/store/`) | Reviewed sources, check on pull requests, publish on merge, `index.json`, zips, images |
-| Inbox repository | `Spinjitsudoom/shelf-plugins-inbox`, a fork of the store | Holds submission branches, so submission pull requests come from a fork |
+| Inbox repository | `shelf-plugin-inbox/shelf-plugins`, a fork of the store in a free GitHub organisation the owner creates (GitHub doesn't let an account fork its own repository) | Holds submission branches, so submission pull requests come from a fork |
 | Shelf | `shelf` repository | Plugin rules (image, tags), checker, guide, examples |
 
 ### Sign-in
@@ -101,7 +101,7 @@ ticked statements. The service:
    below). Others get "This plugin id belongs to someone else."
 3. Turns away a version already published, and limits each account to 3 open submissions.
 4. With the app's bot identity, writes the files as one commit on a branch
-   `<login>/<id>-<version>` in the inbox repository, then opens a pull request into the store
+   `<login>/<id>-<version>` in the inbox fork, then opens a pull request into the store
    titled "Add <name> <version>" or "Update <name> to <version>", or, if that developer
    already has an open one for the same id, **updates it** (so "send again" after a requested
    change lands in the same review). The body @mentions the developer (so GitHub emails them
@@ -184,8 +184,9 @@ As in mockup v3 (kept at
 These need the owner's own logins, so they're done by the owner, with a step-by-step script:
 
 1. Create a free Cloudflare account.
-2. Create the GitHub App (one click, from a prepared app manifest) and install it on
-   `shelf-plugins` and `shelf-plugins-inbox`.
+2. Create a free GitHub organisation for the inbox (`shelf-plugin-inbox`, or another free
+   name). Create the GitHub App (one click, from a prepared app manifest) and install it on
+   the store and the inbox fork only.
 3. Put the app's id, private key, client secret and a session key into the Worker's secrets.
 
 Claude creates the two repositories (with the owner's go-ahead at that step), deploys the

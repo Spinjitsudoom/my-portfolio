@@ -95,6 +95,19 @@ button.b:hover{color:var(--pg-fg);border-color:rgba(91,141,238,.5)}
 .ver-s{color:var(--pg-fg3);font-size:.78rem}
 .filter-note{display:none;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem;font-size:.88rem;color:var(--pg-fg2)}
 .filter-note button{background:var(--pg-surface2);border:1px solid var(--pg-border2);color:var(--pg-fg2);border-radius:6px;padding:.1rem .5rem;cursor:pointer;font:inherit;font-size:.8rem}
+/* the starter template: pinned first, the only card with a download */
+.card.tpl{border:1px dashed rgba(91,141,238,.5);background:linear-gradient(160deg,rgba(91,141,238,.1),rgba(124,111,247,.03)),var(--pg-surface)}
+.b.tplb{color:#cfe0ff;background:rgba(91,141,238,.14);border-color:rgba(91,141,238,.4)}
+.tpl-foot{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;border-top:1px solid var(--pg-border);padding-top:.8rem;margin-top:auto}
+.tpl-foot small{color:var(--pg-fg3);font-size:.8rem;flex:1;min-width:150px}
+.install .btn{margin-top:.75rem}
+.files{list-style:none;padding:0;margin:0}
+.files li{display:grid;grid-template-columns:9rem 1fr;gap:.9rem;align-items:start;padding:.45rem 0;border-top:1px solid var(--pg-border);font-size:.88rem}
+.files li:first-child{border-top:0}
+.files code{color:var(--pg-fg);justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.howto{color:var(--pg-fg2);font-size:.92rem;padding-left:1.2rem}
+.howto li{margin:.4rem 0}
+.howto code{overflow-wrap:anywhere}
 /* sections */
 section{padding:4.5rem 0}
 .alt{background:var(--pg-bg2);border-top:1px solid var(--pg-border);border-bottom:1px solid var(--pg-border)}
@@ -227,7 +240,8 @@ footer a{color:var(--pg-fg2)}
   <symbol id="p-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></g></symbol>
   <symbol id="p-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
   <symbol id="p-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
-  <symbol id="p-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+  <symbol id="p-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></g></symbol>
+  <symbol id="p-close"viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
 </svg>
 
 <nav>
@@ -283,7 +297,7 @@ footer a{color:var(--pg-fg2)}
       <div class="step"><div class="num">2</div><h3>Send it</h3><p>Sign in with GitHub so it's listed under your name, drop in your plugin's folder and press <strong>Send for review</strong>. It's checked in your browser before it goes. Up to 300 files, 5 MB, and 24 images or other non-text files.</p><button class="btn btn-primary btn-sm" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Open the submission form</button></div>
       <div class="step"><div class="num">3</div><h3>Review</h3><p>The code is read line by line. You'll get comments on GitHub if anything needs changing. Once approved, it appears here and in Admin → Plugins within minutes.</p><a class="btn btn-secondary btn-sm" href="#queue"><svg class="pi"><use href="#p-clock"/></svg>See the queue</a></div>
     </div>
-    <p class="alt-path">Already use Git? You can open a pull request adding <code>plugins/&lt;your-id&gt;/</code> instead. Updating a plugin? Change <code>version</code> and send it again. &nbsp;<a href="https://github.com/Spinjitsudoom/shelf-plugins#readme" target="_blank" rel="noopener">Read the developer guide →</a></p>
+    <p class="alt-path">Already use Git? You can open a pull request adding <code>plugins/&lt;your-id&gt;/</code> instead. Updating a plugin? Change <code>version</code> and send it again. Starting from scratch? <a href="#" data-tpl-open="1">Begin with the plugin template</a>. &nbsp;<a href="https://github.com/Spinjitsudoom/shelf/blob/main/docs/plugins/guide.md" target="_blank" rel="noopener">Read the developer guide →</a></p>
     <div class="rules"><h4>What gets a plugin turned down</h4><ul><li>Minified or obfuscated code, or code that downloads more code</li><li>Sending anything anywhere it doesn't say it does</li><li>Mining, ads, tracking, or harm to the server or its people</li><li>Reaching into Shelf's insides when the toolkit can do it</li></ul></div>
   </div>
 </section>
@@ -405,6 +419,49 @@ function dateOf(iso) {
 }
 const tagsOf = p => Array.isArray(p.tags) ? p.tags : [];
 
+// ---- The starter template ----
+// Pinned first in the grid, and the only plugin here with a download: store plugins install from
+// Admin → Plugins, so every install is the reviewed code. The files are a copy of Shelf's
+// plugins/template/my-plugin; tools/plugin-template/make.py builds the zip and the icon.
+const TEMPLATE = {
+  name: 'Plugin template', version: '0.1.0', id: 'my-plugin', toolkit: '>=1.0, <2',
+  zip: 'plugin-template/shelf-plugin-template.zip', icon: 'plugin-template/icon.png',
+  summary: 'A small working plugin to build yours from: a Home row of your most played songs this week, a "Come back to this" song menu entry and a page listing those songs, with a setting and a test.',
+  files: [
+    ['plugin.toml', 'Its id, name, version, tags, summary, what it uses, and its settings.'],
+    ['plugin.py', 'The code: the Home row, the menu entry and the route the page calls.'],
+    ['icon.png', 'The image the store shows. Square, at least 256×256.'],
+    ['pages/index.html', 'Its own page, opened from Settings → Plugins.'],
+    ['tests/', 'Tests the store runs before your plugin is reviewed.'],
+    ['README.md', 'These steps, for when the page isn\'t open.']
+  ]
+};
+const tplShown = () => !view.tag && !view.dev
+  && [TEMPLATE.name, TEMPLATE.summary, 'starter template developer download'].join(' ').toLowerCase().includes(view.q.toLowerCase());
+const tplIcon = size => `<img class="p-img" src="${TEMPLATE.icon}" alt=""${size ? ` style="width:${size}px;height:${size}px;border-radius:${Math.round(size * .21)}px"` : ''}>`;
+const tplDownload = cls => `<a class="btn btn-primary ${cls || ''}" href="${TEMPLATE.zip}" download data-dl="1"><svg class="pi"><use href="#p-download"/></svg>Download .zip</a>`;
+function templateCard() {
+  return `<div class="card tpl" tabindex="0" role="button" data-tpl="1"><div class="card-top">${tplIcon()}<div><h3>${esc(TEMPLATE.name)}</h3><div class="by"><span>Starting point for developers</span></div><div class="ver-s">v${TEMPLATE.version}</div></div></div>`
+    + `<p>${esc(TEMPLATE.summary)}</p><div class="badges"><span class="b tplb">Template</span><span class="b">For developers</span></div>`
+    + `<div class="tpl-foot">${tplDownload('btn-sm')}<small>Not for installing: unzip it and make it your own.</small></div></div>`;
+}
+function openTemplate() {
+  $('#drawer').innerHTML = `<button class="x" data-close="1" aria-label="Close"><svg class="pi"><use href="#p-close"/></svg></button>${tplIcon(96)}<h2>${esc(TEMPLATE.name)}</h2>`
+    + `<div class="meta">v${TEMPLATE.version} · <code>${TEMPLATE.id}</code> · for toolkit ${esc(TEMPLATE.toolkit)}</div>`
+    + `<p style="margin-top:1rem">${esc(TEMPLATE.summary)}</p>`
+    + `<div class="install"><p><b>For developers.</b> This is the starting point for a plugin of your own, not one to install. Unzip it, change it, then send it to the store.</p>${tplDownload()}</div>`
+    + `<h4>What's inside</h4><ul class="files">${TEMPLATE.files.map(([f, d]) => `<li><code>${esc(f)}</code><span>${esc(d)}</span></li>`).join('')}</ul>`
+    + `<h4>Make it yours</h4><ol class="howto">`
+    + `<li>Unzip it into the <code>plugins-dev</code> folder in your Shelf data folder, and turn on <b>Admin → Plugins → Developer mode</b>. Shelf reloads it whenever you save a file.</li>`
+    + `<li>Rename the folder and the <code>id</code> in <code>plugin.toml</code> together, then change its name, author, summary, tags and icon.</li>`
+    + `<li>Run its tests with <code>python -m pytest tests</code>, and check it the way the store will with <code>python -m shelf.plugins.check .</code></li>`
+    + `<li>Send it for review with the <a href="#submit" data-close="1">submission form</a>.</li></ol>`
+    + (SOON ? `<p class="soon" style="margin-top:.6rem">${esc(SOON)}</p>` : '')
+    + `<p style="margin-top:1.2rem"><a href="https://github.com/Spinjitsudoom/shelf/blob/main/docs/plugins/guide.md" target="_blank" rel="noopener">Read the developer guide →</a></p>`;
+  $('#dr').className = 'open';
+  $('#drawer').scrollTop = 0;
+}
+
 // ---- Browse ----
 function allTags() {
   const n = {};
@@ -433,17 +490,18 @@ function drawBrowse() {
   fn.style.display = view.dev ? 'flex' : 'none';
   if (view.dev) fn.innerHTML = `Plugins by ${avatar(view.dev, (PLUGINS.find(p => p.author === view.dev) || {}).author_avatar)} <b>${esc(view.dev)}</b> <button data-clear="1">Show all</button>`;
   $('#count').textContent = L.length + (L.length === 1 ? ' plugin' : ' plugins');
-  $('#grid').innerHTML = L.map(p => {
+  const filtered = view.q || view.tag || view.dev;
+  $('#grid').innerHTML = (tplShown() ? templateCard() : '') + (L.map(p => {
     const v = latest(p);
     return `<div class="card" tabindex="0" role="button" data-id="${esc(p.id)}"><div class="card-top">${icon(p)}<div><h3>${esc(p.name)}</h3><div class="by">${byline(p)}</div><div class="ver-s">${v ? 'v' + esc(v.version) : ''}</div></div></div>`
       + `<p>${esc(p.summary)}</p><div class="badges"><span class="b ok">✓ Reviewed</span>${tagsOf(p).map(t => `<button class="b" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`
       + `<div class="uses"><svg class="pi"><use href="#p-eye"/></svg><span>${esc(p.what_it_uses)}</span></div></div>`;
-  }).join('') || '<div class="msg">No plugins match.</div>';
+  }).join('') || `<div class="msg">${filtered ? 'No plugins match.' : 'No plugins have been approved yet.'}</div>`);
 }
 function showStoreDown() {
   $('#chips').innerHTML = '';
   $('#count').textContent = '';
-  $('#grid').innerHTML = `<div class="msg">The store can't be reached right now. Try again in a little while.</div>`;
+  $('#grid').innerHTML = (tplShown() ? templateCard() : '') + `<div class="msg">The store can't be reached right now. Try again in a little while.</div>`;
 }
 function setTag(t) { view.tag = t || null; drawBrowse(); }
 function byDev(u) { view.dev = u; closeDr(); drawBrowse(); $('#browse').scrollIntoView({ behavior: 'smooth' }); }
@@ -496,17 +554,19 @@ async function loadQueue() {
 // ---- Events ----
 document.addEventListener('click', e => {
   const t = e.target;
+  if (t.closest('[data-dl]')) return; // the template's download: let the browser save it
+  const tplOpen = t.closest('[data-tpl-open]'); if (tplOpen) { e.preventDefault(); openTemplate(); return; }
   const dev = t.closest('[data-dev]'); if (dev) { e.preventDefault(); e.stopPropagation(); byDev(dev.dataset.dev); return; }
   const tag = t.closest('[data-tag]'); if (tag) { e.stopPropagation(); closeDr(); setTag(tag.dataset.tag); $('#browse').scrollIntoView({ behavior: 'smooth' }); return; }
   const chip = t.closest('.chip');
   if (chip) { if (chip.dataset.more) { view.more = !view.more; drawBrowse(); } else setTag(chip.dataset.t); return; }
   if (t.closest('[data-clear]')) { view.dev = null; drawBrowse(); return; }
   if (t.closest('[data-close]')) { closeDr(); return; }
-  const card = t.closest('.card'); if (card) openDetails(card.dataset.id);
+  const card = t.closest('.card'); if (card) { if (card.dataset.tpl) openTemplate(); else openDetails(card.dataset.id); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDr();
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')) { e.preventDefault(); openDetails(e.target.dataset.id); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')) { e.preventDefault(); if (e.target.dataset.tpl) openTemplate(); else openDetails(e.target.dataset.id); }
 });
 $('#q').addEventListener('input', e => { view.q = e.target.value; drawBrowse(); });
 

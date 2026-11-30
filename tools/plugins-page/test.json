@@ -13,7 +13,48 @@
   "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
  },
  {
-  "print": "'cards: '+document.querySelectorAll('#grid .card').length"
+  "print": "'cards: '+document.querySelectorAll('#grid .card:not(.tpl)').length"
+ },
+ {
+  "print": "'template: first='+document.querySelector('#grid .card').classList.contains('tpl')+' | downloads in grid: '+document.querySelectorAll('#grid [download]').length+' (on template: '+document.querySelectorAll('#grid .tpl [download]').length+') | href '+document.querySelector('#grid [download]').getAttribute('href')"
+ },
+ {
+  "print": "fetch(TEMPLATE.zip).then(r=>r.arrayBuffer().then(b=>'zip: '+r.status+' '+b.byteLength+' bytes, starts PK: '+(new Uint8Array(b)[0]===80&&new Uint8Array(b)[1]===75))).then(z=>fetch(TEMPLATE.icon).then(r=>z+' | icon: '+r.status))"
+ },
+ {
+  "js": "(()=>{document.querySelector('#grid .tpl [download]').addEventListener('click',e=>e.preventDefault(),{once:true});document.querySelector('#grid .tpl [download]').click()})()",
+  "wait": 200
+ },
+ {
+  "print": "'download click opens drawer: '+(document.querySelector('#dr').className==='open')"
+ },
+ {
+  "js": "(()=>{document.querySelector('#grid .tpl h3').click()})()",
+  "wait": 400
+ },
+ {
+  "print": "'template drawer: '+$('#drawer h2').textContent+' | download: '+$('#drawer [download]')?.getAttribute('href')+' | files: '+[...document.querySelectorAll('#drawer .files code')].map(c=>c.textContent).join(',')+' | steps: '+document.querySelectorAll('#drawer .howto li').length"
+ },
+ {
+  "shot": "tools/plugins-page/out/p10-template-1366.png"
+ },
+ {
+  "js": "(()=>{closeDr();document.getElementById('q').value='zzz';document.getElementById('q').dispatchEvent(new Event('input'))})()",
+  "wait": 200
+ },
+ {
+  "print": "'search zzz: template shown='+!!$('#grid .tpl')+' msg='+$('#grid .msg')?.textContent"
+ },
+ {
+  "js": "(()=>{const q=document.getElementById('q');q.value='template';q.dispatchEvent(new Event('input'))})()",
+  "wait": 200
+ },
+ {
+  "print": "'search template: template shown='+!!$('#grid .tpl')+' store cards='+document.querySelectorAll('#grid .card:not(.tpl)').length"
+ },
+ {
+  "js": "(()=>{const q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input'))})()",
+  "wait": 200
  },
  {
   "print": "'chips: '+[...document.querySelectorAll('#chips .chip')].map(c=>c.textContent.trim()).join(' | ')"
@@ -26,21 +67,27 @@
   "wait": 200
  },
  {
-  "print": "'after sharing: '+document.querySelectorAll('#grid .card').length"
+  "print": "'after sharing: '+document.querySelectorAll('#grid .card:not(.tpl)').length"
+ },
+ {
+  "print": "'template with a tag chosen: '+!!$('#grid .tpl')"
  },
  {
   "js": "(()=>{document.querySelector(\"#chips .chip[data-t=\\\"\\\"]\").click();document.querySelector(\"#grid .by a[data-dev=\\\"marlow-dev\\\"]\").click()})()",
   "wait": 300
  },
  {
-  "print": "'after marlow-dev: '+document.querySelectorAll('#grid .card').length"
+  "print": "'after marlow-dev: '+document.querySelectorAll('#grid .card:not(.tpl)').length"
  },
  {
-  "js": "(()=>{document.querySelector('#fnote button').click();document.querySelector('#grid .card').click()})()",
+  "js": "(()=>{document.querySelector('#fnote button').click();document.querySelector('#grid .card:not(.tpl)').click()})()",
   "wait": 400
  },
  {
   "print": "'details: '+document.querySelector('#dr.open #drawer h2')?.textContent"
+ },
+ {
+  "print": "'store plugin drawer downloads: '+document.querySelectorAll('#drawer [download],#drawer a[href$=\".zip\"]').length"
  },
  {
   "print": "'drawer left/width: '+Math.round($('#drawer').getBoundingClientRect().left)+'/'+Math.round($('#drawer').getBoundingClientRect().width)+' of '+innerWidth"
@@ -85,6 +132,17 @@
   "print": "'queue: '+[...document.querySelectorAll('#qrows .st')].map(s=>s.textContent).join(', ')"
  },
  {
+  "js": "(()=>{document.querySelector('[data-tpl-open]').click()})()",
+  "wait": 400
+ },
+ {
+  "print": "'submit-section link opens: '+$('#dr.open #drawer h2')?.textContent"
+ },
+ {
+  "js": "closeDr()",
+  "wait": 200
+ },
+ {
   "js": "(()=>{window.scrollTo(0,0)})()",
   "wait": 200
  },
@@ -110,7 +168,7 @@
   "print": "'mobile scrollWidth==innerWidth: '+(document.documentElement.scrollWidth===innerWidth)+' ('+document.documentElement.scrollWidth+'/'+innerWidth+')'"
  },
  {
-  "js": "(()=>{document.querySelector('#grid .card').click()})()",
+  "js": "(()=>{document.querySelector('#grid .card:not(.tpl)').click()})()",
   "wait": 400
  },
  {
@@ -118,6 +176,20 @@
  },
  {
   "shot": "tools/plugins-page/out/p8-details-390.png"
+ },
+ {
+  "js": "openTemplate()",
+  "wait": 400
+ },
+ {
+  "print": "'mobile template drawer fits: '+(document.documentElement.scrollWidth===innerWidth)+' drawer '+($('#drawer').scrollWidth<=$('#drawer').clientWidth)"
+ },
+ {
+  "shot": "tools/plugins-page/out/p10-template-390.png"
+ },
+ {
+  "js": "closeDr()",
+  "wait": 200
  },
  {
   "js": "(()=>{closeDr()})()",
@@ -138,7 +210,7 @@
   "wait": 1500
  },
  {
-  "print": "'down browse: '+document.querySelector('#grid').textContent.trim()"
+  "print": "'down browse: '+$('#grid .msg').textContent+' | template still shown: '+!!$('#grid .tpl')"
  },
  {
   "print": "'down queue: '+document.querySelector('#qrows').textContent.trim()"

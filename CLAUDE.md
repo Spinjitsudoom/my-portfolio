@@ -69,6 +69,7 @@ Emoji render as blank boxes in some browsers, such as Flatpak browsers without a
 
 - The page reads the store's `index.json` (repo `Spinjitsudoom/shelf-plugins`) and talks to the submission service `https://shelf-plugin-store.etienneaxiakgalaxy.workers.dev`. The service's code is in the store repo's `worker/` and in Shelf's `store/worker/`.
 - The submission form's rules are kept in three places that must stay in step: Shelf's `src/shelf/plugins/manifest.py`, `store/worker/src/rules.js`, and the `RULES` block in `plugins.html`.
+- The starter template is pinned first in the plugin grid (`TEMPLATE` in `plugins.html`). It is the only plugin with a download button: store plugins install from Admin → Plugins in Shelf, so every install is the reviewed code. Don't add download links to store plugins. Its files in `tools/plugin-template/my-plugin/` are a copy of Shelf's `plugins/template/my-plugin`. When that changes, copy it again and run `python3 tools/plugin-template/make.py`, which rebuilds `plugin-template/shelf-plugin-template.zip` and `plugin-template/icon.png`.
 - Page test: run `python3 -m http.server 8765` from the repo root, then `node tools/loft-demo/cdp.mjs tools/plugins-page/test.json`. With `?fixtures=1` the page loads `tools/plugins-page/fixtures/` instead of the live store, and only on localhost.
 
 ## `loft-demo/` and `tools/`

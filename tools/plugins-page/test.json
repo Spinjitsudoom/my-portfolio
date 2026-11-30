@@ -96,7 +96,7 @@
   "shot": "tools/plugins-page/out/p8-details-1366.png"
  },
  {
-  "print": "'hero release line: '+$('#soon')?.textContent+' | install box: '+$('#drawer .install .soon')?.textContent"
+  "print": "'install box: '+$('#drawer .install').textContent+' | release line gone: '+!document.querySelector('.soon')"
  },
  {
   "print": "'settings (song-of-the-day): '+[...document.querySelectorAll('#drawer .sets li')].map(l=>l.textContent).join(' | ')"

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads and DJ-style transitions. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.">
+<meta name="description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.">
 <title>Shelf — self-hosted music server and player | Etienne Axiak</title>
 <link rel="canonical" href="https://spinjitsudoom.github.io/my-portfolio/shelf.html">
 <meta name="theme-color" content="#0a0a0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Etienne Axiak">
 <meta property="og:title" content="Shelf — self-hosted music server and player">
-<meta property="og:description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads and DJ-style transitions. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.">
+<meta property="og:description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.">
 <meta property="og:url" content="https://spinjitsudoom.github.io/my-portfolio/shelf.html">
 <meta property="og:image" content="https://spinjitsudoom.github.io/my-portfolio/og/shelf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shelf: a self-hosted music server and player">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shelf", "description": "Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads and DJ-style transitions. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.", "url": "https://spinjitsudoom.github.io/my-portfolio/shelf.html", "image": "https://spinjitsudoom.github.io/my-portfolio/og/shelf.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows, Android, Web browser", "softwareVersion": "1.0.13", "downloadUrl": "https://spinjitsudoom.github.io/my-portfolio/shelf.html#download", "license": "https://spdx.org/licenses/AGPL-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne Axiak", "url": "https://spinjitsudoom.github.io/my-portfolio/", "sameAs": ["https://github.com/Spinjitsudoom"]}, "sameAs": ["https://github.com/Spinjitsudoom/shelf"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shelf", "description": "Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.", "url": "https://spinjitsudoom.github.io/my-portfolio/shelf.html", "image": "https://spinjitsudoom.github.io/my-portfolio/og/shelf.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows, Android, Web browser", "softwareVersion": "2.0.0", "downloadUrl": "https://spinjitsudoom.github.io/my-portfolio/shelf.html#download", "license": "https://spdx.org/licenses/AGPL-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne Axiak", "url": "https://spinjitsudoom.github.io/my-portfolio/", "sameAs": ["https://github.com/Spinjitsudoom"]}, "sameAs": ["https://github.com/Spinjitsudoom/shelf"]}</script>
 <link rel="icon" type="image/svg+xml" href="shelf-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,7 +247,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 .s-err{margin-top:8px;color:#ff8f8f;font-size:12.5px}
 .s-chips-try{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .s-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.s-toast{position:absolute;left:50%;bottom:88px;z-index:25;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--tray);font-weight:650;white-space:nowrap;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);animation:s-toast 3.2s ease forwards}
+.s-toast{position:absolute;left:50%;bottom:88px;z-index:25;transform:translateX(-50%);padding:9px 16px;border-radius:18px;background:var(--ink);color:var(--tray);font-weight:650;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);animation:s-toast 3.2s ease forwards}
 @keyframes s-toast{0%{opacity:0;transform:translate(-50%,8px)}8%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .s-pl-made{color:var(--cobalt)}
 .s-pl-cover{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1;width:100%;overflow:hidden;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,var(--tray))}
@@ -256,6 +256,72 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 .s-pl-cover.impala svg{display:block;width:100%;height:100%}
 .s-pl-cover.fav{display:grid;place-items:center;grid-template-columns:1fr;grid-template-rows:1fr;background:linear-gradient(135deg,#4b5fd6,#8199ff 60%,#b8c4ff);color:#fff}
 .s-pl-cover.fav svg{width:44%;height:44%;--heart-fill:#fff}
+
+/* Settings (Display and Plugins) and the plugin store: the real app's settings rows and #/store page */
+.s-row-head{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.s-row-head .s-section-title{margin-bottom:12px}
+.s-row-head .s-page-sub{margin:0 0 12px}
+.s-groups{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+.s-settings{max-width:640px}
+.s-setting{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
+.s-setting h3{font-size:15px;font-weight:700;margin-bottom:2px}
+.s-setting p{color:var(--ink-2);font-size:13px;max-width:46ch;line-height:1.5}
+.s-setting-control{display:flex;align-items:center;gap:10px;flex:none}
+.s-btn-sm{height:30px;padding:0 13px;font-size:12.5px}
+.s-switch{position:relative;flex:none;width:42px;height:26px;border-radius:999px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background-color .18s ease}
+.s-switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s cubic-bezier(.3,.7,.3,1)}
+.s-switch[aria-checked="true"]{background:var(--cobalt)}
+.s-switch[aria-checked="true"]::after{transform:translateX(16px)}
+.s-tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:750;background:color-mix(in srgb,var(--cobalt) 16%,transparent);color:var(--cobalt);white-space:nowrap}
+.s-tag-quiet{background:var(--rule);color:var(--ink-2)}
+.s-select,.s-text-input{height:34px;padding:0 10px;border-radius:8px;border:0;background:var(--tray);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font:inherit;outline:none}
+.s-select:focus,.s-text-input:focus{box-shadow:inset 0 0 0 2px var(--cobalt)}
+.s-text-input{width:min(240px,100%)}
+.s-number{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2)}
+.s-number .s-text-input{width:80px}
+.s-plugin-item{border-bottom:1px solid var(--rule)}
+.s-plugin-item>.s-setting{border-bottom:0}
+.s-plugin-row{flex-wrap:nowrap;align-items:flex-start}
+.s-plugin-row-text{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.s-plugin-icon{flex:none;width:40px;height:40px;border-radius:10px;object-fit:cover;margin-top:2px;background:var(--rule)}
+.s-plugin-uses{color:var(--ink-2);font-size:12.5px}
+.s-plugin-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.s-plugin-form{margin:-6px 0 12px;padding:2px 14px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.s-plugin-form .s-setting:last-of-type{border-bottom:0}
+.s-plugin-actions{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 12px}
+.s-note{color:var(--ink-2);font-size:12.5px;margin-top:14px;max-width:60ch}
+.s-store-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.s-store-head .s-page-sub{max-width:54ch}
+.s-store-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 10px}
+.s-store-tools .s-text-input{flex:1 1 200px;max-width:340px;width:auto}
+.s-store-tools .s-chip,.s-store-tags .s-chip{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.s-store-tools .s-chip[aria-pressed="true"],.s-store-tags .s-chip[aria-pressed="true"]{background:var(--ink);color:var(--tray)}
+.s-store-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.s-store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
+.s-store-card{display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:12px;cursor:pointer;background:color-mix(in srgb,var(--ink) 4%,transparent);transition:background .15s;min-width:0}
+.s-store-card:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.s-store-card-top{display:flex;gap:12px;align-items:center;min-width:0}
+.s-store-card-top>div{min-width:0}
+.s-store-card h3{font-size:15px;font-weight:750;line-height:1.25}
+.s-store-icon{flex:none;border-radius:22%;object-fit:cover;box-shadow:var(--shadow)}
+.s-store-by{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px;color:var(--ink-2);font-size:12.5px}
+.s-store-summary{font-size:13px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.s-store-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:2px}
+.s-store-version{color:var(--ink-2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.s-back-link{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-weight:650}
+.s-back-link svg{width:16px;height:16px}
+.s-back-link:hover{color:var(--ink)}
+.s-store-detail-head{display:flex;gap:20px;align-items:center;margin:12px 0 16px}
+.s-store-detail-head>div{min-width:0}
+.s-store-detail-do{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.s-store-facts{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:18px 0}
+.s-store-facts dt{color:var(--ink-2);font-weight:650}
+.s-store-facts dd{margin:0}
+@media(max-width:600px){.s-store-detail-head{flex-direction:column;align-items:flex-start;gap:12px}.s-store-facts{grid-template-columns:1fr;gap:2px}.s-store-facts dd{margin-bottom:8px}}
+/* the Midnight theme plugin's dark colours (its theme.toml), picked in Settings → Display */
+.sh-demo.s-midnight{--base:#06070c;--tray:#0b0d14;--sleeve:#151826;--ink:#e8e6ff;--ink-2:#9a97bd;--rule:#262a3d;--cobalt:#9b8cff;--cobalt-ink:#120f2a;--hover:rgba(232,230,255,.07)}
+.sh-demo.s-midnight{background:var(--base)}
+.sh-demo.s-midnight .s-card-play,.sh-demo.s-midnight .s-play{box-shadow:0 0 18px -4px var(--cobalt)}
 
 /* page */
 .s-page{padding:20px 24px 36px}
@@ -434,8 +500,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 }
 @media(max-width:720px){
   .s-app,.s-app.npv-closed{grid-template-columns:0 0 minmax(0,1fr) 0 0;height:560px}
-  .s-lib,.s-top-start .s-nav-btn,.s-top-end,.s-extra,.s-seek,.s-hide-m{display:none!important}
-  .s-top{grid-template-columns:auto minmax(0,1fr) 0}
+  .s-lib,.s-top-start .s-nav-btn,.s-top-end [data-go="people"],.s-extra,.s-seek,.s-hide-m{display:none!important}
+  .s-top{grid-template-columns:auto minmax(0,1fr) auto}
   .s-player{grid-template-columns:minmax(0,1fr) auto}
   .s-player-center{width:auto}
   .s-page,.s-tracklist{padding-left:14px;padding-right:14px}
@@ -590,6 +656,7 @@ footer a{color:var(--pg-fg2)}
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-phone"/></svg><span>Android app + Android Auto</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-computer"/></svg><span>Windows &amp; Linux players</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-globe"/></svg><span>Any browser</span></div>
+      <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-store"/></svg><span>Plugins</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-lock"/></svg><span>AGPL-3.0</span></div>
     </div>
   </div>
@@ -733,7 +800,7 @@ footer a{color:var(--pg-fg2)}
         <div id="sToast"></div>
       </div>
     </div>
-    <p class="demo-hint">Interactive demo with a made-up library. Open an album or a mix tape, play a song, try the queue, Mix on the <em>Late Drive</em> playlist, the devices button, and <strong>+</strong> in Your Library to make a playlist from a few words.</p>
+    <p class="demo-hint">Interactive demo with a made-up library. Open an album or a mix tape, play a song, try the queue, Mix on the <em>Late Drive</em> playlist, the devices button, <strong>+</strong> in Your Library to make a playlist from a few words, and Settings to install plugins from the plugin store.</p>
   </div>
 </section>
 
@@ -841,7 +908,7 @@ footer a{color:var(--pg-fg2)}
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-store"/></svg></div>
         <h3>Plugins</h3>
-        <p>Add new things to Shelf from the <a href="plugins.html">plugin store</a>: new Home rows, lyrics sources, themes and more. Every plugin is read and tested before it is listed.</p>
+        <p><strong>New in 2.0.</strong> Add new things to Shelf from the <a href="plugins.html">plugin store</a>: rows on Home, entries in song, album and playlist menus, lyrics sources, colour themes and pages of their own. Each person installs the ones they want in <strong>Settings → Plugins</strong>, and they work in every app, Android included. Every plugin is read and tested before it is listed, and developers can start from the <a href="plugins.html#browse">plugin template</a>. Try it in the demo above.</p>
       </div>
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-lock"/></svg></div>
@@ -888,11 +955,11 @@ footer a{color:var(--pg-fg2)}
           </div>
           <p>Sits in the notification area (Open Shelf, Start with Windows, Quit), with ffmpeg built in, and measures tempo, key and "sounds like" just like the Linux server. CD ripping needs the Linux server.</p>
           <div class="dl-card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v1.0.13/Shelf-Server-Setup-1.0.13.exe" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.0.0/Shelf-Server-Setup-2.0.0.exe" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
             <button class="dl-toggle" onclick="toggleInstall(this)">▼ Install guide</button>
           </div>
           <div class="dl-install" style="display:none">
-            <p>1. Run <code>Shelf-Server-Setup-1.0.13.exe</code>.</p>
+            <p>1. Run <code>Shelf-Server-Setup-2.0.0.exe</code>.</p>
             <p>2. When Windows asks whether to let it on the network, <strong>allow it</strong> so your phone can reach it.</p>
             <p>3. Choose <strong>Open Shelf</strong> from the tray icon.</p>
           </div>
@@ -953,11 +1020,11 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
           </div>
           <p>The full native app (about 13 MB): offline downloads, Android Auto, a home-screen widget, lock-screen and Bluetooth controls, and it updates itself from GitHub.</p>
           <div class="dl-card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v1.0.13/Shelf-1.0.13.apk" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download APK</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.0.0/Shelf-2.0.0.apk" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download APK</a>
             <button class="dl-toggle" onclick="toggleInstall(this)">▼ Install guide</button>
           </div>
           <div class="dl-install" style="display:none">
-            <p>1. Open <code>Shelf-1.0.13.apk</code> on the phone and allow installing from this source.</p>
+            <p>1. Open <code>Shelf-2.0.0.apk</code> on the phone and allow installing from this source.</p>
             <p>2. Enter the server address, e.g. <code>192.168.1.20:4533</code> at home, or your secure address away from it.</p>
             <p>3. Sign in. Add the widget by long-pressing the home screen → Widgets → Shelf.</p>
             <p>It replaces the older Android app in place: open it once and sign in again. Anything downloaded in the old app needs downloading again.</p>
@@ -971,7 +1038,7 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
           </div>
           <p>The lightweight app (under 100 KB) for older or low-storage phones: Shelf's web app full screen, with a media notification, the widget and background play. It gets new web features first, and installs beside the full app.</p>
           <div class="dl-card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v1.0.13/Shelf-1.0.13-Lite.apk" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download APK</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.0.0/Shelf-2.0.0-Lite.apk" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download APK</a>
           </div>
         </div>
 
@@ -982,11 +1049,11 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
           </div>
           <p>A desktop app for Shelf that works with your keyboard's media keys and the Windows playback controls.</p>
           <div class="dl-card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v1.0.13/Shelf-Setup-1.0.13.exe" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.0.0/Shelf-Setup-2.0.0.exe" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
             <button class="dl-toggle" onclick="toggleInstall(this)">▼ Install guide</button>
           </div>
           <div class="dl-install" style="display:none">
-            <p>1. Run <code>Shelf-Setup-1.0.13.exe</code>.</p>
+            <p>1. Run <code>Shelf-Setup-2.0.0.exe</code>.</p>
             <p>2. Enter your server's address and sign in.</p>
           </div>
         </div>
@@ -998,11 +1065,11 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
           </div>
           <p>The desktop player for Debian-based distributions. Works with media keys and the desktop's own playback controls (MPRIS).</p>
           <div class="dl-card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v1.0.13/shelf_1.0.13_amd64.deb" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.0.0/shelf_2.0.0_amd64.deb" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
             <button class="dl-toggle" onclick="toggleInstall(this)">▼ Install guide</button>
           </div>
           <div class="dl-install" style="display:none">
-            <div class="dl-cb"><pre>sudo apt install ./shelf_1.0.13_amd64.deb</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button></div>
+            <div class="dl-cb"><pre>sudo apt install ./shelf_2.0.0_amd64.deb</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button></div>
           </div>
         </div>
 
@@ -1013,12 +1080,12 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
           </div>
           <p>The same desktop player as a sandboxed bundle that runs on any distribution.</p>
           <div class="dl-card-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v1.0.13/Shelf-1.0.13.flatpak" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.0.0/Shelf-2.0.0.flatpak" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
             <button class="dl-toggle" onclick="toggleInstall(this)">▼ Install guide</button>
           </div>
           <div class="dl-install" style="display:none">
             <p>Install for your user (no password needed):</p>
-            <div class="dl-cb"><pre>flatpak install --user Shelf-1.0.13.flatpak</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button></div>
+            <div class="dl-cb"><pre>flatpak install --user Shelf-2.0.0.flatpak</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button></div>
             <p>Then launch:</p>
             <div class="dl-cb"><pre>flatpak run io.github.spinjitsudoom.Shelf</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button></div>
           </div>
@@ -1035,7 +1102,7 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
       </div>
     </div>
 
-    <p style="font-size:.85rem;color:var(--pg-fg3);">All builds are v1.0.13. Source code available on <a href="https://github.com/Spinjitsudoom/shelf" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p style="font-size:.85rem;color:var(--pg-fg3);">All builds are v2.0.0. Source code available on <a href="https://github.com/Spinjitsudoom/shelf" target="_blank" rel="noopener">GitHub</a>.</p>
   </div>
 </section>
 
@@ -1364,6 +1431,7 @@ function ctxTracks(ctx) {
   if (kind === 'pl') { const p = getPl(id); return { tracks: p.tracks, name: p.title }; }
   if (kind === 'artist') return { tracks: popular(id), name: id };
   if (kind === 'search') return { tracks: searchHits(id).tracks, name: `Search: ${id}` };
+  if (kind === 'sotd') return { tracks: [sotd()], name: 'Song of the day' };
   return { tracks: ALL, name: 'Your shelf' };
 }
 
@@ -1553,6 +1621,16 @@ function trackRow(t, ctx, i, { withArt = false } = {}) {
     <span class="s-dur">${fmt(t.dur)}</span></div>`;
 }
 
+// Song of the Day plugin's Home row: its title and subtitle, one song card (the app's plugin song card)
+function sotdRow() {
+  const t = sotd();
+  return `<section><div class="s-row-head"><h2 class="s-section-title">Song of the day</h2><span class="s-page-sub">Something you haven't heard in a while</span></div>
+    <div class="s-row-shelf"><div class="s-card"><div class="s-card-art">
+      <button class="s-card-open" data-play="sotd:|0" aria-label="Play ${esc(t.title)}">${caseHtml(t.album)}</button>
+      <button class="s-card-play" data-play="sotd:|0" aria-label="Play ${esc(t.title)}">${ic('play')}</button></div>
+    <button class="s-card-title" data-play="sotd:|0">${esc(t.title)}</button>
+    <div class="s-card-sub">${esc(t.artist)}</div></div></div></section>`;
+}
 function homeView() {
   const t = cur();
   let hero;
@@ -1575,6 +1653,7 @@ function homeView() {
     <h1 class="s-page-title">Home</h1><p class="s-page-sub">41 songs, 2 hr 47 min of listening this week</p>
     ${hero}
     ${rowShelf('Made for you', MIXES.map(id => mixCard(PL[id])).join(''))}
+    ${P.mine.has('song-of-the-day') ? sotdRow() : ''}
     ${rowShelf('Recently added', RAW.slice().reverse().map(albumCard).join(''))}
     ${rowShelf('Haven’t heard these in a while', [ALB.cc, ALB.sw, ALB.nh, ALB.fa].map(albumCard).join(''))}
   </div>`;
@@ -1682,8 +1761,156 @@ function stubView(title, text) {
 }
 const STUBS = {
   people: ['Friend activity', '<strong>Sam is playing “Fever Atlas”</strong>on Living room TV. In the real app this lists what everyone on your server is playing, their shared playlists and Blends.'],
-  settings: ['Settings', '<strong>Audio, playback, sound and privacy</strong>Streaming quality, gapless, crossfade, normalization, the equalizer and more live here in the real app.'],
 };
+
+// ── Plugins (Shelf 2.0): the store's real plugins, Settings → Plugins and Display, and the store page ──
+// The words are the real plugins' (their plugin.toml) and the real app's (web/js/plugins.js).
+// Installing one changes the demo: Song of the Day adds its Home row, Midnight becomes a theme choice.
+const PLUGS = [
+  { id:'song-of-the-day', name:'Song of the Day', kind:'personal', tags:['home'], size:64658,
+    summary:'A song from your shelf you haven’t heard in a while, on Home. A new one every day.',
+    uses:'The songs you’ve played lately, to pick one you haven’t.',
+    settings:[{ key:'skip_recent_days', label:'Don’t pick songs I played in the last', type:'number', value:30, unit:'days', min:1, max:365 }] },
+  { id:'midnight', name:'Midnight theme', kind:'theme', tags:['theme'], size:63778,
+    summary:'Deep blue-black with a violet accent (and a soft lavender light version). Pick it in Settings, Display.',
+    uses:'Nothing: it only changes colours.', settings:[] },
+  { id:'discord-channel', name:'Post to my Discord channel', kind:'personal', tags:['sharing', 'discord'], size:45099,
+    summary:'Posts each song you play to a Discord channel of yours.',
+    uses:'The title, artist and album of each song you play, sent to the Discord webhook you give it.',
+    settings:[{ key:'webhook_url', label:'Your channel’s webhook address', type:'secret', help:'In Discord: the channel’s settings, Integrations, Webhooks, New Webhook, Copy Webhook URL.' },
+      { key:'include_album', label:'Say which album', type:'switch', value:true }] },
+  { id:'lyrics-ovh', name:'Lyrics from lyrics.ovh', kind:'everyone', tags:['lyrics'], size:45887,
+    summary:'Looks up lyrics on lyrics.ovh for songs Shelf has none for. On for everyone once the admin turns it on.',
+    uses:'The artist and title of songs without lyrics, sent to lyrics.ovh.', settings:[], serverSettings:['Look lyrics up on lyrics.ovh'] },
+];
+PLUGS.forEach(p => Object.assign(p, { version:'1.0.0', published:'30 Nov 2026', author:'Spinjitsudoom' }));
+const plug = id => PLUGS.find(p => p.id === id);
+const P = { mine: new Set(), theme: 'Shelf', group: 'plugins', q: '', tag: '', show: 'all' };
+const plugIcon = (p, size, cls = 's-store-icon') => `<img class="${cls}" src="plugin-icons/${p.id}.png" alt="" width="${size}" height="${size}" loading="lazy">`;
+const plugTags = p => `<span class="s-plugin-tags">${p.tags.map(t => `<span class="s-tag s-tag-quiet">${esc(t)}</span>`).join('')}</span>`;
+const plugBy = p => `<span class="s-store-by">by ${esc(p.author)} <span class="s-tag" title="Made by Shelf’s author">Official</span></span>`;
+// Song of the Day's pick: something you haven't played in a while
+const sotd = () => ALB.nh.tracks[1];
+
+function setting(title, text, control) {
+  return `<div class="s-setting"><div><h3>${title}</h3>${text ? `<p>${text}</p>` : ''}</div><div class="s-setting-control">${control}</div></div>`;
+}
+function plugForm(p) {
+  return p.settings.map(f => {
+    const control = f.type === 'switch' ? `<button class="s-switch" role="switch" aria-checked="${!!f.value}" aria-label="${esc(f.label)}" data-pa="field:${p.id}:${f.key}"></button>`
+      : f.type === 'number' ? `<span class="s-number"><input class="s-text-input" type="number" value="${f.value}" min="${f.min}" max="${f.max}" aria-label="${esc(f.label)}" data-field="${p.id}:${f.key}">${esc(f.unit)}</span>`
+      : `<input class="s-text-input" type="password" autocomplete="off" placeholder="${f.value ? 'Saved: type to change it' : ''}" aria-label="${esc(f.label)}" data-field="${p.id}:${f.key}">`;
+    return setting(esc(f.label), f.help ? esc(f.help) : '', control);
+  }).join('');
+}
+function settingsView() {
+  const g = P.group;
+  const groups = [['playback', 'Playback'], ['display', 'Display'], ['plugins', 'Plugins']]
+    .map(([k, l]) => `<button class="s-chip" data-pa="group:${k}" aria-pressed="${g === k}">${l}</button>`).join('');
+  let body;
+  if (g === 'playback') {
+    body = `<div class="s-empty" style="padding-left:0"><strong>Audio, playback, sound and privacy</strong>Streaming quality, gapless, crossfade, normalization, the equalizer and more live here in the real app.</div>`;
+  } else if (g === 'display') {
+    const themes = ['Shelf', ...(P.mine.has('midnight') ? ['Midnight'] : [])];
+    body = setting('Theme', P.mine.has('midnight') ? 'Colours for this device. Theme plugins add their own.' : 'Colours for this device. Theme plugins from the plugin store add more choices here.',
+      `<select class="s-select" id="sTheme" aria-label="Theme">${themes.map(t => `<option${t === P.theme ? ' selected' : ''}>${t}</option>`).join('')}</select>`);
+  } else {
+    const list = PLUGS.filter(p => P.mine.has(p.id));
+    body = setting('Plugin store', list.length ? 'Find more plugins, reviewed before they were listed.'
+      : 'You haven’t got any plugins yet. They add new things to Shelf: rows on Home, entries in menus, colour themes and more, on every device.',
+      `<button class="s-btn s-btn-sm s-btn-primary" data-go="store">Open the plugin store</button>`)
+      + list.map(p => {
+        const control = p.kind === 'everyone' ? '<span class="s-tag">On for everyone</span>' : `<button class="s-btn s-btn-sm" data-pa="drop:${p.id}">Remove</button>`;
+        return `<div class="s-plugin-item"><div class="s-setting s-plugin-row">${plugIcon(p, 40, 's-plugin-icon')}
+          <div class="s-plugin-row-text"><h3>${esc(p.name)}</h3><p>${esc(p.summary)}<br><span class="s-plugin-uses">It uses: ${esc(p.uses)}</span></p>${plugTags(p)}</div>
+          <div class="s-setting-control">${control}</div></div>
+          ${p.settings.length ? `<div class="s-plugin-form">${plugForm(p)}<div class="s-plugin-actions"><button class="s-btn s-btn-sm s-btn-primary" data-pa="save:${p.id}">Save</button></div></div>` : ''}
+          ${p.kind === 'theme' ? `<div class="s-plugin-actions"><button class="s-btn s-btn-sm" data-pa="group:display">Pick it in Display</button></div>` : ''}</div>`;
+      }).join('');
+  }
+  return `<div class="s-page"><h1 class="s-page-title">Settings</h1><div class="s-groups" role="group" aria-label="Settings groups">${groups}</div><div class="s-settings">${body}</div></div>`;
+}
+// what can be done with a store plugin here (the demo's person is the server's admin)
+function storeAction(p, big = false) {
+  if (P.mine.has(p.id)) return `<span class="s-tag">${p.kind === 'everyone' ? 'On for everyone' : 'Installed'}</span>`;
+  return `<button class="s-btn ${big ? '' : 's-btn-sm '}s-btn-primary" data-pa="install:${p.id}">Install</button>`;
+}
+function storeView() {
+  const w = P.q.trim().toLowerCase();
+  const tags = [...new Set(PLUGS.flatMap(p => p.tags))].sort();
+  const shown = PLUGS.filter(p => (!P.tag || p.tags.includes(P.tag)) && (P.show === 'all' || P.mine.has(p.id))
+    && (!w || [p.name, p.summary, p.author, ...p.tags].join(' ').toLowerCase().includes(w)));
+  return `<div class="s-page"><div class="s-store-head"><div><h1 class="s-page-title">Plugin store</h1>
+      <p class="s-page-sub">Every plugin here was read and tested before it was listed. Install the ones you want: they’re yours, on every device.</p></div>
+      <button class="s-btn s-btn-sm" data-pa="group:plugins">Your plugins</button></div>
+    <div class="s-store-tools"><input class="s-text-input" id="sStoreQ" type="search" placeholder="Search plugins" aria-label="Search plugins" value="${esc(P.q)}" autocomplete="off">
+      <button class="s-chip" data-pa="show:all" aria-pressed="${P.show === 'all'}">All</button><button class="s-chip" data-pa="show:mine" aria-pressed="${P.show === 'mine'}">Yours</button></div>
+    <div class="s-store-tags" role="group" aria-label="Tags">${tags.map(t => `<button class="s-chip" data-pa="tag:${t}" aria-pressed="${P.tag === t}">${t}</button>`).join('')}</div>
+    ${shown.length ? '' : `<p class="s-note">${P.show === 'mine' && !P.mine.size ? 'You haven’t installed any plugins yet.' : 'No plugins match.'}</p>`}
+    <div class="s-store-grid">${shown.map(p => `<article class="s-store-card" data-go="plug:${p.id}" tabindex="0" aria-label="${esc(p.name)}">
+      <div class="s-store-card-top">${plugIcon(p, 52)}<div><h3>${esc(p.name)}</h3>${plugBy(p)}</div></div>
+      <p class="s-store-summary">${esc(p.summary)}</p>${plugTags(p)}
+      <div class="s-store-card-foot"><span class="s-store-version">${p.version}</span>${storeAction(p)}</div></article>`).join('')}</div></div>`;
+}
+function plugView(id) {
+  const p = plug(id);
+  if (!p) return storeView();
+  const mine = P.mine.has(p.id);
+  return `<div class="s-page" style="max-width:760px"><button class="s-back-link" data-go="store">${ic('back')}Plugin store</button>
+    <header class="s-store-detail-head">${plugIcon(p, 104)}<div><h1 class="s-page-title">${esc(p.name)}</h1><p class="s-page-sub">${plugBy(p)}</p>
+      <div class="s-store-detail-do">${storeAction(p, true)}${mine && p.kind !== 'everyone' ? `<button class="s-btn" data-pa="drop:${p.id}">Remove</button>` : ''}</div></div></header>
+    <p style="font-size:15px">${esc(p.summary)}</p>${plugTags(p)}
+    <dl class="s-store-facts"><dt>What it uses</dt><dd>${esc(p.uses)}</dd>
+      ${p.settings.length ? `<dt>What each person sets</dt><dd>${p.settings.map(f => esc(f.label)).join(' · ')}</dd>` : ''}
+      ${p.serverSettings ? `<dt>What you set for the server</dt><dd>${p.serverSettings.map(esc).join(' · ')}</dd>` : ''}
+      <dt>Version</dt><dd>${p.version}, ${p.published} · ${Math.round(p.size / 1024)} KB</dd></dl>
+    <p class="s-note">Plugins run on this server with the same access as Shelf itself, which is why each one is read and tested before it’s listed.</p></div>`;
+}
+function askInstall(id) {
+  const p = plug(id);
+  $('sModal').innerHTML = `<div class="s-dialog" role="dialog" aria-modal="true" aria-labelledby="sPlugTitle">
+    <h3 id="sPlugTitle">Install ${esc(p.name)}?</h3>
+    <p>It uses: ${esc(p.uses)} It runs on this server with the same access as Shelf itself, which is why every plugin in the store was read and tested before it was listed.</p>
+    <div class="s-dialog-actions"><button type="button" class="s-btn" data-act="close-modal">Cancel</button><button type="button" class="s-btn s-btn-primary" data-pa="get:${p.id}">Install</button></div></div>`;
+  $('sModal').hidden = false;
+  $('sModal').querySelector('[data-pa]').focus();
+}
+function setTheme(name) {
+  P.theme = name;
+  root.classList.toggle('s-midnight', name === 'Midnight');
+}
+function plugAction(a) {
+  const [act, id, key] = a.split(':');
+  const p = plug(id);
+  switch (act) {
+    case 'group': P.group = id; if (S.view.name !== 'settings') go('settings'); else renderView(true); return;
+    case 'show': P.show = id; break;
+    case 'tag': P.tag = P.tag === id ? '' : id; break;
+    case 'install': askInstall(id); return;
+    case 'get':
+      P.mine.add(id);
+      $('sModal').hidden = true;
+      toast(p.kind === 'theme' ? `${p.name} is installed: pick it in Settings → Display.`
+        : p.kind === 'everyone' ? `${p.name} is installed, for everyone on this server.`
+        : `${p.name} is installed. Set it up in Settings → Plugins.`);
+      break;
+    case 'drop':
+      P.mine.delete(id);
+      if (p.kind === 'theme' && P.theme === 'Midnight') setTheme('Shelf');
+      toast(`Removed ${p.name}. Your settings for it are kept if you install it again.`);
+      break;
+    case 'field': { const f = p.settings.find(x => x.key === key); f.value = !f.value; break; }
+    case 'save':
+      root.querySelectorAll(`[data-field^="${id}:"]`).forEach(el => {
+        const f = p.settings.find(x => x.key === el.dataset.field.split(':')[1]);
+        if (f.type === 'number') f.value = Math.min(f.max, Math.max(f.min, Math.round(+el.value) || f.value));
+        else if (el.value) f.value = true; // a secret: the demo only remembers that one was saved
+      });
+      toast('Saved');
+      break;
+  }
+  renderView(true);
+}
 
 function renderView(keepScroll = false) {
   const el = $('sView'), top = el.scrollTop, v = S.view;
@@ -1694,6 +1921,9 @@ function renderView(keepScroll = false) {
     v.name === 'search' ? searchView(v.id) :
     v.name === 'albums' ? albumsView() :
     v.name === 'playlists' ? playlistsView() :
+    v.name === 'settings' ? settingsView() :
+    v.name === 'store' ? storeView() :
+    v.name === 'plug' ? plugView(v.id) :
     STUBS[v.name] ? stubView(...STUBS[v.name]) : homeView();
   el.scrollTop = keepScroll ? top : 0;
   $('sHome').classList.toggle('on', v.name === 'home');
@@ -1752,9 +1982,10 @@ function go(target) {
 // ── Events ───────────────────────────────────────────────────────────────────
 root.addEventListener('click', e => {
   if (e.target === $('sModal')) { $('sModal').hidden = true; return; }
-  const el = e.target.closest('[data-try],[data-like],[data-pill],[data-mix],[data-dev],[data-filter],[data-jump],[data-act],[data-play],[data-go]');
+  const el = e.target.closest('[data-pa],[data-try],[data-like],[data-pill],[data-mix],[data-dev],[data-filter],[data-jump],[data-act],[data-play],[data-go]');
   if (!el || !root.contains(el)) return;
   const d = el.dataset;
+  if (d.pa) { plugAction(d.pa); return; }
   if (d.try) { const i = $('sMakeInput'); i.value = d.try; i.focus(); return; }
   if (d.like) {
     S.liked.has(d.like) ? S.liked.delete(d.like) : S.liked.add(d.like);
@@ -1812,7 +2043,7 @@ root.addEventListener('submit', e => {
 });
 root.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('sModal').hidden) { $('sModal').hidden = true; return; }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.s-row[tabindex]')) { e.preventDefault(); e.target.click(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.s-row[tabindex],.s-store-card')) { e.preventDefault(); e.target.click(); }
 });
 // close the devices popover on outside click
 document.addEventListener('click', e => {
@@ -1823,6 +2054,15 @@ $('sSeek').addEventListener('input', e => {
   const t = cur(); if (!t) return;
   S.pos = e.target.value / 1000 * t.dur; updateSeek();
 });
+// the plugin store's search, and Settings → Display's theme
+root.addEventListener('input', e => {
+  if (e.target.id !== 'sStoreQ') return;
+  P.q = e.target.value;
+  const at = e.target.selectionStart;
+  renderView(true);
+  const q = $('sStoreQ'); q.focus(); q.setSelectionRange(at, at);
+});
+root.addEventListener('change', e => { if (e.target.id === 'sTheme') { setTheme(e.target.value); renderView(true); } });
 $('sVol').addEventListener('input', e => { S.vol = +e.target.value; S.muted = false; renderPlayer(); });
 $('sSearch').addEventListener('input', e => {
   const q = e.target.value.trim();

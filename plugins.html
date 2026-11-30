@@ -151,9 +151,6 @@ footer a{color:var(--pg-fg2)}
 .meta{color:var(--pg-fg3);font-size:.8rem}
 .install{background:var(--pg-surface);border:1px solid rgba(91,141,238,.35);border-radius:12px;padding:1rem 1.1rem;margin-top:1.2rem}
 .install b{color:var(--pg-fg)}
-.soon{color:var(--pg-fg3);font-size:.84rem}
-.hero .soon{margin:-1rem auto 1.6rem}
-.install .soon{margin-top:.45rem}
 .sets{list-style:none;padding:0;margin:0}
 .sets li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid var(--pg-border);overflow-wrap:anywhere}
 .sets li:first-child{border-top:0}
@@ -269,9 +266,7 @@ footer a{color:var(--pg-fg2)}
   <div class="hero-logo"><svg class="pi"><use href="#p-plug"/></svg></div>
   <div class="tag">Shelf · Plugin store</div>
   <h1>Shelf <span class="grad">Plugins</span></h1>
-  <p>New Home rows, lyrics sources, themes and more for your Shelf server. Every plugin here was read and tested before it was listed. Install them from <strong>Admin → Plugins</strong> on your server.</p>
-  <!-- Until Shelf's plugin release ships: delete this line, and set SOON in the script to ''. -->
-  <p class="soon" id="soon">Plugins arrive in the next Shelf update.</p>
+  <p>New Home rows, lyrics sources, themes and more for your Shelf server. Every plugin here was read and tested before it was listed. Install the ones you want in Shelf 2.0 or later: <strong>Settings → Plugins → Open the plugin store</strong>.</p>
   <div class="hero-btns">
     <a class="btn btn-primary" href="#browse"><svg class="pi"><use href="#p-search"/></svg>Browse plugins</a>
     <button class="btn btn-secondary" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Submit a plugin</button>
@@ -295,7 +290,7 @@ footer a{color:var(--pg-fg2)}
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Check it</h3><p>Run the same check the store runs. It loads your plugin, runs its tests and flags anything risky.</p><code>python -m shelf.plugins.check my-plugin</code></div>
       <div class="step"><div class="num">2</div><h3>Send it</h3><p>Sign in with GitHub so it's listed under your name, drop in your plugin's folder and press <strong>Send for review</strong>. It's checked in your browser before it goes. Up to 300 files, 5 MB, and 24 images or other non-text files.</p><button class="btn btn-primary btn-sm" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Open the submission form</button></div>
-      <div class="step"><div class="num">3</div><h3>Review</h3><p>The code is read line by line. You'll get comments on GitHub if anything needs changing. Once approved, it appears here and in Admin → Plugins within minutes.</p><a class="btn btn-secondary btn-sm" href="#queue"><svg class="pi"><use href="#p-clock"/></svg>See the queue</a></div>
+      <div class="step"><div class="num">3</div><h3>Review</h3><p>The code is read line by line. You'll get comments on GitHub if anything needs changing. Once approved, it appears here and in Shelf’s plugin store within minutes.</p><a class="btn btn-secondary btn-sm" href="#queue"><svg class="pi"><use href="#p-clock"/></svg>See the queue</a></div>
     </div>
     <p class="alt-path">Already use Git? You can open a pull request adding <code>plugins/&lt;your-id&gt;/</code> instead. Updating a plugin? Change <code>version</code> and send it again. Starting from scratch? <a href="#" data-tpl-open="1">Begin with the plugin template</a>. &nbsp;<a href="https://github.com/Spinjitsudoom/shelf/blob/main/docs/plugins/guide.md" target="_blank" rel="noopener">Read the developer guide →</a></p>
     <div class="rules"><h4>What gets a plugin turned down</h4><ul><li>Minified or obfuscated code, or code that downloads more code</li><li>Sending anything anywhere it doesn't say it does</li><li>Mining, ads, tracking, or harm to the server or its people</li><li>Reaching into Shelf's insides when the toolkit can do it</li></ul></div>
@@ -326,8 +321,6 @@ footer a{color:var(--pg-fg2)}
 const STORE_INDEX = 'https://raw.githubusercontent.com/Spinjitsudoom/shelf-plugins/main/index.json';
 const SERVICE = 'https://shelf-plugin-store.etienneaxiakgalaxy.workers.dev';
 const STORE_REPO = 'https://github.com/Spinjitsudoom/shelf-plugins';
-// Until Shelf's plugin release ships: the details' install box says so. Set to '' to drop it.
-const SOON = 'Plugins arrive in the next Shelf update.';
 // ?fixtures counts only on localhost, 127.0.0.1 or a file opened from disk; anywhere else it's ignored.
 const fixturesFor = loc => (loc.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(loc.hostname))
   ? new URLSearchParams(loc.search).get('fixtures') : null;
@@ -421,7 +414,7 @@ const tagsOf = p => Array.isArray(p.tags) ? p.tags : [];
 
 // ---- The starter template ----
 // Pinned first in the grid, and the only plugin here with a download: store plugins install from
-// Admin → Plugins, so every install is the reviewed code. The files are a copy of Shelf's
+// the plugin store inside Shelf, so every install is the reviewed code. The files are a copy of Shelf's
 // plugins/template/my-plugin; tools/plugin-template/make.py builds the zip and the icon.
 const TEMPLATE = {
   name: 'Plugin template', version: '0.1.0', id: 'my-plugin', toolkit: '>=1.0, <2',
@@ -456,7 +449,6 @@ function openTemplate() {
     + `<li>Rename the folder and the <code>id</code> in <code>plugin.toml</code> together, then change its name, author, summary, tags and icon.</li>`
     + `<li>Run its tests with <code>python -m pytest tests</code>, and check it the way the store will with <code>python -m shelf.plugins.check .</code></li>`
     + `<li>Send it for review with the <a href="#submit" data-close="1">submission form</a>.</li></ol>`
-    + (SOON ? `<p class="soon" style="margin-top:.6rem">${esc(SOON)}</p>` : '')
     + `<p style="margin-top:1.2rem"><a href="https://github.com/Spinjitsudoom/shelf/blob/main/docs/plugins/guide.md" target="_blank" rel="noopener">Read the developer guide →</a></p>`;
   $('#dr').className = 'open';
   $('#drawer').scrollTop = 0;
@@ -517,7 +509,7 @@ function openDetails(id) {
     + (!p.author ? '' : `<div class="author-box">${avatar(p.author, p.author_avatar)}<div><b>${esc(p.author)} ${p.official ? '<span class="off">OFFICIAL</span>' : ''}</b><span class="n">${n} plugin${n > 1 ? 's' : ''} in the store</span></div><a href="#" data-dev="${esc(p.author)}">More by ${esc(p.author)} →</a></div>`)
     + `<p style="margin-top:1rem">${esc(p.summary)}</p>`
     + (tagsOf(p).length ? `<div class="badges" style="margin-top:.8rem">${tagsOf(p).map(t => `<button class="b" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '')
-    + `<div class="install"><p><b>To install:</b> open <b>Admin → Plugins</b> on your Shelf server, find <b>${esc(p.name)}</b> and press <b>Install</b>.</p>${SOON ? `<p class="soon">${esc(SOON)}</p>` : ''}</div>`
+    + `<div class="install"><p><b>To install:</b> in Shelf 2.0 or later, open <b>Settings → Plugins → Open the plugin store</b>, find <b>${esc(p.name)}</b> and press <b>Install</b>. It’s yours, on every device. Plugins that change things for everyone, like a lyrics source, are installed by an admin.</p></div>`
     + `<h4>What it uses and sends</h4><p>${esc(p.what_it_uses)}</p>`
     + `<h4>Settings it asks for</h4>${settingsList(p)}`
     + `<h4>Versions</h4>${vs.map(x => `<div class="ver"><span>v${esc(x.version)} · needs toolkit ${esc(x.toolkit)}</span><span>${esc(dateOf(x.published))}</span></div>`).join('') || '<p>None yet.</p>'}`

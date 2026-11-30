@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plugins for your Shelf music server: new Home rows, lyrics sources, themes and more. Every plugin is read and tested before it is listed. Browse them, or send your own.">
+<title>Shelf Plugins | Etienne Axiak</title>
+<link rel="canonical" href="https://spinjitsudoom.github.io/my-portfolio/plugins.html">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="icon" type="image/svg+xml" href="shelf-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pg-bg:#0a0a0f;--pg-bg2:#0f0f18;--pg-surface:#13131e;--pg-surface2:#1a1a28;--pg-border:rgba(255,255,255,.07);--pg-border2:rgba(255,255,255,.12);--pg-accent:#5b8dee;--pg-accent2:#7c6ff7;--pg-grad:linear-gradient(135deg,#5b8dee,#7c6ff7);--pg-fg:#e8e8f0;--pg-fg2:#9898b8;--pg-fg3:#55556a;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--pg-bg);color:var(--pg-fg);font:16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--pg-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--pg-surface2);border:1px solid var(--pg-border2);border-radius:5px;padding:.1rem .4rem;font-family:"SF Mono","Fira Code",monospace;font-size:.84em;color:#c8d8f8}
+.pi{width:18px;height:18px;flex:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;background:rgba(7,10,16,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--pg-border)}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 1.5rem;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-back{font-weight:600;font-size:.9rem;color:var(--pg-fg2);transition:color .2s}
+.nav-back:hover{color:var(--pg-fg);text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links a{color:var(--pg-fg2);font-size:.9rem}
+.nav-links a:hover{color:var(--pg-fg);text-decoration:none}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--pg-fg2);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(10,10,15,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--pg-border);padding:1.5rem;flex-direction:column;gap:1rem;z-index:199}
+.mobile-menu a{color:var(--pg-fg2);font-size:1rem;padding:.4rem 0}
+.mobile-menu.open{display:flex}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:8px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;font-family:inherit;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--pg-grad);color:#fff;box-shadow:0 4px 20px rgba(59,130,246,.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(59,130,246,.5)}
+.btn-secondary{background:var(--pg-surface2);color:var(--pg-fg);border:1px solid var(--pg-border2)}
+.btn-secondary:hover{background:#1e2338}
+.btn-sm{padding:.45rem 1rem;font-size:.85rem}
+.tag{display:inline-flex;align-items:center;gap:.4rem;background:rgba(59,130,246,.12);color:#60a5fa;border:1px solid rgba(59,130,246,.25);border-radius:20px;padding:.2rem .85rem;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem}
+.grad{background:var(--pg-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* hero */
+.hero{text-align:center;padding:8rem 1.5rem 2.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;max-width:100%;height:400px;left:50%;top:-60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,141,238,.18),transparent);pointer-events:none}
+.hero-logo{width:72px;height:72px;border-radius:18px;margin:0 auto 1.2rem;display:grid;place-items:center;background:linear-gradient(135deg,#1d2a4a,#2a2152);box-shadow:0 8px 40px rgba(59,130,246,.3);position:relative}
+.hero-logo .pi{width:36px;height:36px;color:#9db8ff}
+.hero h1{font-size:clamp(2.3rem,5vw,3.4rem);font-weight:900;letter-spacing:-.03em;margin-bottom:.8rem;position:relative}
+.hero p{color:var(--pg-fg2);max-width:620px;margin:0 auto 1.8rem;position:relative}
+.hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;position:relative}
+/* browse */
+.tools{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0 1.4rem}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:.6rem;background:var(--pg-surface);border:1px solid var(--pg-border2);border-radius:10px;padding:.65rem .9rem;color:var(--pg-fg3)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--pg-fg);font:inherit;font-size:.95rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{background:var(--pg-surface);border:1px solid var(--pg-border2);color:var(--pg-fg2);border-radius:20px;padding:.35rem .9rem;font:500 .84rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.chip:hover{color:var(--pg-fg)}
+.chip.on{background:rgba(91,141,238,.16);border-color:rgba(91,141,238,.5);color:#cfe0ff}
+.chip.more{border-style:dashed}
+.count{color:var(--pg-fg3);font-size:.84rem;margin-bottom:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:1rem}
+.msg{color:var(--pg-fg3);padding:1.4rem;background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:14px;grid-column:1/-1}
+.card{background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:14px;padding:1.2rem;cursor:pointer;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:.7rem;text-align:left;color:inherit;min-width:0}
+.card:hover,.card:focus-visible{border-color:rgba(91,141,238,.45);transform:translateY(-2px);outline:0}
+.card-top{display:flex;gap:.85rem;align-items:center;min-width:0}
+.card-top>div{min-width:0}
+.card h3{font-size:1.02rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.card p{color:var(--pg-fg2);font-size:.9rem;line-height:1.5}
+.uses{display:flex;gap:.5rem;font-size:.8rem;color:var(--pg-fg3);border-top:1px solid var(--pg-border);padding-top:.7rem;margin-top:auto}
+.uses .pi{width:15px;height:15px;margin-top:2px;color:#7c9cf5}
+.badges{display:flex;gap:.35rem;flex-wrap:wrap}
+.b{font-size:.72rem;font-weight:600;border-radius:6px;padding:.1rem .5rem;background:var(--pg-surface2);color:var(--pg-fg2);border:1px solid var(--pg-border2)}
+.b.ok{color:var(--ok);background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)}
+button.b{font-family:inherit;cursor:pointer}
+button.b:hover{color:var(--pg-fg);border-color:rgba(91,141,238,.5)}
+.p-img{width:64px;height:64px;border-radius:14px;flex:none;object-fit:cover;background:var(--pg-surface2);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.p-img.blank{display:grid;place-items:center;color:var(--pg-fg3)}
+.p-img.blank .pi{width:28px;height:28px}
+.by{display:flex;align-items:center;gap:.4rem;margin-top:.25rem;font-size:.82rem;color:var(--pg-fg2);flex-wrap:wrap}
+.by a{color:var(--pg-fg2);font-weight:500}.by a:hover{color:var(--pg-fg)}
+.av{width:20px;height:20px;border-radius:50%;flex:none;display:inline-grid;place-items:center;font-size:.62rem;font-weight:700;color:#fff;object-fit:cover}
+.off{font-size:.66rem;font-weight:700;color:#93b4ff;border:1px solid rgba(147,180,255,.35);border-radius:5px;padding:0 .35rem;letter-spacing:.02em}
+.ver-s{color:var(--pg-fg3);font-size:.78rem}
+.filter-note{display:none;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem;font-size:.88rem;color:var(--pg-fg2)}
+.filter-note button{background:var(--pg-surface2);border:1px solid var(--pg-border2);color:var(--pg-fg2);border-radius:6px;padding:.1rem .5rem;cursor:pointer;font:inherit;font-size:.8rem}
+/* sections */
+section{padding:4.5rem 0}
+.alt{background:var(--pg-bg2);border-top:1px solid var(--pg-border);border-bottom:1px solid var(--pg-border)}
+h2.sh{font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem}
+.sub{color:var(--pg-fg2);max-width:600px;margin-bottom:2.2rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.step{background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:14px;padding:1.4rem;min-width:0}
+.num{width:30px;height:30px;border-radius:50%;background:var(--pg-grad);display:grid;place-items:center;font-weight:800;font-size:.88rem;margin-bottom:.9rem}
+.step h3{font-size:1rem;margin-bottom:.4rem}
+.step p{color:var(--pg-fg2);font-size:.9rem;margin-bottom:.9rem}
+.step code{overflow-wrap:anywhere}
+.alt-path{margin-top:1.3rem;color:var(--pg-fg3);font-size:.88rem}
+.rules{margin-top:1.6rem;background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:14px;padding:1.2rem 1.4rem}
+.rules h4{font-size:.9rem;margin-bottom:.5rem}
+.rules ul{color:var(--pg-fg2);font-size:.88rem;padding-left:1.1rem;columns:2;column-gap:2rem}
+/* queue */
+.queue{background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:14px;overflow:hidden}
+.q{display:grid;grid-template-columns:1fr 170px 120px 90px;gap:1rem;align-items:center;padding:.9rem 1.2rem;border-top:1px solid var(--pg-border);font-size:.9rem}
+.q.head{border-top:0;color:var(--pg-fg3);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;background:var(--pg-surface2)}
+.q .nm{display:flex;align-items:center;gap:.7rem;font-weight:600;min-width:0}
+.q .nm>span{min-width:0;overflow-wrap:anywhere}
+.q .nm small{display:flex;align-items:center;gap:.35rem;color:var(--pg-fg3);font-weight:400;font-size:.78rem}
+.q .nm small .av{width:16px;height:16px;font-size:.5rem}
+.q-ico{width:34px;height:34px;border-radius:8px;flex:none;object-fit:cover;background:var(--pg-surface2)}
+.st{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600}
+.st::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.checking{color:#93b4ff}.st.ready{color:var(--ok)}.st.changes{color:var(--warn)}.st.failed{color:var(--bad)}
+.q .when{color:var(--pg-fg3);font-size:.82rem}
+.q-msg{padding:1.2rem;color:var(--pg-fg3);font-size:.9rem}
+footer{text-align:center;color:var(--pg-fg3);font-size:.84rem;padding:2rem 1rem;border-top:1px solid var(--pg-border)}
+footer a{color:var(--pg-fg2)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:300}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--pg-bg2);border-left:1px solid var(--pg-border2);z-index:301;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;overflow:auto;padding:1.6rem}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible}
+.x{position:absolute;top:1rem;right:1rem;background:var(--pg-surface2);border:1px solid var(--pg-border2);color:var(--pg-fg2);width:34px;height:34px;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.x .pi{width:16px;height:16px}
+.drawer h2{font-size:1.5rem;font-weight:800;margin:.8rem 0 .2rem;overflow-wrap:anywhere}
+.drawer h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pg-fg3);margin:1.5rem 0 .5rem}
+.drawer p,.drawer li{color:var(--pg-fg2);font-size:.92rem}
+.meta{color:var(--pg-fg3);font-size:.8rem}
+.install{background:var(--pg-surface);border:1px solid rgba(91,141,238,.35);border-radius:12px;padding:1rem 1.1rem;margin-top:1.2rem}
+.install b{color:var(--pg-fg)}
+.ver{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;padding:.45rem 0;border-top:1px solid var(--pg-border);color:var(--pg-fg2)}
+.ver:first-of-type{border-top:0}
+.author-box{display:flex;gap:.8rem;align-items:center;background:var(--pg-surface);border:1px solid var(--pg-border);border-radius:12px;padding:.8rem 1rem;margin-top:1rem;flex-wrap:wrap}
+.author-box .av{width:44px;height:44px;font-size:1rem}
+.author-box b{display:block}.author-box span.n{color:var(--pg-fg3);font-size:.82rem}
+.author-box a{margin-left:auto;font-size:.84rem}
+@media(max-width:860px){.nav-links{display:none}.hamburger{display:flex}.steps{grid-template-columns:1fr}.rules ul{columns:1}.q{grid-template-columns:1fr auto}.q .when,.q .link,.q.head>:nth-child(3),.q.head>:nth-child(4){display:none}}
+@media(max-width:560px){section{padding:3rem 0}.hero{padding-top:6.5rem}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></g></symbol>
+  <symbol id="p-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+  <symbol id="p-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></g></symbol>
+  <symbol id="p-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+  <symbol id="p-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></g></symbol>
+  <symbol id="p-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="p-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+</svg>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Etienne Axiak</a>
+    <div class="nav-links">
+      <a href="#browse">Browse</a>
+      <a href="#submit">Submit</a>
+      <a href="#queue">In review</a>
+      <a href="shelf.html">Shelf</a>
+      <a href="https://github.com/Spinjitsudoom/shelf-plugins" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#browse" onclick="closeMenu()">Browse</a>
+  <a href="#submit" onclick="closeMenu()">Submit</a>
+  <a href="#queue" onclick="closeMenu()">In review</a>
+  <a href="shelf.html" onclick="closeMenu()">Shelf</a>
+  <a href="https://github.com/Spinjitsudoom/shelf-plugins" target="_blank" rel="noopener" onclick="closeMenu()">GitHub ↗</a>
+</div>
+
+<header class="hero">
+  <div class="hero-logo"><svg class="pi"><use href="#p-plug"/></svg></div>
+  <div class="tag">Shelf · Plugin store</div>
+  <h1>Shelf <span class="grad">Plugins</span></h1>
+  <p>New Home rows, lyrics sources, themes and more for your Shelf server. Every plugin here was read and tested before it was listed. Install them from <strong>Admin → Plugins</strong> on your server.</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="#browse"><svg class="pi"><use href="#p-search"/></svg>Browse plugins</a>
+    <button class="btn btn-secondary" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Submit a plugin</button>
+  </div>
+</header>
+
+<div class="wrap" id="browse">
+  <div class="tools">
+    <label class="search"><svg class="pi"><use href="#p-search"/></svg><input id="q" placeholder="Search plugins, creators and tags" autocomplete="off"></label>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="filter-note" id="fnote"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"><div class="msg">Loading plugins…</div></div>
+</div>
+
+<section id="submit" class="alt" style="margin-top:4.5rem">
+  <div class="wrap">
+    <h2 class="sh">Submit a <span class="grad">plugin</span></h2>
+    <p class="sub">Anyone can write a plugin. Each one is reviewed before it's listed, because plugins run on people's servers with the same access as Shelf itself.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Check it</h3><p>Run the same check the store runs. It loads your plugin, runs its tests and flags anything risky.</p><code>python -m shelf.plugins.check my-plugin</code></div>
+      <div class="step"><div class="num">2</div><h3>Send it</h3><p>Sign in with GitHub so it's listed under your name, drop in your plugin's folder and press <strong>Send for review</strong>. It's checked in your browser before it goes.</p><button class="btn btn-primary btn-sm" onclick="openForm()"><svg class="pi"><use href="#p-upload"/></svg>Open the submission form</button></div>
+      <div class="step"><div class="num">3</div><h3>Review</h3><p>The code is read line by line. You'll get comments on GitHub if anything needs changing. Once approved, it appears here and in Admin → Plugins within minutes.</p><a class="btn btn-secondary btn-sm" href="#queue"><svg class="pi"><use href="#p-clock"/></svg>See the queue</a></div>
+    </div>
+    <p class="alt-path">Already use Git? You can open a pull request adding <code>plugins/&lt;your-id&gt;/</code> instead. Updating a plugin? Change <code>version</code> and send it again. &nbsp;<a href="https://github.com/Spinjitsudoom/shelf-plugins#readme" target="_blank" rel="noopener">Read the developer guide →</a></p>
+    <div class="rules"><h4>What gets a plugin turned down</h4><ul><li>Minified or obfuscated code, or code that downloads more code</li><li>Sending anything anywhere it doesn't say it does</li><li>Mining, ads, tracking, or harm to the server or its people</li><li>Reaching into Shelf's insides when the toolkit can do it</li></ul></div>
+  </div>
+</section>
+
+<section id="queue">
+  <div class="wrap">
+    <h2 class="sh">In <span class="grad">review</span></h2>
+    <p class="sub">Submissions waiting to be approved, read live from GitHub.</p>
+    <div class="queue">
+      <div class="q head"><span>Plugin</span><span>Status</span><span>Sent</span><span></span></div>
+      <div id="qrows"><div class="q-msg">Loading the queue…</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by <a href="index.html">Etienne Axiak</a> · Plugins are made by their authors and reviewed before listing. · <a href="https://github.com/Spinjitsudoom/shelf-plugins" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<div id="dr"><div class="scrim" onclick="closeDr()"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Plugin details"></aside></div>
+
+<script>
+// ---- Where the data lives. ?fixtures=1 reads test files instead (tests only). ----
+const STORE_INDEX = 'https://raw.githubusercontent.com/Spinjitsudoom/shelf-plugins/main/index.json';
+const SERVICE = 'https://shelf-plugin-store.spinjitsudoom.workers.dev';
+const STORE_REPO = 'https://github.com/Spinjitsudoom/shelf-plugins';
+const URLS = (() => {
+  const f = new URLSearchParams(location.search).get('fixtures');
+  const dir = 'tools/plugins-page/fixtures/';
+  if (f === 'down') return { index: dir + 'missing-index.json', queue: dir + 'missing-queue.json', tags: dir + 'missing-tags.json' };
+  if (f) return { index: dir + 'index.json', queue: dir + 'queue.json', tags: dir + 'tags.json' };
+  return { index: STORE_INDEX, queue: SERVICE + '/queue', tags: SERVICE + '/tags' };
+})();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+const PLUGINS = [];
+const view = { q: '', tag: null, dev: null, more: false };
+
+function toggleMenu() { $('#mobileMenu').classList.toggle('open'); }
+function closeMenu() { $('#mobileMenu').classList.remove('open'); }
+// Task 9 replaces this with the submission form.
+function openForm() { document.getElementById('submit').scrollIntoView({ behavior: 'smooth' }); }
+
+// ---- Loading ----
+async function getJson(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.json();
+}
+async function loadStore() {
+  const list = await getJson(URLS.index);
+  if (!Array.isArray(list)) throw new Error('index is not a list');
+  PLUGINS.length = 0;
+  PLUGINS.push(...list.filter(p => p && p.id));
+  return PLUGINS;
+}
+async function loadTags() { return getJson(URLS.tags); }
+
+// ---- Small helpers ----
+const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+function avatar(login, url, cls = 'av') {
+  login = String(login || '?');
+  const letter = `<span class="${cls}" style="background:hsl(${hue(login)} 55% 42%)">${esc(login[0].toUpperCase())}</span>`;
+  const u = safeUrl(url);
+  if (!u) return letter;
+  return `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(letter)}">`;
+}
+function cmpVer(a, b) {
+  const pa = String(a).split('.').map(n => parseInt(n, 10) || 0), pb = String(b).split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const d = (pa[i] || 0) - (pb[i] || 0); if (d) return d; }
+  return 0;
+}
+const versionsOf = p => (p.versions || []).slice().sort((a, b) => cmpVer(b.version, a.version));
+const latest = p => versionsOf(p)[0];
+function icon(p, size) {
+  const s = size ? ` style="width:${size}px;height:${size}px;border-radius:${Math.round(size * .21)}px"` : '';
+  return safeUrl(p.icon) || /^data:image\//.test(p.icon || '')
+    ? `<img class="p-img" src="${esc(p.icon)}" alt=""${s}>`
+    : `<span class="p-img blank"${s}><svg class="pi"><use href="#p-plug"/></svg></span>`;
+}
+function ago(iso) {
+  const t = Date.parse(iso); if (isNaN(t)) return '';
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 2) return 'just now';
+  if (m < 60) return m + ' minutes ago';
+  const h = Math.round(m / 60); if (h < 48) return h + (h === 1 ? ' hour ago' : ' hours ago');
+  const d = Math.round(h / 24); if (d < 14) return d + ' days ago';
+  const w = Math.round(d / 7); return w + ' weeks ago';
+}
+function dateOf(iso) {
+  const t = new Date(iso); if (isNaN(t)) return '';
+  return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const tagsOf = p => Array.isArray(p.tags) ? p.tags : [];
+
+// ---- Browse ----
+function allTags() {
+  const n = {};
+  PLUGINS.forEach(p => tagsOf(p).forEach(t => n[t] = (n[t] || 0) + 1));
+  return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
+}
+function drawChips() {
+  const tags = allTags(), top = tags.slice(0, 8), rest = tags.slice(8);
+  if (view.tag && rest.includes(view.tag)) view.more = true;
+  const chip = (t, label) => `<button class="chip${view.tag === t ? ' on' : ''}" data-t="${esc(t)}">${esc(label || t)}</button>`;
+  $('#chips').innerHTML = (tags.length ? `<button class="chip${view.tag ? '' : ' on'}" data-t="">All</button>` : '')
+    + top.map(t => chip(t)).join('')
+    + (rest.length ? (view.more ? rest.map(t => chip(t)).join('') : '') + `<button class="chip more" data-more="1">${view.more ? 'Fewer tags' : 'More tags'}</button>` : '');
+}
+function matches(p) {
+  if (view.tag && !tagsOf(p).includes(view.tag)) return false;
+  if (view.dev && p.author !== view.dev) return false;
+  const hay = [p.name, p.summary, p.author, ...tagsOf(p)].join(' ').toLowerCase();
+  return hay.includes(view.q.toLowerCase());
+}
+const byline = p => `${avatar(p.author, p.author_avatar)}<a href="#" data-dev="${esc(p.author)}">${esc(p.author)}</a>${p.official ? '<span class="off">OFFICIAL</span>' : ''}`;
+function drawBrowse() {
+  drawChips();
+  const L = PLUGINS.filter(matches);
+  const fn = $('#fnote');
+  fn.style.display = view.dev ? 'flex' : 'none';
+  if (view.dev) fn.innerHTML = `Plugins by ${avatar(view.dev, (PLUGINS.find(p => p.author === view.dev) || {}).author_avatar)} <b>${esc(view.dev)}</b> <button data-clear="1">Show all</button>`;
+  $('#count').textContent = L.length + (L.length === 1 ? ' plugin' : ' plugins');
+  $('#grid').innerHTML = L.map(p => {
+    const v = latest(p);
+    return `<div class="card" tabindex="0" role="button" data-id="${esc(p.id)}"><div class="card-top">${icon(p)}<div><h3>${esc(p.name)}</h3><div class="by">${byline(p)}</div><div class="ver-s">${v ? 'v' + esc(v.version) : ''}</div></div></div>`
+      + `<p>${esc(p.summary)}</p><div class="badges"><span class="b ok">✓ Reviewed</span>${tagsOf(p).map(t => `<button class="b" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`
+      + `<div class="uses"><svg class="pi"><use href="#p-eye"/></svg><span>${esc(p.what_it_uses)}</span></div></div>`;
+  }).join('') || '<div class="msg">No plugins match.</div>';
+}
+function showStoreDown() {
+  $('#chips').innerHTML = '';
+  $('#count').textContent = '';
+  $('#grid').innerHTML = `<div class="msg">The store can't be reached right now. Try again in a little while.</div>`;
+}
+function setTag(t) { view.tag = t || null; drawBrowse(); }
+function byDev(u) { view.dev = u; closeDr(); drawBrowse(); $('#browse').scrollIntoView({ behavior: 'smooth' }); }
+
+// ---- Details ----
+function openDetails(id) {
+  const p = PLUGINS.find(x => x.id === id); if (!p) return;
+  const n = PLUGINS.filter(x => x.author === p.author).length;
+  const vs = versionsOf(p), v = vs[0];
+  const home = safeUrl(p.homepage);
+  $('#drawer').innerHTML = `<button class="x" data-close="1" aria-label="Close"><svg class="pi"><use href="#p-close"/></svg></button>${icon(p, 96)}<h2>${esc(p.name)}</h2>`
+    + `<div class="meta">${v ? 'v' + esc(v.version) + ' · ' : ''}<code>${esc(p.id)}</code></div>`
+    + `<div class="author-box">${avatar(p.author, p.author_avatar)}<div><b>${esc(p.author)} ${p.official ? '<span class="off">OFFICIAL</span>' : ''}</b><span class="n">${n} plugin${n > 1 ? 's' : ''} in the store</span></div><a href="#" data-dev="${esc(p.author)}">More by ${esc(p.author)} →</a></div>`
+    + `<p style="margin-top:1rem">${esc(p.summary)}</p>`
+    + (tagsOf(p).length ? `<div class="badges" style="margin-top:.8rem">${tagsOf(p).map(t => `<button class="b" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '')
+    + `<div class="install"><p><b>To install:</b> open <b>Admin → Plugins</b> on your Shelf server, find <b>${esc(p.name)}</b> and press <b>Install</b>.</p></div>`
+    + `<h4>What it uses and sends</h4><p>${esc(p.what_it_uses)}</p>`
+    + `<h4>Versions</h4>${vs.map(x => `<div class="ver"><span>v${esc(x.version)} · needs toolkit ${esc(x.toolkit)}</span><span>${esc(dateOf(x.published))}</span></div>`).join('') || '<p>None yet.</p>'}`
+    + `<h4>Review</h4><p style="display:flex;gap:.5rem;align-items:center"><svg class="pi" style="color:var(--ok)"><use href="#p-check"/></svg>Code read and tested before listing.</p>`
+    + `<p style="margin-top:.4rem"><a href="${STORE_REPO}/tree/main/plugins/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">See the reviewed source on GitHub →</a>${home ? ` · <a href="${esc(home)}" target="_blank" rel="noopener">Plugin homepage ↗</a>` : ''}</p>`;
+  $('#dr').className = 'open';
+  $('#drawer').scrollTop = 0;
+}
+function closeDr() { $('#dr').className = ''; }
+
+// ---- Review queue ----
+const STATUS = { checking: 'Checking', failed: 'Check failed', ready: 'Ready for review', changes: 'Changes asked' };
+async function loadQueue() {
+  const rows = $('#qrows');
+  try {
+    const data = await getJson(URLS.queue);
+    const items = Array.isArray(data.items) ? data.items : [];
+    rows.innerHTML = items.map(r => {
+      const st = STATUS[r.status] ? r.status : 'checking';
+      const ic = safeUrl(r.icon) || /^data:image\//.test(r.icon || '') ? `<img class="q-ico" src="${esc(r.icon)}" alt="">` : `<span class="q-ico p-img blank" style="width:34px;height:34px;border-radius:8px"><svg class="pi"><use href="#p-plug"/></svg></span>`;
+      const link = safeUrl(r.url);
+      return `<div class="q"><span class="nm">${ic}<span>${esc(r.title || r.id)}<small>${avatar(r.sender, r.avatar)}${esc(r.sender)} · ${esc(r.version)}</small></span></span>`
+        + `<span class="st ${st}">${STATUS[st]}</span><span class="when">${esc(ago(r.opened))}</span>${link ? `<a class="link" href="${esc(link)}" target="_blank" rel="noopener">View →</a>` : '<span></span>'}</div>`;
+    }).join('') || '<div class="q-msg">Nothing is waiting for review right now.</div>';
+  } catch (e) {
+    rows.innerHTML = `<div class="q-msg">The review queue is unavailable right now. Try again in a little while.</div>`;
+  }
+}
+
+// ---- Events ----
+document.addEventListener('click', e => {
+  const t = e.target;
+  const dev = t.closest('[data-dev]'); if (dev) { e.preventDefault(); e.stopPropagation(); byDev(dev.dataset.dev); return; }
+  const tag = t.closest('[data-tag]'); if (tag) { e.stopPropagation(); closeDr(); setTag(tag.dataset.tag); $('#browse').scrollIntoView({ behavior: 'smooth' }); return; }
+  const chip = t.closest('.chip');
+  if (chip) { if (chip.dataset.more) { view.more = !view.more; drawBrowse(); } else setTag(chip.dataset.t); return; }
+  if (t.closest('[data-clear]')) { view.dev = null; drawBrowse(); return; }
+  if (t.closest('[data-close]')) { closeDr(); return; }
+  const card = t.closest('.card'); if (card) openDetails(card.dataset.id);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDr();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')) { e.preventDefault(); openDetails(e.target.dataset.id); }
+});
+$('#q').addEventListener('input', e => { view.q = e.target.value; drawBrowse(); });
+
+loadStore().then(drawBrowse).catch(showStoreDown);
+loadQueue();
+</script>
+</body>
+</html>

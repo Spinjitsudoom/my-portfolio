@@ -1,0 +1,116 @@
+[
+ {
+  "size": [
+   1366,
+   900
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=1",
+  "wait": 1500
+ },
+ {
+  "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
+ },
+ {
+  "print": "'cards: '+document.querySelectorAll('#grid .card').length"
+ },
+ {
+  "print": "'chips: '+[...document.querySelectorAll('#chips .chip')].map(c=>c.textContent.trim()).join(' | ')"
+ },
+ {
+  "js": "(()=>{document.querySelector('#chips .chip[data-t=\"sharing\"]').click()})()",
+  "wait": 200
+ },
+ {
+  "print": "'after sharing: '+document.querySelectorAll('#grid .card').length"
+ },
+ {
+  "js": "(()=>{document.querySelector(\"#chips .chip[data-t=\\\"\\\"]\").click();document.querySelector(\"#grid .by a[data-dev=\\\"marlow-dev\\\"]\").click()})()",
+  "wait": 300
+ },
+ {
+  "print": "'after marlow-dev: '+document.querySelectorAll('#grid .card').length"
+ },
+ {
+  "js": "(()=>{document.querySelector('#fnote button').click();document.querySelector('#grid .card').click()})()",
+  "wait": 400
+ },
+ {
+  "print": "'details: '+document.querySelector('#dr.open #drawer h2')?.textContent"
+ },
+ {
+  "print": "'drawer left/width: '+Math.round($('#drawer').getBoundingClientRect().left)+'/'+Math.round($('#drawer').getBoundingClientRect().width)+' of '+innerWidth"
+ },
+ {
+  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-details-1366.png"
+ },
+ {
+  "js": "(()=>{closeDr();document.getElementById('submit').scrollIntoView()})()"
+ },
+ {
+  "print": "'queue: '+[...document.querySelectorAll('#qrows .st')].map(s=>s.textContent).join(', ')"
+ },
+ {
+  "js": "(()=>{window.scrollTo(0,0)})()",
+  "wait": 200
+ },
+ {
+  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-full-1366.png",
+  "full": true
+ },
+ {
+  "size": [
+   390,
+   844
+  ],
+  "mobile": true
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=1",
+  "wait": 1500
+ },
+ {
+  "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
+ },
+ {
+  "print": "'mobile scrollWidth==innerWidth: '+(document.documentElement.scrollWidth===innerWidth)+' ('+document.documentElement.scrollWidth+'/'+innerWidth+')'"
+ },
+ {
+  "js": "(()=>{document.querySelector('#grid .card').click()})()",
+  "wait": 400
+ },
+ {
+  "print": "'mobile drawer scrollWidth ok: '+(document.documentElement.scrollWidth===innerWidth)"
+ },
+ {
+  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-details-390.png"
+ },
+ {
+  "js": "(()=>{closeDr()})()",
+  "wait": 400
+ },
+ {
+  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-full-390.png",
+  "full": true
+ },
+ {
+  "size": [
+   1366,
+   900
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=down",
+  "wait": 1500
+ },
+ {
+  "print": "'down browse: '+document.querySelector('#grid').textContent.trim()"
+ },
+ {
+  "print": "'down queue: '+document.querySelector('#qrows').textContent.trim()"
+ },
+ {
+  "print": "'down hero+submit: '+!!document.querySelector('.hero h1')+' '+!!document.querySelector('#submit .steps')"
+ }
+]

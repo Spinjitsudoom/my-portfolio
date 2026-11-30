@@ -211,11 +211,14 @@ Worker once the account exists, and tests the whole path with a real submission.
   the Shelf release with plugins, so developers can send plugins in time for it. The page
   says plugins need "the next Shelf update" until that release ships.
 
-## Open for the owner
+## Decided by the owner after the first draft
 
-- Should the plugin's **image and tags** also show inside Shelf (Admin → Plugins and Settings →
-  Plugins, on the web and Android)? Shelf's Admin already shows "by <author>", which becomes
-  the GitHub login with no Shelf change.
+- **Images and tags show inside Shelf too** (2026-11-30): Admin → Plugins (the store list and
+  installed plugins) and Settings → Plugins, on the web/desktop apps and the native Android
+  app, show each plugin's image and tags next to its creator. Shelf keeps the image with the
+  installed plugin (it's in the zip), and reads the store's `icon` and `tags` for plugins not
+  yet installed. Shelf's Admin already shows "by <author>", which becomes the GitHub login.
+- **The design is approved as written** (2026-11-30).
 
 ## Left to the builder
 

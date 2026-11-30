@@ -1,0 +1,16 @@
+id = 'plugin-triple'
+name = '''Triple "Quoted"'''
+version = "1.0.0"
+author = "Test"
+toolkit = ">=1.0, <2"
+summary = """
+A summary over \
+    two lines, with a "quote" and \u00e9."""
+what_it_uses = '''
+Nothing: C:\no\escapes here.'''
+tags = ["home"]
+
+[[settings]]
+key = "x"
+label = "X"
+type = "text"

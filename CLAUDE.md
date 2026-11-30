@@ -32,6 +32,7 @@ The site is live at `https://spinjitsudoom.github.io/my-portfolio/`. No build st
 |------|-----------|------------|
 | `index.html` | `style.css` + `main.js` | `#0d1117` |
 | `shelf.html`, `loft.html`, `droppix.html`, `matchbox.html`, `artisync.html` | inline `<style>` and `<script>` | `#0a0a0f` |
+| `plugins.html` | inline `<style>` and `<script>` (Shelf's plugin store) | `#0a0a0f` |
 
 All pages use the same blue-purple palette (`#5b8dee` → `#7c6ff7`) and the Inter font. The project pages are self-contained by design: they don't load `style.css`, `project.css` or `main.js`. `project.css` is unused and safe to delete. `main.js` (used only by `index.html`) fades in `.fade-in` elements, staggers `.stagger-children`, and sets `.nav-active`.
 
@@ -61,6 +62,14 @@ Emoji render as blank boxes in some browsers, such as Flatpak browsers without a
 - **droppix:** a recreation of the PC's Qt control panel (`.dg`, with the app's own tokens on `.dg` only, light and dark) beside a desk with the PC's monitor and the tablet. Both screens show one desktop in desktop pixels (`.dp-vd`, scaled with `transform`): the monitor is 1920×1080 and the tablet (1280×800, or 800×1280 when turned) sits below it. Each desktop window has a copy on each screen, and Sketch draws on both copies' canvases. The tablet's own screens (`.dp-and` connect screen, menu, settings, keyboard) are the Android app's, in real pixels. Labels and log lines follow the real app's (`host/gui/`, `android/…/res/layout/`).
 - **Loft:** not a recreation. The demo is the real Loft web app in an `<iframe>` of `loft-demo/`: Loft's own `src/loft/web` files, copied unchanged, with `loft-demo/demo/mock.js` standing in for the server. The stand-in answers from a recording of a real Loft server on a made-up library (`loft-demo/demo/`), and `loft-demo/sw.js` serves the covers and page images. Don't edit the app's files by hand. When Loft's web app changes, record the demo again with `tools/loft-demo/` (its README has the steps).
 - **ArtiSync:** a recreation of ArtiSync 3's PySide6 window: Library, Releases, the album's tracks and details, the action bar, and the Settings and Convert dialogs. Its classes are prefixed `as-`, and `applyTheme()` sets the app's own tokens (a port of its `gui/theme.py`, 9 themes) **only on `.as-win`**. `DZ` holds real Deezer releases (track lists, genres, cover ids) for four artists, and covers load from Deezer's image server. `LIB` is a made-up music folder of badly named files. The matching is a port of the app's `base_engine.py` and `session.py`, so its scores are the app's; if the app's matcher changes, port it again.
+
+## Plugin store
+
+`plugins.html` is the Shelf plugin store. It uses the project pages' look but is not a project page: no demo, no download section, and no "All builds are vX.Y.Z" line. It is linked from `shelf.html` (nav, mobile menu and a Features card).
+
+- The page reads the store's `index.json` (repo `Spinjitsudoom/shelf-plugins`) and talks to the submission service `https://shelf-plugin-store.etienneaxiakgalaxy.workers.dev`. The service's code is in the store repo's `worker/` and in Shelf's `store/worker/`.
+- The submission form's rules are kept in three places that must stay in step: Shelf's `src/shelf/plugins/manifest.py`, `store/worker/src/rules.js`, and the `RULES` block in `plugins.html`.
+- Page test: run `python3 -m http.server 8765` from the repo root, then `node tools/loft-demo/cdp.mjs tools/plugins-page/test.json`. With `?fixtures=1` the page loads `tools/plugins-page/fixtures/` instead of the live store, and only on localhost.
 
 ## `loft-demo/` and `tools/`
 

@@ -1,0 +1,44 @@
+{
+ "tags": [
+  {
+   "tag": "home",
+   "count": 3
+  },
+  {
+   "tag": "lyrics",
+   "count": 2
+  },
+  {
+   "tag": "covers",
+   "count": 2
+  },
+  {
+   "tag": "sharing",
+   "count": 2
+  },
+  {
+   "tag": "discord",
+   "count": 1
+  },
+  {
+   "tag": "last-fm",
+   "count": 1
+  },
+  {
+   "tag": "theme",
+   "count": 1
+  },
+  {
+   "tag": "playlists",
+   "count": 0
+  },
+  {
+   "tag": "autoplay",
+   "count": 0
+  },
+  {
+   "tag": "stats",
+   "count": 0
+  }
+ ]
+}

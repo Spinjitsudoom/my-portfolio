@@ -227,8 +227,9 @@ footer a{color:var(--pg-fg2)}
 const STORE_INDEX = 'https://raw.githubusercontent.com/Spinjitsudoom/shelf-plugins/main/index.json';
 const SERVICE = 'https://shelf-plugin-store.spinjitsudoom.workers.dev';
 const STORE_REPO = 'https://github.com/Spinjitsudoom/shelf-plugins';
+const FIXTURES = new URLSearchParams(location.search).get('fixtures');
 const URLS = (() => {
-  const f = new URLSearchParams(location.search).get('fixtures');
+  const f = FIXTURES;
   const dir = 'tools/plugins-page/fixtures/';
   if (f === 'down') return { index: dir + 'missing-index.json', queue: dir + 'missing-queue.json', tags: dir + 'missing-tags.json' };
   if (f) return { index: dir + 'index.json', queue: dir + 'queue.json', tags: dir + 'tags.json' };
@@ -237,7 +238,9 @@ const URLS = (() => {
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+const safeUrl = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : '';
+// data: images are accepted only in test mode (?fixtures), never from the live store
+const imgUrl = u => safeUrl(u) || (FIXTURES && typeof u === 'string' && /^data:image\//.test(u) ? u : '');
 const PLUGINS = [];
 const view = { q: '', tag: null, dev: null, more: false };
 
@@ -252,11 +255,23 @@ async function getJson(url) {
   if (!r.ok) throw new Error(url + ' ' + r.status);
   return r.json();
 }
+// One bad entry is skipped; the rest still show.
+const str = v => typeof v === 'string' ? v : '';
+function normalize(p) {
+  if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !p.id) return null;
+  if (!Array.isArray(p.tags) || !p.tags.every(t => typeof t === 'string')) return null;
+  if (!Array.isArray(p.versions) || !p.versions.every(v => v && typeof v === 'object' && typeof v.version === 'string')) return null;
+  return {
+    id: p.id, name: str(p.name) || p.id, author: str(p.author), author_avatar: str(p.author_avatar), official: p.official === true,
+    icon: str(p.icon), tags: p.tags.slice(), summary: str(p.summary), what_it_uses: str(p.what_it_uses), homepage: str(p.homepage),
+    versions: p.versions.map(v => ({ version: v.version, toolkit: str(v.toolkit), published: str(v.published) }))
+  };
+}
 async function loadStore() {
   const list = await getJson(URLS.index);
   if (!Array.isArray(list)) throw new Error('index is not a list');
   PLUGINS.length = 0;
-  PLUGINS.push(...list.filter(p => p && p.id));
+  PLUGINS.push(...list.map(normalize).filter(Boolean));
   return PLUGINS;
 }
 async function loadTags() { return getJson(URLS.tags); }
@@ -279,8 +294,8 @@ const versionsOf = p => (p.versions || []).slice().sort((a, b) => cmpVer(b.versi
 const latest = p => versionsOf(p)[0];
 function icon(p, size) {
   const s = size ? ` style="width:${size}px;height:${size}px;border-radius:${Math.round(size * .21)}px"` : '';
-  return safeUrl(p.icon) || /^data:image\//.test(p.icon || '')
-    ? `<img class="p-img" src="${esc(p.icon)}" alt=""${s}>`
+  return imgUrl(p.icon)
+    ? `<img class="p-img" src="${esc(imgUrl(p.icon))}" alt=""${s}>`
     : `<span class="p-img blank"${s}><svg class="pi"><use href="#p-plug"/></svg></span>`;
 }
 function ago(iso) {
@@ -318,7 +333,7 @@ function matches(p) {
   const hay = [p.name, p.summary, p.author, ...tagsOf(p)].join(' ').toLowerCase();
   return hay.includes(view.q.toLowerCase());
 }
-const byline = p => `${avatar(p.author, p.author_avatar)}<a href="#" data-dev="${esc(p.author)}">${esc(p.author)}</a>${p.official ? '<span class="off">OFFICIAL</span>' : ''}`;
+const byline = p => !p.author ? '' : `${avatar(p.author, p.author_avatar)}<a href="#" data-dev="${esc(p.author)}">${esc(p.author)}</a>${p.official ? '<span class="off">OFFICIAL</span>' : ''}`;
 function drawBrowse() {
   drawChips();
   const L = PLUGINS.filter(matches);
@@ -344,12 +359,12 @@ function byDev(u) { view.dev = u; closeDr(); drawBrowse(); $('#browse').scrollIn
 // ---- Details ----
 function openDetails(id) {
   const p = PLUGINS.find(x => x.id === id); if (!p) return;
-  const n = PLUGINS.filter(x => x.author === p.author).length;
+  const n = p.author ? PLUGINS.filter(x => x.author === p.author).length : 0;
   const vs = versionsOf(p), v = vs[0];
   const home = safeUrl(p.homepage);
   $('#drawer').innerHTML = `<button class="x" data-close="1" aria-label="Close"><svg class="pi"><use href="#p-close"/></svg></button>${icon(p, 96)}<h2>${esc(p.name)}</h2>`
     + `<div class="meta">${v ? 'v' + esc(v.version) + ' · ' : ''}<code>${esc(p.id)}</code></div>`
-    + `<div class="author-box">${avatar(p.author, p.author_avatar)}<div><b>${esc(p.author)} ${p.official ? '<span class="off">OFFICIAL</span>' : ''}</b><span class="n">${n} plugin${n > 1 ? 's' : ''} in the store</span></div><a href="#" data-dev="${esc(p.author)}">More by ${esc(p.author)} →</a></div>`
+    + (!p.author ? '' : `<div class="author-box">${avatar(p.author, p.author_avatar)}<div><b>${esc(p.author)} ${p.official ? '<span class="off">OFFICIAL</span>' : ''}</b><span class="n">${n} plugin${n > 1 ? 's' : ''} in the store</span></div><a href="#" data-dev="${esc(p.author)}">More by ${esc(p.author)} →</a></div>`)
     + `<p style="margin-top:1rem">${esc(p.summary)}</p>`
     + (tagsOf(p).length ? `<div class="badges" style="margin-top:.8rem">${tagsOf(p).map(t => `<button class="b" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '')
     + `<div class="install"><p><b>To install:</b> open <b>Admin → Plugins</b> on your Shelf server, find <b>${esc(p.name)}</b> and press <b>Install</b>.</p></div>`
@@ -371,7 +386,7 @@ async function loadQueue() {
     const items = Array.isArray(data.items) ? data.items : [];
     rows.innerHTML = items.map(r => {
       const st = STATUS[r.status] ? r.status : 'checking';
-      const ic = safeUrl(r.icon) || /^data:image\//.test(r.icon || '') ? `<img class="q-ico" src="${esc(r.icon)}" alt="">` : `<span class="q-ico p-img blank" style="width:34px;height:34px;border-radius:8px"><svg class="pi"><use href="#p-plug"/></svg></span>`;
+      const ic = imgUrl(r.icon) ? `<img class="q-ico" src="${esc(imgUrl(r.icon))}" alt="">` : `<span class="q-ico p-img blank" style="width:34px;height:34px;border-radius:8px"><svg class="pi"><use href="#p-plug"/></svg></span>`;
       const link = safeUrl(r.url);
       return `<div class="q"><span class="nm">${ic}<span>${esc(r.title || r.id)}<small>${avatar(r.sender, r.avatar)}${esc(r.sender)} · ${esc(r.version)}</small></span></span>`
         + `<span class="st ${st}">${STATUS[st]}</span><span class="when">${esc(ago(r.opened))}</span>${link ? `<a class="link" href="${esc(link)}" target="_blank" rel="noopener">View →</a>` : '<span></span>'}</div>`;
@@ -398,7 +413,9 @@ document.addEventListener('keydown', e => {
 });
 $('#q').addEventListener('input', e => { view.q = e.target.value; drawBrowse(); });
 
-loadStore().then(drawBrowse).catch(showStoreDown);
+loadStore().then(() => {
+  try { drawBrowse(); } catch (e) { console.error(e); $('#grid').innerHTML = '<div class="msg">Something went wrong showing the plugins. Reload the page to try again.</div>'; }
+}, showStoreDown);
 loadQueue();
 </script>
 </body>

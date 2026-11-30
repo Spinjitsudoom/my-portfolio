@@ -19,6 +19,9 @@
   "print": "'chips: '+[...document.querySelectorAll('#chips .chip')].map(c=>c.textContent.trim()).join(' | ')"
  },
  {
+  "print": "'no-author entry: '+JSON.stringify(normalize({id:'x',tags:[],versions:[]}).author)+' byline=['+byline(normalize({id:'x',tags:[],versions:[]}))+']'"
+ },
+ {
   "js": "(()=>{document.querySelector('#chips .chip[data-t=\"sharing\"]').click()})()",
   "wait": 200
  },
@@ -112,5 +115,12 @@
  },
  {
   "print": "'down hero+submit: '+!!document.querySelector('.hero h1')+' '+!!document.querySelector('#submit .steps')"
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html",
+  "wait": 800
+ },
+ {
+  "print": "'live-mode icons (data svg, https, js): '+!!imgUrl('data:image/svg+xml,x')+' '+!!imgUrl('https://a/b.png')+' '+!!imgUrl('javascript:1')"
  }
 ]

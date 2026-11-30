@@ -46,7 +46,7 @@
   "print": "'drawer left/width: '+Math.round($('#drawer').getBoundingClientRect().left)+'/'+Math.round($('#drawer').getBoundingClientRect().width)+' of '+innerWidth"
  },
  {
-  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-details-1366.png"
+  "shot": "tools/plugins-page/out/p8-details-1366.png"
  },
  {
   "js": "(()=>{closeDr();document.getElementById('submit').scrollIntoView()})()"
@@ -59,7 +59,7 @@
   "wait": 200
  },
  {
-  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-full-1366.png",
+  "shot": "tools/plugins-page/out/p8-full-1366.png",
   "full": true
  },
  {
@@ -87,14 +87,14 @@
   "print": "'mobile drawer scrollWidth ok: '+(document.documentElement.scrollWidth===innerWidth)"
  },
  {
-  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-details-390.png"
+  "shot": "tools/plugins-page/out/p8-details-390.png"
  },
  {
   "js": "(()=>{closeDr()})()",
   "wait": 400
  },
  {
-  "shot": "/tmp/claude-1000/-var-mnt-Drive-J-3ds-My-Projects-My-website/983fa5a9-f78f-47e7-9523-939a88b9ef26/scratchpad/p8-full-390.png",
+  "shot": "tools/plugins-page/out/p8-full-390.png",
   "full": true
  },
  {
@@ -122,5 +122,278 @@
  },
  {
   "print": "'live-mode icons (data svg, https, js): '+!!imgUrl('data:image/svg+xml,x')+' '+!!imgUrl('https://a/b.png')+' '+!!imgUrl('javascript:1')"
+ },
+ {
+  "size": [
+   1366,
+   900
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=1",
+  "wait": 1200
+ },
+ {
+  "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
+ },
+ {
+  "js": "(async()=>{(()=>{window.mk=async(dir,names,extra=[])=>{const out=[];const add=(n,blob)=>{const f=new File([blob],n.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:dir+'/'+n});out.push(f)};\nfor(const n of names){const r=await fetch('tools/plugins-page/fixtures/'+dir+'/'+n);add(n,await r.blob())}for(const n of extra)add(n,'x');return out};\nwindow.realFetch=window.fetch;window.mode='ok';window.sent=null;\nwindow.fetch=(u,o)=>{if(String(u).startsWith(SERVICE+'/submit')){window.sent=JSON.parse(o.body);window.sentAuth=o.headers.Authorization;\n return Promise.resolve(window.mode==='401'?new Response(JSON.stringify({error:'Your sign-in ran out'}),{status:401}):window.mode==='409'?new Response(JSON.stringify({error:'Version 1.0.0 of plugin-ok is already published: change version in plugin.toml'}),{status:409}):new Response(JSON.stringify({number:13,url:'https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13',updated:false}),{status:200}))}\n return window.realFetch(u,o)};\nwindow.ok=()=>mk('plugin-ok',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"])})()})()"
+ },
+ {
+  "js": "takeSignIn('#session=tok123&login=marlow-dev&avatar=https%3A%2F%2Fgithub.com%2Fmarlow-dev.png')"
+ },
+ {
+  "print": "'signed in: '+F.user+' token stored: '+(sessionStorage.getItem('sf-session')==='tok123')+' hash left: ['+location.hash+']'"
+ },
+ {
+  "js": "openForm()",
+  "wait": 300
+ },
+ {
+  "print": "'form open: '+document.body.classList.contains('sf-on')+' step1: '+$('#sf .who')?.textContent.trim().slice(0,40)"
+ },
+ {
+  "js": "(async()=>{readFolder(await ok())})()",
+  "wait": 600
+ },
+ {
+  "print": "'plugin-ok marks: '+[...document.querySelectorAll('#sf .chk .k')].map(k=>k.className.replace('k ','')).join(',')"
+ },
+ {
+  "print": "'plugin-ok preview: '+!!document.querySelector('#sf .prev .card')+' / '+document.querySelector('#sf .prev h3')?.textContent+' / tags on card: '+[...document.querySelectorAll('#sf .prev .badges .b')].map(b=>b.textContent).join(',')"
+ },
+ {
+  "print": "'files line: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).find(t=>/files/.test(t))"
+ },
+ {
+  "print": "'tags from toml (Last FM, ` Lyrics`, lyrics): '+JSON.stringify(F.tags)"
+ },
+ {
+  "print": "'suggestions: '+[...document.querySelectorAll('#sf .sugg .tg')].map(t=>t.textContent.trim()).join(' | ')"
+ },
+ {
+  "print": "'send disabled (boxes unticked): '+$('#send').disabled+' / '+$('.sf-foot .why').textContent"
+ },
+ {
+  "js": "(()=>{['#t1','#t2'].forEach(q=>{if(!$(q).checked)$(q).click()})})()",
+  "wait": 100
+ },
+ {
+  "print": "'send disabled (ticked): '+$('#send').disabled+' / '+$('.sf-foot .why').textContent"
+ },
+ {
+  "shot": "tools/plugins-page/out/p9-form-1366.png"
+ },
+ {
+  "js": "(()=>{window.r=[];['a','b','c'].forEach(t=>r.push(addTag(t)));r.push(addTag('d'))})()",
+  "wait": 100
+ },
+ {
+  "print": "'sixth refused message: '+$('#sf .tagmsg')?.textContent"
+ },
+ {
+  "js": "(()=>{r.push(addTag('Bad Tag!'));r.push(addTag('LYRICS'))})()",
+  "wait": 100
+ },
+ {
+  "print": "'after a,b,c,d,Bad Tag!,LYRICS: '+JSON.stringify(F.tags)+' replies: '+JSON.stringify(r)"
+ },
+ {
+  "js": "(()=>{removeTag('a');removeTag('b');removeTag('c');removeTag('lyrics');removeTag('last-fm')})()",
+  "wait": 100
+ },
+ {
+  "print": "'no tags -> '+$('#send').disabled+' / '+$('.sf-foot .why').textContent"
+ },
+ {
+  "js": "(()=>{const i=$('#tagin');i.value='vinyl';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));i.value='Last FM,';i.dispatchEvent(new Event('input',{bubbles:true}))})()",
+  "wait": 100
+ },
+ {
+  "print": "'typed vinyl(Enter) + Last FM(comma): '+JSON.stringify(F.tags)+' new-marked: '+[...document.querySelectorAll('#sf .sel .new')].length"
+ },
+ {
+  "shot": "tools/plugins-page/out/p9-tags-1366.png"
+ },
+ {
+  "js": "(async()=>{readFolder(await mk('plugin-junk',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"].concat(['__pycache__/x.pyc']),['.git/HEAD','.git/config','.DS_Store','.venv/lib/a.py','sub/.hidden/x.py']))})()",
+  "wait": 600
+ },
+ {
+  "print": "'plugin-junk: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).find(t=>/files/.test(t))+' | counted '+F.files.length+' | paths '+F.files.map(f=>f.path).join(',')"
+ },
+ {
+  "print": "'plugin-junk marks: '+[...document.querySelectorAll('#sf .chk .k')].map(k=>k.className.replace('k ','')).join(',')"
+ },
+ {
+  "js": "(async()=>{readFolder(await mk('plugin-small',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"]))})()",
+  "wait": 600
+ },
+ {
+  "print": "'small icon line: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).filter(t=>/256|icon/.test(t)).join(' || ')"
+ },
+ {
+  "print": "'small icon send disabled: '+$('#send').disabled+' / '+$('.sf-foot .why').textContent+' / preview: '+!!document.querySelector('#sf .prev .card')"
+ },
+ {
+  "js": "(async()=>{readFolder((await ok()).map(f=>{const g=new File([f],f.name);Object.defineProperty(g,'webkitRelativePath',{value:'wrong-name/'+f.webkitRelativePath.split('/').slice(1).join('/')});return g}))})()",
+  "wait": 600
+ },
+ {
+  "print": "'wrong folder: '+[...document.querySelectorAll('#sf .chk li')].map(l=>l.textContent).find(t=>/folder/i.test(t))"
+ },
+ {
+  "js": "(async()=>{readFolder(await ok())})()",
+  "wait": 600
+ },
+ {
+  "js": "(()=>{['#t1','#t2'].forEach(q=>{if(!$(q).checked)$(q).click()});$('#notes').value='Try the Home row.';$('#notes').dispatchEvent(new Event('input',{bubbles:true}));addTag('extra');window.mode='401'})()",
+  "wait": 100
+ },
+ {
+  "js": "sendSubmission()",
+  "wait": 600
+ },
+ {
+  "print": "'401: '+$('#sf .err')?.textContent.trim()+' | still has plugin: '+(F.plugin&&F.plugin.id)+' tags: '+JSON.stringify(F.tags)+' user: '+F.user"
+ },
+ {
+  "print": "'401 sign-in button: '+!!document.querySelector('#sf .ghbtn')"
+ },
+ {
+  "shot": "tools/plugins-page/out/p9-expired-1366.png"
+ },
+ {
+  "js": "(()=>{resetForm()})()"
+ },
+ {
+  "print": "'wiped in memory: plugin='+F.plugin+' tags='+JSON.stringify(F.tags)+' notes=['+F.notes+']'"
+ },
+ {
+  "js": "resumeAfterSignIn('#session=tok456&login=marlow-dev&avatar=')",
+  "wait": 900
+ },
+ {
+  "print": "'after re-sign-in: plugin='+(F.plugin&&F.plugin.id)+' files='+F.files.length+' tags='+JSON.stringify(F.tags)+' notes=['+F.notes+'] agree='+JSON.stringify(F.agree)+' token='+F.token+' form open='+document.body.classList.contains('sf-on')"
+ },
+ {
+  "print": "'after re-sign-in send disabled: '+$('#send').disabled+' / '+$('.sf-foot .why').textContent"
+ },
+ {
+  "js": "window.mode='409'"
+ },
+ {
+  "js": "sendSubmission()",
+  "wait": 600
+ },
+ {
+  "print": "'409: '+$('#sf .err')?.textContent.trim()"
+ },
+ {
+  "js": "window.mode='ok'"
+ },
+ {
+  "js": "sendSubmission()",
+  "wait": 800
+ },
+ {
+  "print": "'200: '+$('#sf .sent h2')?.textContent+' | '+$('#sf .sent')?.textContent.match(/#\\d+/)+' | link: '+$('#sf .sent a[href*=\"/pull/13\"]')?.href"
+ },
+ {
+  "print": "'payload paths: '+sent.files.map(f=>f.path).join(',')+' | tags '+JSON.stringify(sent.tags)+' | agree '+JSON.stringify(sent.agree)+' | notes '+sent.notes+' | auth '+sentAuth"
+ },
+ {
+  "print": "'payload base64 of plugin.py decodes: '+JSON.stringify(atob(sent.files.find(f=>/plugin.py$/.test(f.path)).base64))"
+ },
+ {
+  "print": "'draft cleared: '+(sessionStorage.getItem('sf-draft')===null)"
+ },
+ {
+  "shot": "tools/plugins-page/out/p9-sent-1366.png"
+ },
+ {
+  "size": [
+   390,
+   844
+  ],
+  "mobile": true
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=1",
+  "wait": 1200
+ },
+ {
+  "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
+ },
+ {
+  "js": "(async()=>{(()=>{window.mk=async(dir,names,extra=[])=>{const out=[];const add=(n,blob)=>{const f=new File([blob],n.split('/').pop());Object.defineProperty(f,'webkitRelativePath',{value:dir+'/'+n});out.push(f)};\nfor(const n of names){const r=await fetch('tools/plugins-page/fixtures/'+dir+'/'+n);add(n,await r.blob())}for(const n of extra)add(n,'x');return out};\nwindow.realFetch=window.fetch;window.mode='ok';window.sent=null;\nwindow.fetch=(u,o)=>{if(String(u).startsWith(SERVICE+'/submit')){window.sent=JSON.parse(o.body);window.sentAuth=o.headers.Authorization;\n return Promise.resolve(window.mode==='401'?new Response(JSON.stringify({error:'Your sign-in ran out'}),{status:401}):window.mode==='409'?new Response(JSON.stringify({error:'Version 1.0.0 of plugin-ok is already published: change version in plugin.toml'}),{status:409}):new Response(JSON.stringify({number:13,url:'https://github.com/shelf-plugin-inbox/shelf-plugins/pull/13',updated:false}),{status:200}))}\n return window.realFetch(u,o)};\nwindow.ok=()=>mk('plugin-ok',[\"plugin.toml\", \"plugin.py\", \"icon.png\", \"tests/test_it.py\"])})()})()"
+ },
+ {
+  "js": "takeSignIn('#session=tok1&login=marlow-dev&avatar=')"
+ },
+ {
+  "js": "openForm()",
+  "wait": 300
+ },
+ {
+  "js": "(async()=>{readFolder(await ok())})()",
+  "wait": 600
+ },
+ {
+  "js": "(()=>{['#t1','#t2'].forEach(q=>{if(!$(q).checked)$(q).click()})})()",
+  "wait": 100
+ },
+ {
+  "print": "'mobile form scrollWidth==innerWidth: '+(document.documentElement.scrollWidth===innerWidth)+' form inner overflow: '+($('#sf').scrollWidth<=$('#sf').clientWidth)"
+ },
+ {
+  "shot": "tools/plugins-page/out/p9-form-390.png"
+ },
+ {
+  "js": "$('.sf-scrim').scrollTo(0,99999)",
+  "wait": 200
+ },
+ {
+  "shot": "tools/plugins-page/out/p9-form-390-end.png"
+ },
+ {
+  "size": [
+   1366,
+   900
+  ]
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=down",
+  "wait": 1200
+ },
+ {
+  "js": "(()=>{const s=document.createElement('style');s.textContent='*{transition:none!important}';document.head.append(s)})()"
+ },
+ {
+  "js": "takeSignIn('#session=t&login=marlow-dev&avatar=')"
+ },
+ {
+  "js": "openForm()",
+  "wait": 500
+ },
+ {
+  "print": "'down form: '+$('#sf .down')?.textContent.trim()+' | send disabled: '+$('#send').disabled+' | why: '+$('.sf-foot .why').textContent"
+ },
+ {
+  "go": "http://127.0.0.1:8765/plugins.html?fixtures=1",
+  "wait": 1000
+ },
+ {
+  "js": "(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked')}})})()"
+ },
+ {
+  "js": "takeSignIn('#session=t&login=marlow-dev&avatar=')"
+ },
+ {
+  "js": "openForm()",
+  "wait": 300
+ },
+ {
+  "print": "'no sessionStorage: user='+F.user+' form open='+document.body.classList.contains('sf-on')"
  }
 ]

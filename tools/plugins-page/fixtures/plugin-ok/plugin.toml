@@ -1,0 +1,14 @@
+id = "plugin-ok"
+name = "Fixture Ok"
+version = "1.0.0"
+author = "Test"
+toolkit = ">=1.0, <2"
+summary = "A test plugin that does nothing at all."
+what_it_uses = "Nothing: it never sends anything anywhere."
+tags = ["Last FM", " Lyrics", "lyrics"]
+
+[[server_settings]]
+key = "on"
+label = "On"
+type = "switch"
+default = true

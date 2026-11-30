@@ -134,6 +134,69 @@ footer a{color:var(--pg-fg2)}
 .author-box .av{width:44px;height:44px;font-size:1rem}
 .author-box b{display:block}.author-box span.n{color:var(--pg-fg3);font-size:.82rem}
 .author-box a{margin-left:auto;font-size:.84rem}
+/* submission form */
+.sf-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 1rem}
+.sf-on .sf-scrim{display:flex}
+.sf-on{overflow:hidden}
+.sf{background:var(--pg-bg2);border:1px solid var(--pg-border2);border-radius:16px;width:min(680px,100%);padding:1.6rem 1.6rem 1.4rem;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.6);margin-bottom:4vh}
+.sf h2{font-size:1.45rem;font-weight:800;padding-right:2.5rem}
+.sf .lead{color:var(--pg-fg2);font-size:.9rem;margin:.2rem 0 1.2rem}
+.fstep{border:1px solid var(--pg-border);background:var(--pg-surface);border-radius:12px;padding:1rem 1.1rem;margin-top:.8rem;min-width:0}
+.fstep.dim{opacity:.45;pointer-events:none}
+.fh{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.95rem}
+.fh .num{width:24px;height:24px;font-size:.75rem;margin:0;flex:none}
+.fh .done{margin-left:auto;color:var(--ok);font-size:.8rem;font-weight:600}
+.fbody{margin-top:.8rem;font-size:.88rem;color:var(--pg-fg2)}
+.ghbtn{display:inline-flex;align-items:center;gap:.55rem;background:#f0f3f6;color:#111;border:0;border-radius:8px;padding:.55rem 1rem;font:600 .88rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.ghbtn svg{width:18px;height:18px}
+.ghbtn[disabled]{opacity:.4;cursor:not-allowed}
+.who{display:flex;align-items:center;gap:.6rem}.who>span{flex:1;min-width:0}.who .av{width:30px;height:30px;font-size:.8rem}
+.who b{color:var(--pg-fg)}.who button{flex:none;background:none;border:0;color:var(--pg-fg3);font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline}
+.dz{display:block;border:2px dashed var(--pg-border2);border-radius:10px;padding:1.3rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.dz:hover,.dz.over{border-color:rgba(91,141,238,.6);background:rgba(91,141,238,.06)}
+.dz .pi{width:28px;height:28px;color:var(--pg-fg3);display:block;margin:0 auto}
+.dz b{display:block;color:var(--pg-fg);margin:.3rem 0 .1rem}
+.dz small{color:var(--pg-fg3)}
+.linkbtn{background:none;border:0;color:var(--pg-accent);font:inherit;font-size:.84rem;cursor:pointer;margin-top:.6rem;text-align:left}
+.chk{list-style:none;margin:.8rem 0 0;padding:0}
+.chk li{display:flex;gap:.5rem;font-size:.84rem;padding:.12rem 0;overflow-wrap:anywhere}
+.chk .k{width:16px;flex:none;font-weight:700}
+.chk .ok{color:var(--ok)}.chk .bad{color:var(--bad)}.chk .warn{color:var(--warn)}
+.prev-l{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pg-fg3);margin:1rem 0 .45rem}
+.prev .card{cursor:default;transform:none!important}
+.prev .card:hover{border-color:var(--pg-border)}
+.sf textarea{width:100%;min-height:72px;background:var(--pg-bg);border:1px solid var(--pg-border2);border-radius:8px;color:var(--pg-fg);font:inherit;font-size:.88rem;padding:.6rem .7rem;resize:vertical;outline:0}
+.sf textarea:focus,.tagbox:focus-within{border-color:rgba(91,141,238,.6)}
+.cb{display:flex;gap:.6rem;align-items:flex-start;margin-top:.6rem;font-size:.86rem;cursor:pointer}
+.cb input{margin-top:.25rem;accent-color:#5b8dee;width:15px;height:15px;flex:none}
+.sf-foot{display:flex;align-items:center;gap:1rem;margin-top:1.2rem}
+.sf-foot .why{color:var(--pg-fg3);font-size:.8rem;flex:1}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.sent{text-align:center;padding:1rem .5rem .4rem}
+.sent p{color:var(--pg-fg2);font-size:.92rem;margin-top:.6rem}
+.sent .big{width:64px;height:64px;border-radius:50%;background:rgba(74,222,128,.12);color:var(--ok);display:grid;place-items:center;margin:0 auto 1rem}
+.sent .big .pi{width:30px;height:30px}
+.sent .acts{margin-top:1.3rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.err,.down,.note{border-radius:10px;padding:.65rem .8rem;font-size:.86rem;margin-top:.7rem;overflow-wrap:anywhere}
+.err,.down{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:#fca5a5}
+.note{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.28);color:#fcd34d}
+.err .ghbtn{margin-top:.6rem}
+.tagbox{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;background:var(--pg-bg);border:1px solid var(--pg-border2);border-radius:8px;padding:.4rem .5rem}
+.tagbox .sel{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:600;background:rgba(91,141,238,.16);border:1px solid rgba(91,141,238,.5);color:#cfe0ff;border-radius:20px;padding:.1rem .3rem .1rem .7rem}
+.tagbox .sel button{background:none;border:0;color:inherit;cursor:pointer;display:grid;place-items:center;width:18px;height:18px;border-radius:50%}
+.tagbox .sel button:hover{background:rgba(255,255,255,.12)}
+.tagbox .sel .pi{width:12px;height:12px}
+.tagbox input{flex:1;min-width:8rem;background:none;border:0;outline:0;color:var(--pg-fg);font:inherit;font-size:.88rem;padding:.25rem}
+.new{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--warn);border:1px solid rgba(251,191,36,.4);border-radius:4px;padding:0 .3rem}
+.sugg{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem;align-items:center}
+.sugg .lbl{font-size:.75rem;color:var(--pg-fg3);margin-right:.2rem}
+.sugg .tg{background:var(--pg-surface2);border:1px solid var(--pg-border2);color:var(--pg-fg2);border-radius:20px;padding:.15rem .7rem;font:500 .8rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.sugg .tg:hover{color:var(--pg-fg);border-color:rgba(91,141,238,.5)}
+.sugg .tg i{font-style:normal;color:var(--pg-fg3);margin-left:.3rem}
+.tagmsg{color:#fcd34d;font-size:.8rem;margin-top:.5rem;min-height:0}
+.tagmsg:empty{display:none}
+.tagcount{color:var(--pg-fg3);font-size:.78rem;margin-top:.4rem}
+@media(max-width:560px){.sf{padding:1.2rem 1rem}.fstep{padding:.9rem .85rem}.sf-scrim{padding:2vh .5rem}.sf-foot{flex-wrap:wrap}.sf-foot .why{flex-basis:100%}.sf-foot .btn{width:100%;justify-content:center}}
 @media(max-width:860px){.nav-links{display:none}.hamburger{display:flex}.steps{grid-template-columns:1fr}.rules ul{columns:1}.q{grid-template-columns:1fr auto}.q .when,.q .link,.q.head>:nth-child(3),.q.head>:nth-child(4){display:none}}
 @media(max-width:560px){section{padding:3rem 0}.hero{padding-top:6.5rem}}
 </style>
@@ -146,6 +209,7 @@ footer a{color:var(--pg-fg2)}
   <symbol id="p-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
   <symbol id="p-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></g></symbol>
   <symbol id="p-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="p-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
   <symbol id="p-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
 </svg>
 
@@ -220,6 +284,8 @@ footer a{color:var(--pg-fg2)}
   <p>Built by <a href="index.html">Etienne Axiak</a> · Plugins are made by their authors and reviewed before listing. · <a href="https://github.com/Spinjitsudoom/shelf-plugins" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 
+<div id="sfRoot" class="sf-scrim" onclick="if(event.target===this)closeForm()"><div class="sf" role="dialog" aria-modal="true" aria-label="Submit a plugin" id="sf"></div></div>
+
 <div id="dr"><div class="scrim" onclick="closeDr()"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Plugin details"></aside></div>
 
 <script>
@@ -246,8 +312,6 @@ const view = { q: '', tag: null, dev: null, more: false };
 
 function toggleMenu() { $('#mobileMenu').classList.toggle('open'); }
 function closeMenu() { $('#mobileMenu').classList.remove('open'); }
-// Task 9 replaces this with the submission form.
-function openForm() { document.getElementById('submit').scrollIntoView({ behavior: 'smooth' }); }
 
 // ---- Loading ----
 async function getJson(url) {
@@ -412,6 +476,366 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')) { e.preventDefault(); openDetails(e.target.dataset.id); }
 });
 $('#q').addEventListener('input', e => { view.q = e.target.value; drawBrowse(); });
+
+// ---- Submission form ----
+// ===== Same rules as store/worker/src/rules.js and shelf/plugins/manifest.py: keep them in step. =====
+const RULES = { maxFiles: 300, maxBytes: 5 * 1024 * 1024, iconMin: 256, iconMaxBytes: 500 * 1024, maxTags: 5 };
+const ID_RE = /^[a-z0-9][a-z0-9-]{0,62}$/;
+const TAG_RE = /^[a-z0-9][a-z0-9-]{0,19}$/;
+const STARTER_TAGS = ['home', 'lyrics', 'covers', 'sharing', 'discord', 'last-fm', 'theme', 'playlists', 'autoplay', 'stats'];
+// "Last FM", " Lyrics", "last_fm" -> "last-fm", "lyrics", "last-fm"
+const normTag = t => String(t ?? '').trim().toLowerCase().replace(/[\s_]+/g, '-');
+// Dotfiles, dot-folders (.git, .venv, .DS_Store) and __pycache__ are never sent.
+const isJunk = rel => rel.split('/').some(seg => seg.startsWith('.') || seg === '__pycache__');
+// ===== end of the shared rules =====
+
+const F = { user: null, avatar: '', token: null, plugin: null, files: [], tags: [], notes: '', agree: [false, false], known: {}, tagMsg: '', error: '', expired: false, signinError: '', down: false, sending: false, sent: null, left: 0, iconUrl: '', pendingTags: null };
+const SS = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* the page still works until reload */ } },
+  del(k) { try { sessionStorage.removeItem(k); } catch { /* ignore */ } }
+};
+
+// plugin.toml: only the plain top-level keys the checks need (everything before the first [table])
+function tomlTop(t) { const i = t.search(/^\s*\[/m); return i < 0 ? t : t.slice(0, i); }
+function tomlStr(t, k) { const m = tomlTop(t).match(new RegExp('^\\s*' + k + '\\s*=\\s*(?:"((?:[^"\\\\]|\\\\.)*)"|\'([^\']*)\')', 'm')); return m ? (m[1] ?? m[2] ?? '').replace(/\\(["\\])/g, '$1') : ''; }
+function tomlList(t, k) {
+  const m = tomlTop(t).match(new RegExp('^\\s*' + k + '\\s*=\\s*\\[([\\s\\S]*?)\\]', 'm'));
+  return m ? [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"|'([^']*)'/g)].map(x => x[1] ?? x[2] ?? '') : [];
+}
+// PNG: signature, then IHDR holds width and height as big-endian numbers
+async function pngSize(file) {
+  const b = new Uint8Array(await file.slice(0, 24).arrayBuffer());
+  const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (b.length < 24 || sig.some((v, i) => b[i] !== v) || String.fromCharCode(...b.slice(12, 16)) !== 'IHDR') return null;
+  const dv = new DataView(b.buffer);
+  return [dv.getUint32(16), dv.getUint32(20)];
+}
+
+function checks(p) {
+  const c = [];
+  const add = (good, yes, no, bad = 'bad') => c.push([good ? 'ok' : bad, good ? yes : no]);
+  add(p.hasToml, 'plugin.toml found', 'No plugin.toml in the folder');
+  if (p.hasToml) {
+    add(ID_RE.test(p.id), 'Id: ' + p.id, 'Id is missing or not lowercase letters, digits and dashes');
+    if (ID_RE.test(p.id)) add(p.top === p.id, 'Folder is named ' + p.id, `The folder must be named after the id: rename "${p.top || '(none)'}" to "${p.id}"`);
+    add(!!p.name && !!p.version, 'Name and version: ' + p.name + ' ' + p.version, 'Name or version is missing');
+    add(!!p.summary, 'Summary', 'No summary');
+    add(!!p.uses, 'Says what it uses and sends', 'No what_it_uses');
+  }
+  add(p.hasPy, 'plugin.py found', 'No plugin.py');
+  add(p.hasIcon, 'icon.png found', 'No icon.png (a square PNG, at least 256×256)');
+  if (p.hasIcon) {
+    if (!p.size) c.push(['bad', "icon.png isn't a PNG"]);
+    else {
+      const [w, h] = p.size;
+      add(w === h, `Image is ${w}×${h} and square`, `Image must be square (it's ${w}×${h})`);
+      if (w === h) add(w >= RULES.iconMin, 'Image is at least 256×256', `Image must be at least 256×256 (it's ${w}×${h})`);
+    }
+    add(p.iconBytes <= RULES.iconMaxBytes, 'Image is under 500 KB', `Image must be at most 500 KB (it's ${Math.ceil(p.iconBytes / 1024)} KB)`);
+  }
+  const kb = Math.max(1, Math.round(p.bytes / 1024));
+  add(p.count <= RULES.maxFiles && p.bytes <= RULES.maxBytes, `${p.count} files, ${kb} KB` + (p.left ? ` (${p.left} hidden or cache files left out)` : ''),
+    `${p.count} files, ${kb} KB: at most ${RULES.maxFiles} files and 5 MB`);
+  add(p.hasTests, 'Has tests', 'No tests/ folder: the reviewer will ask for some', 'warn');
+  return c;
+}
+const hasBad = cs => cs.some(c => c[0] === 'bad');
+
+// list: File[] (from the folder picker, or a drop, with webkitRelativePath set)
+async function readFolder(list) {
+  const all = [...list].map(f => ({ path: (f.webkitRelativePath || f.name), file: f }));
+  const top = all.length && all[0].path.includes('/') ? all[0].path.split('/')[0] : '';
+  const rel = e => e.path.includes('/') ? e.path.split('/').slice(1).join('/') : e.path;
+  const kept = all.filter(e => !isJunk(rel(e)));
+  F.files = kept.map(e => ({ path: top ? top + '/' + rel(e) : e.path, file: e.file }));
+  const at = name => kept.find(e => rel(e) === name);
+  const toml = at('plugin.toml'), icon = at('icon.png');
+  let t = '';
+  try { t = toml ? await toml.file.text() : ''; } catch { t = ''; }
+  let size = null;
+  if (icon) { try { size = await pngSize(icon.file); } catch { size = null; } }
+  if (F.iconUrl) { try { URL.revokeObjectURL(F.iconUrl); } catch { /* ignore */ } F.iconUrl = ''; }
+  if (icon && size) { try { F.iconUrl = URL.createObjectURL(icon.file); } catch { /* ignore */ } }
+  F.plugin = {
+    top, id: tomlStr(t, 'id'), name: tomlStr(t, 'name'), version: tomlStr(t, 'version'), summary: tomlStr(t, 'summary'), uses: tomlStr(t, 'what_it_uses'),
+    hasToml: !!toml, hasPy: !!at('plugin.py'), hasIcon: !!icon, hasTests: kept.some(e => rel(e).startsWith('tests/')),
+    size, iconBytes: icon ? icon.file.size : 0, count: kept.length, left: all.length - kept.length, bytes: kept.reduce((n, e) => n + e.file.size, 0), tomlTags: tomlList(t, 'tags')
+  };
+  F.error = '';
+  const initial = F.pendingTags || F.plugin.tomlTags;
+  F.pendingTags = null;
+  setTags(initial);
+  renderForm();
+}
+
+// ---- Tags ----
+// Adds one tag the way the service and the checker read it. Returns '' when added or ignored, else the reason it was refused.
+function addTag(raw) {
+  const t = normTag(raw);
+  if (!t) return '';
+  if (!TAG_RE.test(t)) { F.tagMsg = `"${t.slice(0, 30)}" can only have lowercase letters, digits and dashes, at most 20 characters`; tagsChanged(); return F.tagMsg; }
+  if (F.tags.includes(t)) { F.tagMsg = ''; tagsChanged(); return ''; }
+  if (F.tags.length >= RULES.maxTags) { F.tagMsg = `At most ${RULES.maxTags} tags: remove one to add "${t}"`; tagsChanged(); return F.tagMsg; }
+  F.tags.push(t); F.tagMsg = '';
+  tagsChanged();
+  return '';
+}
+function removeTag(t) { F.tags = F.tags.filter(x => x !== t); F.tagMsg = ''; tagsChanged(); }
+function setTags(list) {
+  F.tags = []; F.tagMsg = '';
+  const n = [...new Set((list || []).map(normTag).filter(Boolean))];
+  n.forEach(t => { if (TAG_RE.test(t) && F.tags.length < RULES.maxTags) F.tags.push(t); });
+  if (n.length > RULES.maxTags) F.tagMsg = `${n.length} tags found: the first ${RULES.maxTags} are kept`;
+}
+// The picker: chosen tags with an input, then suggestions (with how many plugins use each). Enter or a comma adds what's typed.
+function tagPicker(el, initial) {
+  if (initial) setTags(initial);
+  const sugg = Object.keys(F.known).filter(t => !F.tags.includes(t)).sort((a, b) => F.known[b] - F.known[a] || a.localeCompare(b)).slice(0, 12);
+  el.innerHTML = `<div class="tagbox">${F.tags.map(t => `<span class="sel">${esc(t)}${F.known[t] === undefined ? ' <span class="new">new</span>' : ''}<button type="button" data-rmtag="${esc(t)}" aria-label="Remove ${esc(t)}"><svg class="pi"><use href="#p-close"/></svg></button></span>`).join('')}`
+    + `<input id="tagin" placeholder="${F.tags.length ? 'Add another' : 'Type a tag'}" autocomplete="off" aria-label="Add a tag" maxlength="40"></div>`
+    + `<div class="tagmsg" role="status">${esc(F.tagMsg)}</div>`
+    + (sugg.length ? `<div class="sugg"><span class="lbl">Used by others</span>${sugg.map(t => `<button type="button" class="tg" data-addtag="${esc(t)}">${esc(t)}${F.known[t] ? `<i>${esc(F.known[t])}</i>` : ''}</button>`).join('')}</div>` : '')
+    + `<div class="tagcount">${F.tags.length} of ${RULES.maxTags} tags. A new tag appears for everyone once a plugin that uses it is published.</div>`;
+  const inp = el.querySelector('#tagin');
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const v = inp.value; inp.value = ''; addTag(v); focusTag(); }
+    else if (e.key === 'Backspace' && !inp.value && F.tags.length) removeTag(F.tags[F.tags.length - 1]);
+  });
+  inp.addEventListener('input', () => {
+    if (!inp.value.includes(',')) return;
+    const parts = inp.value.split(','), rest = parts.pop();
+    parts.forEach(addTag);
+    focusTag(rest);
+  });
+  inp.addEventListener('blur', () => { if (inp.value.trim()) { const v = inp.value; inp.value = ''; addTag(v); } });
+}
+function focusTag(text) { const i = $('#tagin'); if (i) { if (text) i.value = text; i.focus(); } }
+function tagsChanged() {
+  const el = $('#tagpick'); if (el) tagPicker(el);
+  const pv = $('#sfprev'); if (pv) pv.innerHTML = previewCard();
+  refreshSend();
+}
+
+// ---- Sign in ----
+// The service sends the developer back to this page with the session after the #.
+function takeSignIn(hash) {
+  const h = new URLSearchParams(String(hash || '').replace(/^#/, ''));
+  const err = h.get('signin-error');
+  if (err) { F.signinError = err; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ } return 'error'; }
+  const token = h.get('session');
+  if (!token) return '';
+  F.token = token; F.user = h.get('login') || '';
+  F.avatar = h.get('avatar') || '';
+  F.expired = false; F.signinError = '';
+  SS.set('sf-session', token); SS.set('sf-login', F.user); SS.set('sf-avatar', F.avatar);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
+  return 'ok';
+}
+function loadSession() {
+  const t = SS.get('sf-session');
+  if (t && !F.token) { F.token = t; F.user = SS.get('sf-login') || ''; F.avatar = SS.get('sf-avatar') || ''; }
+}
+async function signIn() { await saveDraft(); location.href = SERVICE + '/login'; }
+function signOut() { F.token = null; F.user = null; F.avatar = ''; ['sf-session', 'sf-login', 'sf-avatar'].forEach(SS.del); renderForm(); }
+
+// ---- Keeping the draft across the sign-in redirect ----
+// Tags and notes go in sessionStorage; the plugin's files in IndexedDB (they can be megabytes). Both are best effort.
+const IDB = { name: 'shelf-plugin-form', store: 'draft' };
+function idb() {
+  return new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open(IDB.name, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(IDB.store);
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  });
+}
+async function idbPut(v) { const d = await idb(); return new Promise((res, rej) => { const tx = d.transaction(IDB.store, 'readwrite'); if (v === null) tx.objectStore(IDB.store).delete('files'); else tx.objectStore(IDB.store).put(v, 'files'); tx.oncomplete = () => { d.close(); res(); }; tx.onerror = () => { d.close(); rej(tx.error); }; }); }
+async function idbGet() { const d = await idb(); return new Promise((res, rej) => { const q = d.transaction(IDB.store).objectStore(IDB.store).get('files'); q.onsuccess = () => { d.close(); res(q.result); }; q.onerror = () => { d.close(); rej(q.error); }; }); }
+async function saveDraft() {
+  if (!F.plugin && !F.tags.length && !F.notes) return;
+  SS.set('sf-draft', JSON.stringify({ tags: F.tags, notes: F.notes, agree: F.agree, hadFiles: !!F.plugin }));
+  if (F.plugin) { try { await idbPut(F.files.map(e => ({ path: e.path, blob: e.file }))); } catch { /* the developer drops the folder again */ } }
+}
+async function restoreDraft() {
+  let d = null;
+  try { d = JSON.parse(SS.get('sf-draft') || 'null'); } catch { d = null; }
+  if (!d) return false;
+  F.pendingTags = Array.isArray(d.tags) ? d.tags : null;
+  F.notes = typeof d.notes === 'string' ? d.notes : '';
+  F.agree = Array.isArray(d.agree) && d.agree.length === 2 ? d.agree.map(Boolean) : [false, false];
+  let files = null;
+  if (d.hadFiles) { try { files = await idbGet(); } catch { files = null; } }
+  if (files && files.length) {
+    const list = files.map(e => { const f = new File([e.blob], e.path.split('/').pop(), { type: e.blob.type }); Object.defineProperty(f, 'webkitRelativePath', { value: e.path }); return f; });
+    await readFolder(list);
+  } else if (F.pendingTags) { setTags(F.pendingTags); F.pendingTags = null; }
+  return true;
+}
+function clearDraft() { SS.del('sf-draft'); idbPut(null).catch(() => { /* ignore */ }); }
+// What the page does when the developer comes back from GitHub (the tests call it too)
+async function resumeAfterSignIn(hash) {
+  const r = takeSignIn(hash);
+  if (r) {
+    await restoreDraft();
+    await openForm(true);
+  }
+  return r;
+}
+function resetForm() { Object.assign(F, { user: null, avatar: '', token: null, plugin: null, files: [], tags: [], notes: '', agree: [false, false], tagMsg: '', error: '', expired: false, sending: false, sent: null }); }
+
+// ---- The form ----
+async function openForm(keepState) {
+  loadSession();
+  if (!keepState) { F.sent = null; F.error = ''; }
+  renderForm();
+  document.body.classList.add('sf-on');
+  try {
+    const d = await loadTags();
+    const list = Array.isArray(d) ? d.map(t => ({ tag: t, count: 0 })) : (d && Array.isArray(d.tags) ? d.tags : []);
+    F.known = {};
+    list.forEach(x => { if (x && typeof x.tag === 'string') F.known[x.tag] = Number(x.count) || 0; });
+    F.down = false;
+  } catch {
+    F.known = Object.fromEntries(STARTER_TAGS.map(t => [t, 0]));
+    F.down = true;
+  }
+  renderForm();
+}
+function closeForm() { document.body.classList.remove('sf-on'); }
+
+function previewCard() {
+  const p = F.plugin; if (!p) return '';
+  const img = F.iconUrl ? `<img class="p-img" src="${esc(F.iconUrl)}" alt="">` : '<span class="p-img blank"><svg class="pi"><use href="#p-plug"/></svg></span>';
+  return `<div class="card"><div class="card-top">${img}<div><h3>${esc(p.name)}</h3><div class="by">${avatar(F.user || 'you', F.avatar)}<span>${esc(F.user || 'you')}</span></div><div class="ver-s">v${esc(p.version)}</div></div></div>`
+    + `<p>${esc(p.summary)}</p><div class="badges">${F.tags.map(t => `<span class="b">${esc(t)}</span>`).join('')}</div>`
+    + `<div class="uses"><svg class="pi"><use href="#p-eye"/></svg><span>${esc(p.uses)}</span></div></div>`;
+}
+function sendState() {
+  const p = F.plugin;
+  if (!F.user || !F.token) return F.expired ? 'Sign in again to send.' : 'Sign in first.';
+  if (F.down) return "Sending isn't possible right now.";
+  if (!p) return 'Add your plugin.';
+  if (hasBad(checks(p))) return 'Fix the red items first.';
+  if (!F.tags.length) return 'Choose at least one tag.';
+  if (!(F.agree[0] && F.agree[1])) return 'Tick both boxes to send.';
+  return '';
+}
+function refreshSend() {
+  const why = sendState(), b = $('#send'), w = $('.sf-foot .why');
+  if (b) b.disabled = !!why || F.sending;
+  if (w) w.textContent = why || (F.sending ? 'Sending…' : 'Ready to send.');
+}
+function renderForm() {
+  const el = $('#sf'); if (!el) return;
+  const x = '<button class="x" onclick="closeForm()" aria-label="Close"><svg class="pi"><use href="#p-close"/></svg></button>';
+  if (F.sent) {
+    const s = F.sent, link = safeUrl(s.url);
+    const what = `<b>${esc(F.plugin ? F.plugin.name + ' ' + F.plugin.version : 'Your plugin')}</b>`;
+    el.innerHTML = `${x}<div class="sent"><div class="big"><svg class="pi"><use href="#p-check"/></svg></div><h2 style="padding:0">Sent for review</h2>`
+      + (s.updated ? `<p>Your submission <b>#${esc(s.number)}</b> is updated with ${what}. The full check runs again, which takes about a minute.</p>` : `<p>${what} is submission <b>#${esc(s.number)}</b>. The full check (loading it and running its tests) takes about a minute.</p>`)
+      + `<p>You'll get an email from GitHub when it's reviewed, or if anything needs changing. You can follow it under <a href="#queue" onclick="closeForm()">In review</a>.</p>`
+      + `<div class="acts">${link ? `<a class="btn btn-secondary btn-sm" href="${esc(link)}" target="_blank" rel="noopener">View the pull request ↗</a>` : ''}<a class="btn btn-secondary btn-sm" href="#queue" onclick="closeForm()">See it in the queue</a><button class="btn btn-secondary btn-sm" onclick="sendAnother()">Send another</button></div></div>`;
+    return;
+  }
+  const p = F.plugin, cs = p ? checks(p) : [], bad = hasBad(cs), signed = !!(F.user && F.token);
+  const typed = $('#notes'); if (typed) F.notes = typed.value;
+  el.innerHTML = `${x}<h2>Submit a plugin</h2><p class="lead">New plugin or a new version of yours. It's reviewed before it's listed, usually within a few days.</p>`
+    + (F.down ? `<div class="down">The store's service can't be reached right now, so sending isn't possible. Try again in a little while.</div>` : '')
+    + `<div class="fstep"><div class="fh"><span class="num">1</span>Sign in${signed ? '<span class="done">✓ Done</span>' : ''}</div><div class="fbody">`
+    + (signed ? `<div class="who">${avatar(F.user, F.avatar)}<span>Signed in as <b>${esc(F.user)}</b>. Your plugin will be listed under this name.</span><button onclick="signOut()">Not you?</button></div>`
+      : (F.expired ? `<div class="err" role="alert">Your sign-in ran out: sign in again. Your plugin, tags and notes are kept.</div>` : '')
+        + (F.signinError ? `<div class="err" role="alert">${esc(F.signinError)}</div>` : '')
+        + `<p style="margin:.7rem 0">Your GitHub account is how people see who made the plugin, and how you'll hear back about the review.</p><button class="ghbtn" onclick="signIn()"${F.down ? ' disabled' : ''}><svg><use href="#p-gh"/></svg>Sign in with GitHub</button>`)
+    + `</div></div>`
+    + `<div class="fstep ${signed || p ? '' : 'dim'}"><div class="fh"><span class="num">2</span>Your plugin${p && !bad ? '<span class="done">✓ Looks good</span>' : ''}</div><div class="fbody">`
+    + (p ? '' : `<label class="dz" id="dz"><svg class="pi"><use href="#p-upload"/></svg><b>Drop your plugin's folder here</b><small>or click to choose it · plugin.toml, plugin.py, icon.png and the rest</small><input type="file" id="fin" webkitdirectory multiple hidden></label>`)
+    + (p ? `<ul class="chk">${cs.map(c => `<li><span class="k ${c[0]}">${c[0] === 'ok' ? '✓' : c[0] === 'warn' ? '!' : '✕'}</span><span>${esc(c[1])}</span></li>`).join('')}</ul>`
+      + `<button class="linkbtn" onclick="chooseAgain()">${bad ? 'Fix it and choose the folder again' : 'Choose a different folder'}</button>` : '')
+    + `</div></div>`
+    + (p && !bad ? `<div class="fstep"><div class="fh"><span class="num">3</span>Tags</div><div class="fbody"><p style="margin-bottom:.6rem">One to five words that help people find it. Click one to add it, or type your own and press Enter.</p><div id="tagpick"></div>`
+      + `<div class="prev-l">How it will look in the store</div><div class="prev" id="sfprev">${previewCard()}</div></div></div>` : '')
+    + `<div class="fstep ${signed && p && !bad ? '' : 'dim'}"><div class="fh"><span class="num">${p && !bad ? 4 : 3}</span>For the reviewer</div><div class="fbody">`
+    + `<textarea id="notes" placeholder="Anything the reviewer should know: what's new in this version, how to try it, accounts it needs…"></textarea>`
+    + `<label class="cb"><input type="checkbox" id="t1" ${F.agree[0] ? 'checked' : ''}>Its code is readable (not minified or obfuscated) and mine to share as open source.</label>`
+    + `<label class="cb"><input type="checkbox" id="t2" ${F.agree[1] ? 'checked' : ''}>It does only what it says, and sends nothing anywhere its "what it uses" doesn't mention.</label></div></div>`
+    + (F.error ? `<div class="err" role="alert">${esc(F.error)}</div>` : '')
+    + `<div class="sf-foot"><span class="why"></span><button class="btn btn-primary" id="send" disabled onclick="sendSubmission()">Send for review</button></div>`;
+  const notes = $('#notes'); notes.value = F.notes; notes.oninput = () => { F.notes = notes.value; };
+  ['#t1', '#t2'].forEach((s, i) => { $(s).onchange = e => { F.agree[i] = e.target.checked; refreshSend(); }; });
+  const tp = $('#tagpick'); if (tp) tagPicker(tp);
+  const fin = $('#fin');
+  if (fin) {
+    fin.onchange = e => readFolder(e.target.files);
+    const dz = $('#dz');
+    dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
+    dz.ondragleave = () => dz.classList.remove('over');
+    dz.ondrop = async e => { e.preventDefault(); dz.classList.remove('over'); const out = await filesFromDrop(e.dataTransfer); if (out.length) readFolder(out); };
+  }
+  refreshSend();
+}
+function chooseAgain() { F.plugin = null; F.files = []; F.error = ''; renderForm(); }
+function sendAnother() { F.plugin = null; F.files = []; F.tags = []; F.notes = ''; F.agree = [false, false]; F.sent = null; F.error = ''; renderForm(); }
+// Dropped folders arrive as directory entries: walk them and give each File its path, like the folder picker does.
+async function filesFromDrop(dt) {
+  const out = [];
+  const entries = [...(dt.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  const readAll = r => new Promise((res, rej) => { const all = []; const next = () => r.readEntries(es => es.length ? (all.push(...es), next()) : res(all), rej); next(); });
+  const walk = async (en, path) => {
+    if (en.isFile) await new Promise(r => en.file(f => { Object.defineProperty(f, 'webkitRelativePath', { value: path + f.name }); out.push(f); r(); }, r));
+    else for (const c of await readAll(en.createReader())) await walk(c, path + en.name + '/');
+  };
+  const dirs = entries.filter(e => e.isDirectory);
+  if (dirs.length === 1 && entries.length === 1) await walk(dirs[0], '');
+  else if (entries.length) { F.error = 'Drop one plugin folder, not loose files.'; renderForm(); }
+  return out;
+}
+
+// ---- Sending ----
+function b64(buf) {
+  const u = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+async function sendSubmission() {
+  if (F.sending || sendState()) return;
+  F.sending = true; F.error = '';
+  const b = $('#send'); if (b) { b.disabled = true; b.textContent = 'Sending…'; }
+  try {
+    const files = [];
+    for (const e of F.files) files.push({ path: e.path, base64: b64(await e.file.arrayBuffer()) });
+    const r = await fetch(SERVICE + '/submit', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + F.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ files, tags: F.tags, notes: F.notes, agree: [true, true] })
+    });
+    let body = null; try { body = await r.json(); } catch { body = null; }
+    if (r.ok && body && body.number !== undefined) {
+      F.sent = body; clearDraft(); loadQueue();
+    } else if (r.status === 401) {
+      // Keep the plugin, tags and notes; only the sign-in is gone.
+      F.token = null; F.user = null; F.expired = true;
+      ['sf-session', 'sf-login', 'sf-avatar'].forEach(SS.del);
+      await saveDraft();
+    } else {
+      F.error = (body && typeof body.error === 'string' && body.error) || `Sending didn't work (error ${r.status}). Try again in a little while.`;
+    }
+  } catch {
+    F.error = "Sending isn't possible right now. Check your connection and try again in a little while.";
+  }
+  F.sending = false;
+  renderForm();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeForm(); });
+document.addEventListener('click', e => {
+  const rm = e.target.closest('[data-rmtag]'); if (rm) { removeTag(rm.dataset.rmtag); focusTag(); return; }
+  const ad = e.target.closest('[data-addtag]'); if (ad) { addTag(ad.dataset.addtag); focusTag(); }
+});
+// Back from GitHub: the session (or an error) is in the address after the #
+loadSession();
+if (/[#&](session|signin-error)=/.test(location.hash)) resumeAfterSignIn(location.hash);
 
 loadStore().then(() => {
   try { drawBrowse(); } catch (e) { console.error(e); $('#grid').innerHTML = '<div class="msg">Something went wrong showing the plugins. Reload the page to try again.</div>'; }

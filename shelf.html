@@ -97,6 +97,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 .pill span{color:var(--pg-fg2)}
 .pi{width:1em;height:1em;flex:none;vertical-align:-.125em}
 .pill .pi{width:16px;height:16px;color:#7c9cf5}
+.pill[hidden]{display:none}
 .feat-icon .pi{width:21px;height:21px;color:#60a5fa}
 .btn .pi{width:16px;height:16px}
 
@@ -702,6 +703,7 @@ footer a{color:var(--pg-fg2)}
       <a class="btn btn-secondary" href="https://github.com/Spinjitsudoom/shelf" target="_blank" rel="noopener">View Source</a>
     </div>
     <div class="hero-pills">
+      <div class="pill" id="dlCount" hidden><svg class="pi" aria-hidden="true"><use href="#p-download"/></svg><span></span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-server"/></svg><span>Linux, Windows &amp; Docker server</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-phone"/></svg><span>Android app + Android Auto</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-computer"/></svg><span>Windows, Mac &amp; Linux players</span></div>
@@ -2300,6 +2302,31 @@ $('sSearch').addEventListener('input', e => {
 
 refresh();
 renderView();
+})();
+</script>
+<script>
+/* Download counter: adds up the app files (installers and packages) in every GitHub
+   release, leaving out the update-check files the apps fetch by themselves. */
+(function(){
+  const REPO='Spinjitsudoom/shelf', KEY='dl:'+REPO, el=document.getElementById('dlCount');
+  const APP=/\.(apk|exe|deb|rpm|dmg|zip|flatpak|appimage|tar\.gz)$/i;
+  const show=n=>{ if(!n) return; el.querySelector('span').textContent=n.toLocaleString('en-GB')+(n===1?' download':' downloads'); el.hidden=false; };
+  try{ const c=JSON.parse(sessionStorage.getItem(KEY)); if(c && Date.now()-c.t<6e5) return show(c.n); }catch(e){}
+  (async()=>{
+    let n=0;
+    for(let page=1; page<10; page++){
+      const r=await fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=100&page='+page);
+      if(!r.ok) return;
+      const rels=await r.json();
+      for(const rel of rels){
+        if(rel.tag_name==='crowd-data') continue;
+        for(const a of rel.assets) if(APP.test(a.name)) n+=a.download_count;
+      }
+      if(rels.length<100) break;
+    }
+    try{ sessionStorage.setItem(KEY, JSON.stringify({n, t:Date.now()})); }catch(e){}
+    show(n);
+  })().catch(()=>{});
 })();
 </script>
 </body>

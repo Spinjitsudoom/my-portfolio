@@ -52,7 +52,7 @@ The pages (`*.html`) and `sitemap.xml` stay at the top: their names are the site
 `shelf.html`, `loft.html`, `droppix.html`, `matchbox.html` and `artisync.html` have the same structure, class names and page CSS (the `--pg-*` tokens). When you change one, change the others to match. A new project page should start as a copy of one of them.
 
 1. **Nav:** `← Etienne Axiak` (`.nav-back`) on the left, then `.nav-links` (Features, Download, Setup, GitHub; ArtiSync also has FAQ). Below 860px a `.hamburger` opens `#mobileMenu` via `toggleMenu()`/`closeMenu()`.
-2. **Hero:** `.hero-logo`, `.tag`, an `h1` with `.grad`, the lead text, `.hero-btns`, and `.hero-pills`.
+2. **Hero:** `.hero-logo`, `.tag`, an `h1` with `.grad`, the lead text, `.hero-btns`, and `.hero-pills`. The first pill, `#dlCount`, is the download counter: a small script at the end of the page adds up the `download_count` of the app files (`.apk`, `.exe`, `.dmg`, `.deb`, `.rpm`, `.flatpak`, `.AppImage`, `.zip`, `.tar.gz`) in every GitHub release of the page's repo (`REPO` in the script). It leaves out the update-check files the apps fetch by themselves (`.yml`, `.json`, `.blockmap`) and Shelf's `crowd-data` release. It keeps the total in `sessionStorage` for 10 minutes, because GitHub allows 60 anonymous requests an hour per visitor, and the pill stays hidden if GitHub doesn't answer.
 3. **Demo:** `.demo-section` holds the interactive app recreation.
 4. **Features:** `#features` with `h2.sh` and a `.features-grid` of `.feat` cards.
 5. **Download:** `#download` on `--pg-bg2`, with "Get <span>X</span>", `.dl-card`s, `.dl-source`, and the "All builds are vX.Y.Z" line.

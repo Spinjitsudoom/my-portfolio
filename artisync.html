@@ -122,6 +122,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 .pill span{color:var(--pg-fg2)}
 .pi{width:1em;height:1em;flex:none;vertical-align:-.125em}
 .pill .pi{width:16px;height:16px;color:#7c9cf5}
+.pill[hidden]{display:none}
 .feat-icon .pi{width:21px;height:21px;color:#60a5fa}
 .btn .pi{width:16px;height:16px}
 
@@ -420,6 +421,7 @@ footer a{color:var(--pg-fg2)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v8m-3.5-3.5 3.5 3.5 3.5-3.5"/></g></symbol>
   <symbol id="p-arrow" viewBox="0 0 24 24"><path d="M12 4v13m-5.5-5.5L12 17l5.5-5.5M5 20.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="p-computer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></g></symbol>
   <symbol id="p-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></g></symbol>
@@ -476,6 +478,7 @@ footer a{color:var(--pg-fg2)}
       <a class="btn btn-secondary" href="https://github.com/Spinjitsudoom/ArtiSync" target="_blank" rel="noopener">View Source</a>
     </div>
     <div class="hero-pills">
+      <div class="pill" id="dlCount" hidden><svg class="pi" aria-hidden="true"><use href="#p-download"/></svg><span></span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-computer"/></svg><span>Windows, macOS &amp; Linux</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-layers"/></svg><span>Deezer, MusicBrainz or Spotify</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-note"/></svg><span>No account needed</span></div>
@@ -1500,6 +1503,31 @@ const DZ = {"Avenged Sevenfold":[[572786,"Sounding The Seventh Trumpet","2002","
   // ── Start: open the first unfinished album, like the app ──
   applyTheme('Dark');
   openAlbum(ALBUMS.find(a => a.status !== 'done'));
+})();
+</script>
+<script>
+/* Download counter: adds up the app files (installers and packages) in every GitHub
+   release, leaving out the update-check files the apps fetch by themselves. */
+(function(){
+  const REPO='Spinjitsudoom/ArtiSync', KEY='dl:'+REPO, el=document.getElementById('dlCount');
+  const APP=/\.(apk|exe|deb|rpm|dmg|zip|flatpak|appimage|tar\.gz)$/i;
+  const show=n=>{ if(!n) return; el.querySelector('span').textContent=n.toLocaleString('en-GB')+(n===1?' download':' downloads'); el.hidden=false; };
+  try{ const c=JSON.parse(sessionStorage.getItem(KEY)); if(c && Date.now()-c.t<6e5) return show(c.n); }catch(e){}
+  (async()=>{
+    let n=0;
+    for(let page=1; page<10; page++){
+      const r=await fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=100&page='+page);
+      if(!r.ok) return;
+      const rels=await r.json();
+      for(const rel of rels){
+        if(rel.tag_name==='crowd-data') continue;
+        for(const a of rel.assets) if(APP.test(a.name)) n+=a.download_count;
+      }
+      if(rels.length<100) break;
+    }
+    try{ sessionStorage.setItem(KEY, JSON.stringify({n, t:Date.now()})); }catch(e){}
+    show(n);
+  })().catch(()=>{});
 })();
 </script>
 </body>

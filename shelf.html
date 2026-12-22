@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.">
+<meta name="description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: Shelf Radio, mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Mac, Linux, any browser and Subsonic apps.">
 <title>Shelf — self-hosted music server and player | Etienne Axiak</title>
 <link rel="canonical" href="https://spinjitsudoom.github.io/my-portfolio/shelf.html">
 <meta name="theme-color" content="#0a0a0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Etienne Axiak">
 <meta property="og:title" content="Shelf — self-hosted music server and player">
-<meta property="og:description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.">
+<meta property="og:description" content="Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: Shelf Radio, mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Mac, Linux, any browser and Subsonic apps.">
 <meta property="og:url" content="https://spinjitsudoom.github.io/my-portfolio/shelf.html">
 <meta property="og:image" content="https://spinjitsudoom.github.io/my-portfolio/assets/og/shelf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shelf: a self-hosted music server and player">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shelf", "description": "Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Linux, any browser and Subsonic apps.", "url": "https://spinjitsudoom.github.io/my-portfolio/shelf.html", "image": "https://spinjitsudoom.github.io/my-portfolio/assets/og/shelf.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows, Android, Web browser", "softwareVersion": "2.1.7", "downloadUrl": "https://spinjitsudoom.github.io/my-portfolio/shelf.html#download", "license": "https://spdx.org/licenses/AGPL-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne Axiak", "url": "https://spinjitsudoom.github.io/my-portfolio/", "sameAs": ["https://github.com/Spinjitsudoom"]}, "sameAs": ["https://github.com/Spinjitsudoom/shelf"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Shelf", "description": "Shelf is a free, self-hosted music server for your own CD rips, with the features of a big streaming app: Shelf Radio, mixes, lyrics, podcasts, offline downloads, DJ-style transitions and plugins. Server for Linux, Windows and Docker (Raspberry Pi too); players for Android, Windows, Mac, Linux, any browser and Subsonic apps.", "url": "https://spinjitsudoom.github.io/my-portfolio/shelf.html", "image": "https://spinjitsudoom.github.io/my-portfolio/assets/og/shelf.jpg", "applicationCategory": "MultimediaApplication", "operatingSystem": "Linux, Windows, Android, Web browser", "softwareVersion": "2.1.7", "downloadUrl": "https://spinjitsudoom.github.io/my-portfolio/shelf.html#download", "license": "https://spdx.org/licenses/AGPL-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne Axiak", "url": "https://spinjitsudoom.github.io/my-portfolio/", "sameAs": ["https://github.com/Spinjitsudoom"]}, "sameAs": ["https://github.com/Spinjitsudoom/shelf"]}</script>
 <link rel="icon" type="image/svg+xml" href="assets/logos/shelf.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,18 +339,59 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 .s-badge{display:inline-block;font-size:11px;font-weight:700;font-stretch:85%;color:var(--ink-2);white-space:nowrap;padding:1px 6px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--rule)}
 .s-badge.lossless{color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 40%,transparent)}
 
-/* home */
-.s-hero{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:end;margin-top:18px;padding:20px;border-radius:16px;
-  background:color-mix(in srgb,var(--album,var(--cobalt)) 20%,var(--sleeve));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--album,var(--cobalt)) 22%,var(--rule))}
-.s-hero-art{display:block;border-radius:3px}
-.s-hero-title{margin:0 0 6px;font-size:max(22px,min(34px,5.4cqi));line-height:1.02;font-weight:900;font-stretch:125%;letter-spacing:-.025em;text-wrap:balance}
-.s-hero-title button:hover,.s-hero-artist:hover{text-decoration:underline}
-.s-hero-artist{font-size:15px;font-weight:650}
-.s-hero-line{margin:5px 0 16px;color:var(--ink-2)}
-.s-hero-stack{position:relative;aspect-ratio:1}
-.s-hero-stack .s-case{position:absolute;inset:0}
-.s-hero-stack .s-case:nth-child(1){transform:translate(-6%,4%) rotate(-7deg)}
-.s-hero-stack .s-case:nth-child(2){transform:translate(5%,-2%) rotate(4deg)}
+/* home (Shelf 2.1.7's Home: Shelf Radio, On your shelf, Because you played; from the app's style.css) */
+.s-radio{margin-top:18px;padding:22px 24px 16px;border-radius:14px;background:var(--sleeve);box-shadow:inset 0 0 0 1px var(--rule)}
+.s-radio-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.s-radio-text{flex:1 1 280px;min-width:0}
+.s-radio-kind{margin:0 0 5px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.s-radio-title{margin:0 0 7px;font-size:max(21px,min(31px,4.6cqi));font-weight:900;font-stretch:115%;letter-spacing:-.02em;line-height:1.05;overflow-wrap:anywhere}
+.s-radio-line{margin:0;color:var(--ink-2);max-width:58ch;line-height:1.4}
+.s-radio-now{margin:5px 0 0;font-size:12.5px;color:var(--ink-2);min-height:1.4em}
+.s-radio-now b{color:var(--ink)}
+.s-radio-title.static{opacity:.5;animation:s-static .18s steps(2) infinite}
+@keyframes s-static{50%{opacity:.3}}
+.s-radio-knob{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:5px solid var(--rule);background:var(--cobalt);color:var(--cobalt-ink);box-shadow:var(--shadow)}
+.s-radio-knob svg{width:30px;height:30px}
+.s-radio-knob:hover{filter:brightness(1.08)}
+.s-radio-bands{display:inline-flex;gap:4px;margin-top:16px;padding:4px;border-radius:10px;background:var(--tray);box-shadow:inset 0 1px 3px rgb(0 0 0/.18)}
+.s-radio-bands button{min-height:34px;padding:6px 14px;border-radius:7px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.s-radio-bands button[aria-checked="true"]{background:var(--cobalt);color:var(--cobalt-ink)}
+.s-dial{position:relative;margin-top:10px;height:84px;border-radius:8px;background:var(--tray);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.s-dial.grab{cursor:grabbing}
+.s-dial:focus-visible,.s-radio-bands button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.s-dial-track{position:absolute;inset:0 auto 0 0;will-change:transform}
+.s-dial-track.ease{transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.s-dial-ticks{position:absolute;top:9px;height:28px;opacity:.8;
+  background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px var(--min)) -.5px 6px/100% 16px no-repeat,
+    repeating-linear-gradient(90deg,var(--rule) 0 2px,transparent 2px var(--maj)) -1px 0/100% 28px no-repeat}
+.s-dial-station{position:absolute;top:44px;transform:translateX(-50%);white-space:nowrap;padding:5px 7px;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.s-dial-station:hover,.s-dial-station.on{color:var(--ink)}
+.s-dial-station.home{color:var(--cobalt)}
+.s-dial-needle{position:absolute;left:50%;top:4px;height:46px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--cobalt);pointer-events:none}
+.s-row-sub{margin:-8px 0 12px;color:var(--ink-2)}
+.s-shelf-stand{display:flex;align-items:flex-end;gap:14px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.s-shelf-face{flex:0 0 128px;width:128px;transition:transform .15s ease}
+.s-shelf-face .s-case{box-shadow:0 8px 16px -8px rgba(0,0,0,.7)}
+.s-shelf-face:hover,.s-shelf-face:focus-visible{transform:translateY(-6px)}
+.s-shelf-plank{height:11px;border-radius:2px;background:var(--rule);box-shadow:0 8px 14px -8px rgba(0,0,0,.6)}
+.s-played{display:flex;flex-wrap:wrap;gap:20px}
+.s-played-feature{flex:1 1 300px;min-width:0;display:flex;gap:18px;align-items:center;padding:16px;border-radius:10px;background:var(--sleeve);box-shadow:inset 0 0 0 1px var(--rule)}
+.s-played-art{flex:0 0 140px;width:140px}
+.s-played-text{min-width:0}
+.s-played-kind{margin:0 0 4px;font-size:12px;font-weight:750;color:var(--cobalt)}
+.s-played-title{margin:0 0 5px;font-size:21px;font-weight:850;line-height:1.1;overflow-wrap:anywhere}
+.s-played-title button:hover,.s-played-names button:hover{text-decoration:underline}
+.s-played-sub{margin:0 0 12px;color:var(--ink-2)}
+.s-played-list{flex:1 1 260px;min-width:0;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.s-played-row{display:flex;align-items:center;gap:12px;padding:5px;border-radius:6px}
+.s-played-row:hover{background:var(--hover)}
+.s-played-thumb{flex:0 0 42px;width:42px}
+.s-played-names{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.s-played-names button{max-width:100%;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-played-names span{max-width:100%;color:var(--ink-2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-played-why{flex:none;color:var(--ink-2);font-size:11.5px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.s-dial-track.ease,.s-shelf-face{transition:none}.s-radio-title.static{animation:none}}
 .s-row-shelf{display:grid;grid-auto-flow:column;grid-auto-columns:138px;gap:18px;overflow-x:auto;margin:0 -24px;padding:4px 24px 12px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
 .s-shelf{display:grid;gap:22px 18px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 .s-card{display:block;min-width:0}
@@ -403,7 +444,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 @container (max-width:560px){
   .s-row.pl,.s-track-head.pl{grid-template-columns:28px minmax(0,1fr) 40px 44px 0 30px 40px}
   .s-row.pl .s-alb,.s-track-head.pl .s-alb{visibility:hidden}
-  .s-hero{grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px}
+  .s-radio{padding:16px 14px 12px}
+  .s-radio-knob{width:62px;height:62px}
+  .s-dial-station{font-size:12px}
+  .s-shelf-face{flex-basis:104px;width:104px}
+  .s-played-feature{flex-direction:column;align-items:flex-start}
+  .s-played-art{flex-basis:auto;width:120px}
+  .s-played-why{display:none}
   .s-album-hero-inner{grid-template-columns:120px minmax(0,1fr);gap:16px}
 }
 .s-pill-wrap{display:flex;justify-content:center;margin:-2px 0}
@@ -531,6 +578,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;ali
 .dl-badge.win{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25);color:#60a5fa}
 .dl-badge.android{background:rgba(163,230,53,.08);border-color:rgba(163,230,53,.25);color:#a3e635}
 .dl-badge.docker{background:rgba(14,165,233,.1);border-color:rgba(14,165,233,.28);color:#38bdf8}
+.dl-badge.mac{background:rgba(226,232,240,.08);border-color:rgba(226,232,240,.24);color:#e2e8f0}
 .dl-badge.web{background:rgba(200,200,200,.08);border-color:rgba(200,200,200,.2);color:#cbd5e1}
 .dl-card-actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
 .dl-toggle{background:none;border:1px solid var(--pg-border2);color:var(--pg-fg2);border-radius:8px;padding:.45rem .9rem;font-size:.85rem;cursor:pointer;transition:color .2s,border-color .2s;font-family:inherit}
@@ -614,6 +662,8 @@ footer a{color:var(--pg-fg2)}
   <symbol id="p-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></g></symbol>
   <symbol id="p-health" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></g></symbol>
   <symbol id="p-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></g></symbol>
+  <symbol id="p-radio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-5"/><path d="M6.5 16h6M6.5 12.5h6"/><circle cx="16.5" cy="14" r="2.2"/></g></symbol>
+  <symbol id="p-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a5 5 0 0 1 4.8 6.4l-1 3.5a2.3 2.3 0 0 1-3.9 1L14.8 16H9.2l-1.6 1.9a2.3 2.3 0 0 1-3.9-1l-1-3.5A5 5 0 0 1 7.5 7z"/><path d="M8 10v3.5M6.25 11.75h3.5"/><path d="M15.5 11h.01M17.5 13h.01"/></g></symbol>
   <symbol id="p-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -654,8 +704,9 @@ footer a{color:var(--pg-fg2)}
     <div class="hero-pills">
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-server"/></svg><span>Linux, Windows &amp; Docker server</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-phone"/></svg><span>Android app + Android Auto</span></div>
-      <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-computer"/></svg><span>Windows &amp; Linux players</span></div>
+      <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-computer"/></svg><span>Windows, Mac &amp; Linux players</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-globe"/></svg><span>Any browser</span></div>
+      <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-gamepad"/></svg><span>Game controllers</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-store"/></svg><span>Plugins</span></div>
       <div class="pill"><svg class="pi" aria-hidden="true"><use href="#p-lock"/></svg><span>AGPL-3.0</span></div>
     </div>
@@ -800,7 +851,7 @@ footer a{color:var(--pg-fg2)}
         <div id="sToast"></div>
       </div>
     </div>
-    <p class="demo-hint">Interactive demo with a made-up library. Open an album or a mix tape, play a song, try the queue, Mix on the <em>Late Drive</em> playlist, the devices button, <strong>+</strong> in Your Library to make a playlist from a few words, and Settings to install plugins from the plugin store.</p>
+    <p class="demo-hint">Interactive demo with a made-up library. Turn the <strong>Shelf Radio</strong> dial on Home and rest on a station, switch between Genres and Decades, open an album or a mix tape, try the queue, Mix on the <em>Late Drive</em> playlist, the devices button, <strong>+</strong> in Your Library to make a playlist from a few words, and Settings to install plugins from the plugin store.</p>
   </div>
 </section>
 
@@ -813,7 +864,7 @@ footer a{color:var(--pg-fg2)}
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-devices"/></svg></div>
         <h3>Your music, everywhere</h3>
-        <p>Stream to any browser (desktop, phone or TV), the native <strong>Android app</strong> with Android Auto, lock-screen controls and a home-screen widget, and desktop players for Windows and Linux with media-key support. Pick a device under <strong>Play on</strong> and the music moves there, picking up at the same spot. On an iPhone, use a <strong>Subsonic app</strong>.</p>
+        <p>Stream to any browser (desktop, phone or TV), the native <strong>Android app</strong> with Android Auto, lock-screen controls and a home-screen widget, and desktop players for Windows, Mac and Linux with media-key support. Pick a device under <strong>Play on</strong> and the music moves there, picking up at the same spot. On an iPhone, use a <strong>Subsonic app</strong>.</p>
       </div>
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-plug"/></svg></div>
@@ -828,7 +879,17 @@ footer a{color:var(--pg-fg2)}
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-sparkle"/></svg></div>
         <h3>Made for you</h3>
-        <p><strong>Shelf Mixes</strong>, On Repeat, Discover, song and artist radio, and <strong>mood mixes</strong> (Workout, Chill, Party, Feel Good, Melancholy and Heavy), new every day and drawn as mix tapes. Songs are matched on how they actually sound as well as artist, genre, tempo and key, and suggestions learn from the songs you skip. <strong>Home</strong> learns too: rows like “More like” your favourite artists and “From artists you follow”, with the rows you use most moving up over time.</p>
+        <p><strong>Shelf Mixes</strong>, On Repeat, Discover, song and artist radio, and <strong>mood mixes</strong> (Workout, Chill, Party, Feel Good, Melancholy and Heavy), new every day and drawn as mix tapes. Songs are matched on how they actually sound as well as artist, genre, tempo and key, and suggestions learn from the songs you skip. <strong>Crowd picks</strong> add which songs people tend to play together, learned from ListenBrainz's public listening data: your server downloads the list, and nothing about your library or listening leaves it. <strong>Autoplay</strong> keeps to the kind of music and the era you started from, and plays album versions before live, demo and remix ones.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-radio"/></svg></div>
+        <h3>Shelf Radio</h3>
+        <p><strong>New in 2.1.7.</strong> Home opens on a radio dial. Switch between <strong>Genres</strong> and <strong>Decades</strong>, turn the dial (drag it, swipe, scroll sideways, use the arrow keys or a controller) and rest on a station for endless music from your shelf. <strong>Your station</strong> picks up from what you played last. Below it, <strong>On your shelf</strong> stands the albums you keep coming back to face out, and <strong>Because you played</strong> picks albums that go with your favourite of the week, each with its reason. Turn the dial in the demo above.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-gamepad"/></svg></div>
+        <h3>Play it with a game controller</h3>
+        <p><strong>New in 2.1.</strong> Plug a controller into the computer by the TV and press any button: Shelf turns into <strong>console mode</strong>, with bigger text and covers, a short menu down the left and a Now Playing laid out for a TV. The stick moves, A plays, B goes back, the D-pad seeks and changes the volume, and an on-screen keyboard comes up for search and signing in. Touch the mouse and it goes back. Works in the browser and the desktop players (Steam and JoyToKey can stay on), and a controller works on Android too.</p>
       </div>
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-podcast"/></svg></div>
@@ -848,7 +909,7 @@ footer a{color:var(--pg-fg2)}
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-phone"/></svg></div>
         <h3>A native Android app</h3>
-        <p>Built with Kotlin, Compose and Media3: swipe to skip, synced lyrics, editable playlists, offline downloads, Android Auto, and Now Playing as a jewel case or a spinning record. It plays on with the screen off or the app swiped away. <strong>Shelf Lite</strong> stays available for older phones.</p>
+        <p>Built with Kotlin, Compose and Media3: swipe to skip, synced lyrics, editable playlists, offline downloads, Android Auto, and Now Playing as a jewel case or a spinning record. <strong>Smart shuffle</strong> mixes in a song that fits after every three, and the notification has a heart to add the song playing to Favourites. It plays on with the screen off or the app swiped away. <strong>Shelf Lite</strong> stays available for older phones.</p>
       </div>
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-update"/></svg></div>
@@ -898,7 +959,7 @@ footer a{color:var(--pg-fg2)}
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-server"/></svg></div>
         <h3>Quick with big libraries</h3>
-        <p>On a test library of <strong>100,000 songs</strong>, a full scan takes 23 seconds, a rescan with nothing new takes 2.5, and most pages open in under a second. The day's Mixes are made ahead of time in the background. On a small computer like a <strong>Raspberry Pi</strong>, the admin can have songs measured only at night (1 to 7 a.m.) or not at all.</p>
+        <p>On a test library of <strong>100,000 songs</strong>, a full scan takes 23 seconds, a rescan with nothing new takes 2.5, and most pages open in under a second. The day's Mixes and Home are made ahead of time in the background. <strong>Search</strong> puts the song you typed first, even misspelt, and the album version before live ones. On a small computer like a <strong>Raspberry Pi</strong>, the admin can have songs measured only at night (1 to 7 a.m.) or not at all.</p>
       </div>
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-volume"/></svg></div>
@@ -908,12 +969,12 @@ footer a{color:var(--pg-fg2)}
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-store"/></svg></div>
         <h3>Plugins</h3>
-        <p><strong>New in 2.0.</strong> Add new things to Shelf from the <a href="plugins.html">plugin store</a>: rows on Home, entries in song, album and playlist menus, lyrics sources, colour themes and pages of their own. Each person installs the ones they want in <strong>Settings → Plugins</strong>, and they work in every app, Android included. Every plugin is read and tested before it is listed, and developers can start from the <a href="plugins.html#browse">plugin template</a>. Try it in the demo above.</p>
+        <p>Add new things to Shelf from the <a href="plugins.html">plugin store</a>: rows on Home, entries in song, album and playlist menus, lyrics sources, colour themes, panels on album and artist pages, sidebar entries, pages of their own, and short <strong>effects over Shelf itself</strong>, like a storm rolling in when a playlist starts. A plugin <strong>asks first</strong>, listing in plain words what it needs, and its pages run sealed off from the rest of Shelf. Each person installs the ones they want in <strong>Settings → Plugins</strong>, and they work in every app, Android included. Every plugin is read and tested before it is listed, and developers can start from the <a href="plugins.html#browse">plugin template</a>. Try it in the demo above.</p>
       </div>
       <div class="feat">
         <div class="feat-icon"><svg class="pi" aria-hidden="true"><use href="#p-lock"/></svg></div>
         <h3>Private by default</h3>
-        <p>Fonts and icons are served by Shelf itself. Each outside lookup (lyrics, videos, artist info, new releases) sends only artist, title and album names, and each one can be turned off in <code>config.toml</code>. Away from home, a <strong>secure address</strong> keeps sign-ins and music encrypted, and the apps move to it by themselves. Subsonic app passwords and API keys can't change or remove accounts, so one lost with a phone can't take yours over.</p>
+        <p>Fonts and icons are served by Shelf itself. Each outside lookup (lyrics, videos, artist info, new releases) sends only artist, title and album names, and each one can be turned off in <code>config.toml</code>. Away from home, a <strong>secure address</strong> keeps sign-ins and music encrypted, and the apps move to it by themselves. Subsonic app passwords and API keys can't change or remove accounts, so one lost with a phone can't take yours over. In a <strong>private session</strong>, what you play stays in your own history and mixes but out of Friend activity, Blends, plugins and scrobbles.</p>
       </div>
     </div>
   </div>
@@ -1060,6 +1121,23 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
 
         <div class="dl-card">
           <div>
+            <div class="dl-badge mac">macOS · Apple Silicon &amp; Intel</div>
+            <h3>Mac player</h3>
+          </div>
+          <p>The same desktop player for the Mac, with the media keys and the Mac's own playback controls.</p>
+          <div class="dl-card-actions">
+            <a class="btn btn-primary btn-sm" href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.1.7/Shelf-2.1.7-mac.dmg" target="_blank" rel="noopener"><svg class="pi" aria-hidden="true"><use href="#p-arrow"/></svg>Download</a>
+            <button class="dl-toggle" onclick="toggleInstall(this)">▼ Install guide</button>
+          </div>
+          <div class="dl-install" style="display:none">
+            <p>1. Open <code>Shelf-2.1.7-mac.dmg</code> and drag Shelf into Applications. (Or use <a href="https://github.com/Spinjitsudoom/shelf/releases/download/v2.1.7/Shelf-2.1.7-mac.zip" target="_blank" rel="noopener">the .zip</a>, which unzips to <code>Shelf.app</code>.)</p>
+            <p>2. It isn't signed by Apple, so the first time open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. On macOS 14 and older, right-click Shelf and choose Open.</p>
+            <p>3. Enter your server's address and sign in.</p>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div>
             <div class="dl-badge">Linux · Debian / Ubuntu / Mint</div>
             <h3>.deb package</h3>
           </div>
@@ -1157,9 +1235,9 @@ bash run.sh</pre><button class="dl-cb-copy" onclick="dlCopy(this)">Copy</button>
       <div class="stack-card"><div class="stack-layer">Web app</div><div class="stack-val">Vanilla HTML · CSS · JS modules, no build step</div></div>
       <div class="stack-card"><div class="stack-layer">Audio</div><div class="stack-val">ffmpeg · Essentia (numpy on Windows) · Chromaprint · Web Audio · mutagen</div></div>
       <div class="stack-card"><div class="stack-layer">Players</div><div class="stack-val">Android (Kotlin · Compose · Media3) · Electron · Flatpak</div></div>
-      <div class="stack-card"><div class="stack-layer">Metadata</div><div class="stack-val">MusicBrainz · Cover Art Archive · LRCLIB · Wikipedia · yt-dlp · podcast feeds</div></div>
+      <div class="stack-card"><div class="stack-layer">Metadata</div><div class="stack-val">MusicBrainz · Cover Art Archive · LRCLIB · Wikipedia · ListenBrainz · yt-dlp · podcast feeds</div></div>
       <div class="stack-card"><div class="stack-layer">Packaging</div><div class="stack-val">PyInstaller · Inno Setup · electron-builder · Docker (amd64 · arm64)</div></div>
-      <div class="stack-card"><div class="stack-layer">CI / Builds</div><div class="stack-val">GitHub Actions on Linux &amp; Windows</div></div>
+      <div class="stack-card"><div class="stack-layer">CI / Builds</div><div class="stack-val">GitHub Actions on Linux, Windows &amp; macOS</div></div>
     </div>
   </div>
 </section>
@@ -1432,6 +1510,7 @@ function ctxTracks(ctx) {
   if (kind === 'artist') return { tracks: popular(id), name: id };
   if (kind === 'search') return { tracks: searchHits(id).tracks, name: `Search: ${id}` };
   if (kind === 'sotd') return { tracks: [sotd()], name: 'Song of the day' };
+  if (kind === 'radio') { const s = stationOf(id); return { tracks: radioTracks(s), name: `${s.key === 'you' ? S.dial.seed.title : s.name} Radio` }; }
   return { tracks: ALL, name: 'Your shelf' };
 }
 
@@ -1454,7 +1533,7 @@ function next(auto = false) {
     let j; do { j = Math.floor(Math.random() * S.queue.length); } while (j === S.idx);
     S.idx = j;
   } else if (S.idx + 1 < S.queue.length) S.idx++;
-  else if (S.repeat === 'all' || !auto) S.idx = 0;
+  else if (S.repeat === 'all' || !auto || S.ctx.startsWith('radio:')) S.idx = 0;   // radio is endless
   else { S.playing = false; S.pos = 0; refresh(); return; }
   S.pos = 0; if (!auto) S.playing = true; refresh();
 }
@@ -1631,30 +1710,177 @@ function sotdRow() {
     <button class="s-card-title" data-play="sotd:|0">${esc(t.title)}</button>
     <div class="s-card-sub">${esc(t.artist)}</div></div></div></section>`;
 }
-function homeView() {
-  const t = cur();
-  let hero;
-  if (t) {
-    const a = t.album;
-    const line = S.playing ? `Playing “${esc(t.title)}”` : S.pos > 1 ? `Paused at ${fmt(S.pos)} in “${esc(t.title)}”` : `Up now: “${esc(t.title)}”`;
-    hero = `<section class="s-hero" style="${albVars(a)}">
-      <button class="s-hero-art" data-go="album:${a.id}" aria-label="Open ${esc(a.title)}">${caseHtml(a)}</button>
-      <div><h2 class="s-hero-title"><button data-go="album:${a.id}">${esc(a.title)}</button></h2>
-        <button class="s-hero-artist" data-go="artist:${esc(a.artist)}">${esc(a.artist)}</button>
-        <p class="s-hero-line">${line}</p>
-        <div class="s-actions"><button class="s-btn s-btn-album" data-act="toggle">${ic(S.playing ? 'pause' : 'play')}${S.playing ? 'Pause' : 'Resume'}</button><button class="s-btn" data-go="album:${a.id}">Open album</button></div>
-      </div></section>`;
-  } else {
-    hero = `<section class="s-hero"><div class="s-hero-stack">${RAW.slice(0, 3).map(a => caseHtml(a)).join('')}</div>
-      <div><h2 class="s-hero-title">Put something on</h2><p class="s-hero-line">Shuffle the whole shelf, or pick an album below.</p>
-      <div class="s-actions"><button class="s-btn s-btn-primary" data-play="all:|0" data-shuffle="1">${ic('shuffle')}Shuffle everything</button></div></div></section>`;
+// ── Home (Shelf 2.1.7): Shelf Radio, On your shelf, Because you played ─────────
+// The stations the server makes of this library (browse.dial_stations): genres in the app's dial
+// order, decades oldest first, each with its three artists; Your station comes first on both bands.
+const DIAL_GENRES = [['Ambient','sn'],['Electronic','sn sb'],['Pop','sb'],['Folk','nh lg'],['Indie','gh sw lg'],['Rock','gh fa cc sw'],['Punk','cc']];
+const decadeOf = a => Math.floor(a.year / 10) * 10;
+const station = (key, name, albums) => ({ key, name, albums, artists: [...new Set(albums.map(a => a.artist))].slice(0, 3) });
+const STATIONS = {
+  genres: DIAL_GENRES.map(([g, ids]) => station(`genre:${g}`, g, ids.split(' ').map(id => ALB[id]))),
+  decades: [...new Set(RAW.map(decadeOf))].sort().map(d => station(`decade:${d}`, `${d}s`, RAW.filter(a => decadeOf(a) === d))),
+};
+const ON_SHELF = ['gh','sn','fa','sb','cc'].map(id => ALB[id]);      // what you keep coming back to
+const PLAYED = { seed: ALB.gh, picks: [['lg','crowd'],['fa','crowd'],['nh','sound'],['sw','genre'],['sb','era'],['sn','together']] };
+const WHY = { crowd:'Listeners pair them', sound:'Sounds alike', era:'Same era', genre:'Same genre', together:'Played together here' };
+const DIAL_REST = 550;
+const dialStep = () => ($('sView').clientWidth < 600 ? 112 : 148);
+S.dial = { band: 'genres', where: { genres: 0, decades: 0 }, pos: 0, timer: 0, seed: PL.late.tracks[0] };
+function dialBands() {
+  const t = S.dial.seed;
+  const you = { key: 'you', name: 'Your station', artists: [...new Set([t.artist, ...ON_SHELF.map(a => a.artist)])].slice(0, 3) };
+  return { genres: [you, ...STATIONS.genres], decades: [you, ...STATIONS.decades] };
+}
+const stationCtx = s => `radio:${s.key}`;
+const stationOf = key => { const b = dialBands(); return [...b.genres, ...b.decades].find(s => s.key === key); };
+const near = (a, b) => (GENRE[a.album.id] === GENRE[b.album.id] ? 0 : .5) + Math.abs(energy(a) - energy(b)) + Math.abs(a.bpm - b.bpm) / 200;
+function radioTracks(s) {
+  if (s.key === 'you') { const t = S.dial.seed; return [t, ...varied(ALL.filter(x => x.album !== t.album).sort((a, b) => near(t, a) - near(t, b)), 15)]; }
+  const lists = s.albums.map((a, i) => a.tracks.slice(i % a.tracks.length).concat(a.tracks.slice(0, i % a.tracks.length))), out = [];
+  while (lists.some(l => l.length)) lists.forEach(l => l.length && out.push(l.shift()));
+  return out;
+}
+function stationLine(s) {
+  if (s.key === 'you') return 'Picks up from what you played last, steered by what you play and what other listeners pair together.';
+  return `${s.name} from your shelf: ${s.artists.join(', ')}, and what other listeners play with them.`;
+}
+const stationTitle = (s, live) => `${live && !S.playing ? 'Paused on' : 'Tuned to'} ${s.key === 'you' ? 'your station' : s.name}`;
+function radioHtml() {
+  const D = S.dial, s = dialBands()[D.band][D.where[D.band]], live = S.ctx === stationCtx(s), t = cur();
+  const knob = live
+    ? `<button class="s-radio-knob" data-act="toggle" aria-label="${S.playing ? 'Pause' : 'Play'}">${ic(S.playing ? 'pause' : 'play')}</button>`
+    : `<button class="s-radio-knob" data-dial-play aria-label="Play ${esc(s.name)}">${ic('play')}</button>`;
+  return `<section class="s-radio" aria-label="Shelf Radio">
+    <div class="s-radio-top"><div class="s-radio-text">
+      <p class="s-radio-kind">Shelf Radio</p>
+      <h2 class="s-radio-title">${esc(stationTitle(s, live))}</h2>
+      <p class="s-radio-line">${esc(stationLine(s))}</p>
+      <p class="s-radio-now">${live && t ? `Now playing <b>${esc(t.title)}</b> · ${esc(t.artist)}` : ''}</p>
+    </div>${knob}</div>
+    <div class="s-radio-bands" role="radiogroup" aria-label="Band">${['genres', 'decades'].map(b =>
+      `<button type="button" role="radio" data-band="${b}" aria-checked="${b === D.band}">${b === 'genres' ? 'Genres' : 'Decades'}</button>`).join('')}</div>
+    <div class="s-dial" data-dial tabindex="0" role="slider" aria-label="Tuning dial" aria-valuetext="${esc(s.name)}"><div class="s-dial-track"></div><div class="s-dial-needle" aria-hidden="true"></div></div>
+  </section>`;
+}
+// The dial turns like the app's (views.js wireDial): drag it, scroll sideways, arrow keys or tap a
+// station; resting on one for a moment plays it, passing one plays nothing. Home is drawn again on
+// every change here, so where the dial stands lives in S.dial and this runs after each draw.
+function wireDial() {
+  const dial = $('sView').querySelector('[data-dial]');
+  if (!dial) return;
+  const D = S.dial, sec = dial.closest('.s-radio'), track = dial.querySelector('.s-dial-track'), title = sec.querySelector('.s-radio-title');
+  const list = () => dialBands()[D.band];
+  const nearest = () => Math.round(Math.max(0, Math.min(list().length - 1, D.pos)));
+  let drag = null, dragged = false, wheelT = 0;
+  function draw() {
+    const w = dialStep(), st = list();
+    track.innerHTML = `<div class="s-dial-ticks" style="left:${-w * 2}px;width:${(st.length + 3) * w}px;--maj:${w / 2}px;--min:${w / 10}px"></div>`
+      + st.map((s, i) => `<button type="button" tabindex="-1" class="s-dial-station${s.key === 'you' ? ' home' : ''}" style="left:${i * w}px" data-i="${i}">${esc(s.name)}</button>`).join('');
+    move(D.pos, false, true);
   }
+  function move(p, ease = false, quiet = false) {
+    const st = list();
+    D.pos = Math.max(-0.4, Math.min(st.length - 0.6, p));
+    track.classList.toggle('ease', ease);
+    track.style.transform = `translateX(${dial.clientWidth / 2 - D.pos * dialStep()}px)`;
+    const n = nearest(), off = Math.abs(D.pos - n);
+    track.querySelectorAll('.s-dial-station').forEach(e => e.classList.toggle('on', +e.dataset.i === n && off < .2));
+    dial.setAttribute('aria-valuetext', st[n].name);
+    if (quiet) return;
+    clearTimeout(D.timer);
+    title.classList.add('static');
+    title.textContent = off > .2 ? 'Between stations' : `Tuning to ${st[n].name}…`;
+  }
+  function settle() {
+    const n = nearest();
+    move(n, true);
+    D.where[D.band] = n;
+    D.timer = setTimeout(() => tune(list()[n]), DIAL_REST);
+  }
+  function tune(s, again = false) {
+    if (!again && S.ctx === stationCtx(s)) { renderView(true); return; }   // already on: carry on
+    if (s.key === 'you' && cur() && !S.ctx.startsWith('radio:')) D.seed = cur();
+    playCtx(stationCtx(s), 0);
+  }
+  dial.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, p: D.pos, t: performance.now(), v: 0, moved: false, id: e.pointerId }; });
+  dial.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true; dial.setPointerCapture(drag.id); dial.classList.add('grab');
+    }
+    const now = performance.now(), p = drag.p - dx / dialStep();
+    drag.v = (p - D.pos) / Math.max(1, now - drag.t) * 1000; drag.t = now;
+    move(p);
+  });
+  const letGo = () => {
+    if (drag?.moved) {
+      dial.classList.remove('grab');
+      move(D.pos + Math.max(-3, Math.min(3, drag.v * .12)));
+      settle();
+      dragged = true; setTimeout(() => { dragged = false; });
+    }
+    drag = null;
+  };
+  dial.addEventListener('pointerup', letGo);
+  dial.addEventListener('pointercancel', letGo);
+  dial.addEventListener('click', e => { const b = e.target.closest('.s-dial-station'); if (b && !dragged) { move(+b.dataset.i, true); settle(); } });
+  dial.addEventListener('wheel', e => {   // sideways scrolling or Shift+wheel turns it; a plain wheel scrolls the page
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+    if (!d) return;
+    e.preventDefault(); move(D.pos + d / dialStep());
+    clearTimeout(wheelT); wheelT = setTimeout(settle, 140);
+  }, { passive: false });
+  dial.addEventListener('keydown', e => {
+    const to = { ArrowLeft: nearest() - 1, ArrowRight: nearest() + 1, Home: 0, End: list().length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); move(Math.max(0, Math.min(list().length - 1, to)), true); settle();
+  });
+  sec.querySelectorAll('[data-band]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.band === D.band) return;
+    D.band = b.dataset.band; D.pos = D.where[D.band];
+    sec.querySelectorAll('[data-band]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    draw(); settle();
+  }));
+  sec.addEventListener('click', e => { if (e.target.closest('[data-dial-play]')) tune(list()[nearest()], true); });
+  const sized = new ResizeObserver(() => { if (dial.isConnected) move(D.pos, false, true); else sized.disconnect(); });
+  sized.observe(dial);
+  draw();
+}
+function shelfHtml() {
+  return `<section><h2 class="s-section-title">On your shelf</h2><p class="s-row-sub">What you keep coming back to</p>
+    <div class="s-shelf-stand">${ON_SHELF.map(a => `<button class="s-shelf-face" data-go="album:${a.id}" aria-label="${esc(a.title)} by ${esc(a.artist)}">${caseHtml(a)}</button>`).join('')}</div>
+    <div class="s-shelf-plank" aria-hidden="true"></div></section>`;
+}
+function playedHtml() {
+  const [[fid, fwhy], ...rest] = PLAYED.picks, f = ALB[fid];
+  return `<section><h2 class="s-section-title">Because you played “${esc(PLAYED.seed.title)}”</h2>
+    <div class="s-played">
+      <div class="s-played-feature">
+        <button class="s-played-art" data-go="album:${f.id}" aria-label="${esc(f.title)} by ${esc(f.artist)}">${caseHtml(f)}</button>
+        <div class="s-played-text">
+          <p class="s-played-kind">${fwhy === 'crowd' ? 'Listeners’ first pick' : 'Top pick'}</p>
+          <h3 class="s-played-title"><button data-go="album:${f.id}">${esc(f.title)}</button></h3>
+          <p class="s-played-sub">${esc(f.artist)} · on your shelf, never played</p>
+          <button class="s-btn s-btn-primary" data-play="album:${f.id}|0">${ic('play')}Play</button>
+        </div>
+      </div>
+      <ol class="s-played-list">${rest.slice(0, 5).map(([id, why]) => { const a = ALB[id]; return `
+        <li class="s-played-row"><button class="s-played-thumb" data-go="album:${a.id}" aria-label="${esc(a.title)} by ${esc(a.artist)}">${caseHtml(a)}</button>
+          <div class="s-played-names"><button data-go="album:${a.id}">${esc(a.title)}</button><span>${esc(a.artist)}</span></div>
+          <span class="s-played-why">${WHY[why]}</span></li>`; }).join('')}</ol>
+    </div></section>`;
+}
+function homeView() {
   return `<div class="s-page">
     <h1 class="s-page-title">Home</h1><p class="s-page-sub">41 songs, 2 hr 47 min of listening this week</p>
-    ${hero}
+    ${radioHtml()}
+    ${shelfHtml()}
+    ${playedHtml()}
     ${rowShelf('Made for you', MIXES.map(id => mixCard(PL[id])).join(''))}
     ${P.mine.has('song-of-the-day') ? sotdRow() : ''}
-    ${rowShelf('Recently added', RAW.slice().reverse().map(albumCard).join(''))}
+    ${rowShelf('New on the shelf', RAW.slice().reverse().map(albumCard).join(''))}
     ${rowShelf('Haven’t heard these in a while', [ALB.cc, ALB.sw, ALB.nh, ALB.fa].map(albumCard).join(''))}
   </div>`;
 }
@@ -1926,6 +2152,7 @@ function renderView(keepScroll = false) {
     v.name === 'plug' ? plugView(v.id) :
     STUBS[v.name] ? stubView(...STUBS[v.name]) : homeView();
   el.scrollTop = keepScroll ? top : 0;
+  wireDial();
   $('sHome').classList.toggle('on', v.name === 'home');
   $('sBack').disabled = !S.hist.length;
   $('sFwd').disabled = !S.fwd.length;

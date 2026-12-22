@@ -30,11 +30,22 @@ The site is live at `https://spinjitsudoom.github.io/my-portfolio/`. No build st
 
 | File | Stylesheet | Background |
 |------|-----------|------------|
-| `index.html` | `style.css` + `main.js` | `#0d1117` |
+| `index.html` | `assets/css/style.css` + `assets/js/main.js` | `#0d1117` |
 | `shelf.html`, `loft.html`, `droppix.html`, `matchbox.html`, `artisync.html` | inline `<style>` and `<script>` | `#0a0a0f` |
 | `plugins.html` | inline `<style>` and `<script>` (Shelf's plugin store) | `#0a0a0f` |
 
-All pages use the same blue-purple palette (`#5b8dee` → `#7c6ff7`) and the Inter font. The project pages are self-contained by design: they don't load `style.css`, `project.css` or `main.js`. `project.css` is unused and safe to delete. `main.js` (used only by `index.html`) fades in `.fade-in` elements, staggers `.stagger-children`, and sets `.nav-active`.
+`404.html` also uses `assets/css/style.css`. All pages use the same blue-purple palette (`#5b8dee` → `#7c6ff7`) and the Inter font. The project pages are self-contained by design: they don't load `style.css` or `main.js`. `main.js` (used only by `index.html`) fades in `.fade-in` elements, staggers `.stagger-children`, and sets `.nav-active`.
+
+### Where files go
+
+The pages (`*.html`) and `sitemap.xml` stay at the top: their names are the site's addresses, and other repos link to them (Shelf's README and plugin guide link to `shelf.html` and `plugins.html`, and the submission service only answers `plugins.html`). Everything else lives in `assets/`:
+
+- `assets/logos/`: each project's logo (`shelf.svg`, `loft.svg`, `droppix.svg`, `matchbox.svg`, `artisync.png`) and the home page's `favicon.svg`. Each page uses its logo as its favicon and hero image.
+- `assets/og/`: the link-preview images (see `tools/og/`).
+- `assets/css/`, `assets/js/`: the home page's stylesheet and script.
+- `assets/plugin-icons/`: the Shelf demo's store plugin icons. `assets/plugin-template/`: the plugin store's template download (see Plugin store).
+
+`loft-demo/` stays at the top too: the Loft page's iframe, the demo's service worker and `tools/loft-demo/` all use that path.
 
 ### The project pages share one layout
 
@@ -57,7 +68,7 @@ Emoji render as blank boxes in some browsers, such as Flatpak browsers without a
 
 ### Interactive demos
 
-- **Shelf:** a recreation of the real web app's dark theme (Archivo font, jewel-case covers). Every class is prefixed `s-` and scoped under `.sh-demo`, so it can't clash with page classes like `.btn` and `.hero`. The library (artists, albums, songs) is fictional, and covers are CSS gradients or inline SVG. Settings (Playback, Display, Plugins) and the plugin store page (`storeView`, `plugView`) copy Shelf 2.0's `web/js/plugins.js`. `PLUGS` holds the store's four real plugins, with their icons in `plugin-icons/`. Installing Song of the Day adds its Home row, and Midnight becomes a Display theme (the `.s-midnight` tokens, from its `theme.toml`).
+- **Shelf:** a recreation of the real web app's dark theme (Archivo font, jewel-case covers). Every class is prefixed `s-` and scoped under `.sh-demo`, so it can't clash with page classes like `.btn` and `.hero`. The library (artists, albums, songs) is fictional, and covers are CSS gradients or inline SVG. Settings (Playback, Display, Plugins) and the plugin store page (`storeView`, `plugView`) copy Shelf 2.0's `web/js/plugins.js`. `PLUGS` holds the store's four real plugins, with their icons in `assets/plugin-icons/`. Installing Song of the Day adds its Home row, and Midnight becomes a Display theme (the `.s-midnight` tokens, from its `theme.toml`). Home is Shelf 2.1.7's: a port of the app's Shelf Radio dial (`wireDial`, from `web/js/views.js`, with `STATIONS` standing in for the server's `browse.dial_stations`), On your shelf (`ON_SHELF`) and Because you played (`PLAYED`). Home is drawn again on every state change, so where the dial stands lives in `S.dial` and `renderView()` wires the dial again after each draw. A station plays a `radio:<key>` context, which carries on past its last song.
 - **Matchbox:** a recreation of the Electron/React app. `LIBRARY` (TV shows), `MOVIES` and the `state` object drive it, and posters come from TMDB image URLs.
 - **droppix:** a recreation of the PC's Qt control panel (`.dg`, with the app's own tokens on `.dg` only, light and dark) beside a desk with the PC's monitor and the tablet. Both screens show one desktop in desktop pixels (`.dp-vd`, scaled with `transform`): the monitor is 1920×1080 and the tablet (1280×800, or 800×1280 when turned) sits below it. Each desktop window has a copy on each screen, and Sketch draws on both copies' canvases. The tablet's own screens (`.dp-and` connect screen, menu, settings, keyboard) are the Android app's, in real pixels. Labels and log lines follow the real app's (`host/gui/`, `android/…/res/layout/`).
 - **Loft:** not a recreation. The demo is the real Loft web app in an `<iframe>` of `loft-demo/`: Loft's own `src/loft/web` files, copied unchanged, with `loft-demo/demo/mock.js` standing in for the server. The stand-in answers from a recording of a real Loft server on a made-up library (`loft-demo/demo/`), and `loft-demo/sw.js` serves the covers and page images. Don't edit the app's files by hand. When Loft's web app changes, record the demo again with `tools/loft-demo/` (its README has the steps).
@@ -69,15 +80,11 @@ Emoji render as blank boxes in some browsers, such as Flatpak browsers without a
 
 - The page reads the store's `index.json` (repo `Spinjitsudoom/shelf-plugins`) and talks to the submission service `https://shelf-plugin-store.etienneaxiakgalaxy.workers.dev`. The service's code is in the store repo's `worker/` and in Shelf's `store/worker/`.
 - The submission form's rules are kept in three places that must stay in step: Shelf's `src/shelf/plugins/manifest.py`, `store/worker/src/rules.js`, and the `RULES` block in `plugins.html`.
-- The starter template is pinned first in the plugin grid (`TEMPLATE` in `plugins.html`). It is the only plugin with a download button: store plugins install from the plugin store inside Shelf 2.0+ (Settings → Plugins → Open the plugin store), so every install is the reviewed code. Don't add download links to store plugins. Its files in `tools/plugin-template/my-plugin/` are a copy of Shelf's `plugins/template/my-plugin`. When that changes, copy it again and run `python3 tools/plugin-template/make.py`, which rebuilds `plugin-template/shelf-plugin-template.zip` and `plugin-template/icon.png`.
-- Page test: run `python3 -m http.server 8765` from the repo root, then `node tools/loft-demo/cdp.mjs tools/plugins-page/test.json`. With `?fixtures=1` the page loads `tools/plugins-page/fixtures/` instead of the live store, and only on localhost.
+- The starter template is pinned first in the plugin grid (`TEMPLATE` in `plugins.html`). It is the only plugin with a download button: store plugins install from the plugin store inside Shelf 2.0+ (Settings → Plugins → Open the plugin store), so every install is the reviewed code. Don't add download links to store plugins. Its files in `tools/plugin-template/my-plugin/` are a copy of Shelf's `plugins/template/my-plugin`. When that changes, copy it again and run `python3 tools/plugin-template/make.py`, which rebuilds `assets/plugin-template/shelf-plugin-template.zip` and `assets/plugin-template/icon.png`.
+- Page test: run `python3 -m http.server 8765` from the repo root, then `node tools/loft-demo/cdp.mjs tools/plugins-page/test.json`. In a steps file, a step's `wait` comes before its `js`, so to wait after a click, put the wait in a step of its own. With `?fixtures=1` the page loads `tools/plugins-page/fixtures/` instead of the live store, and only on localhost.
 
 ## `loft-demo/` and `tools/`
 
 `loft-demo/` is the Loft page's demo (see Interactive demos), about 13 MB with its recorded books, covers and page images. Its pages are marked `noindex`. `tools/loft-demo/` holds the scripts that build it. Neither is linked from the site's navigation.
 
-`tools/og/make.py` renders the link-preview images in `og/` (1200×630 JPEGs) with headless Chromium: `python3 tools/og/make.py droppix home`. A new project page needs its own entry there, and its logo on the home image.
-
-## `unused for now/` directory
-
-Contains old experimental versions of a music manager page. Safe to ignore or delete.
+`tools/og/make.py` renders the link-preview images in `assets/og/` (1200×630 JPEGs) with headless Chromium: `python3 tools/og/make.py droppix home`. A new project page needs its own entry there, and its logo on the home image.

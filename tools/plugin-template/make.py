@@ -2,8 +2,8 @@
 
     python3 tools/plugin-template/make.py
 
-Writes plugin-template/shelf-plugin-template.zip (unzips to a my-plugin/ folder) and
-plugin-template/icon.png (the card's image on plugins.html). The folder is a copy of Shelf's
+Writes assets/plugin-template/shelf-plugin-template.zip (unzips to a my-plugin/ folder) and
+assets/plugin-template/icon.png (the card's image on plugins.html). The folder is a copy of Shelf's
 plugins/template/my-plugin: when that changes, copy it here again and run this.
 The zip is the same bytes every run, so it only shows up in git when the template changed.
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "tools" / "plugin-template" / "my-plugin"
-OUT = ROOT / "plugin-template"
+OUT = ROOT / "assets" / "plugin-template"
 JUNK_DIRS = {"__pycache__", ".pytest_cache", ".git"}
 
 

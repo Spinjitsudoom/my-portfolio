@@ -1,7 +1,9 @@
-# Experimental/Legacy files
-unused for now/
-musicmanagerold.html
+# Python's compiled files (from the scripts in tools/)
+__pycache__/
 
 # System files
 .DS_Store
 Thumbs.db
+
+# …except the page test's junk plugin, which carries one on purpose
+!tools/plugins-page/fixtures/plugin-junk/__pycache__/

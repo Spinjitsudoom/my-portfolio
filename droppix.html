@@ -12,13 +12,13 @@
 <meta property="og:title" content="droppix — an Android tablet as a second screen for Linux">
 <meta property="og:description" content="droppix turns an Android tablet into a real second screen for a Linux PC: windows drag across to it, with touch, stylus, keyboard, rotation and sound, over USB or Wi-Fi. For KDE Plasma, GNOME, Sway, Hyprland, COSMIC and X11 desktops. A browser or a second Linux PC can be the screen too.">
 <meta property="og:url" content="https://spinjitsudoom.github.io/my-portfolio/droppix.html">
-<meta property="og:image" content="https://spinjitsudoom.github.io/my-portfolio/og/droppix.jpg">
+<meta property="og:image" content="https://spinjitsudoom.github.io/my-portfolio/assets/og/droppix.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="droppix: an Android tablet as a second screen for Linux">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "droppix", "description": "droppix turns an Android tablet into a real second screen for a Linux PC: windows drag across to it, with touch, stylus, keyboard, rotation and sound, over USB or Wi-Fi. For KDE Plasma, GNOME, Sway, Hyprland, COSMIC and X11 desktops. A browser or a second Linux PC can be the screen too.", "url": "https://spinjitsudoom.github.io/my-portfolio/droppix.html", "image": "https://spinjitsudoom.github.io/my-portfolio/og/droppix.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Android, Web browser", "softwareVersion": "0.4.0", "downloadUrl": "https://spinjitsudoom.github.io/my-portfolio/droppix.html#download", "license": "https://spdx.org/licenses/MIT.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne Axiak", "url": "https://spinjitsudoom.github.io/my-portfolio/", "sameAs": ["https://github.com/Spinjitsudoom"]}, "sameAs": ["https://github.com/Spinjitsudoom/droppix"]}</script>
-<link rel="icon" type="image/svg+xml" href="droppix-logo.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "droppix", "description": "droppix turns an Android tablet into a real second screen for a Linux PC: windows drag across to it, with touch, stylus, keyboard, rotation and sound, over USB or Wi-Fi. For KDE Plasma, GNOME, Sway, Hyprland, COSMIC and X11 desktops. A browser or a second Linux PC can be the screen too.", "url": "https://spinjitsudoom.github.io/my-portfolio/droppix.html", "image": "https://spinjitsudoom.github.io/my-portfolio/assets/og/droppix.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Android, Web browser", "softwareVersion": "0.4.0", "downloadUrl": "https://spinjitsudoom.github.io/my-portfolio/droppix.html#download", "license": "https://spdx.org/licenses/MIT.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Etienne Axiak", "url": "https://spinjitsudoom.github.io/my-portfolio/", "sameAs": ["https://github.com/Spinjitsudoom"]}, "sameAs": ["https://github.com/Spinjitsudoom/droppix"]}</script>
+<link rel="icon" type="image/svg+xml" href="assets/logos/droppix.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -455,7 +455,7 @@ footer a{color:var(--pg-fg2)}
   <div class="glow g1"></div>
   <div class="glow g2"></div>
   <div class="hero-content">
-    <img src="droppix-logo.svg" alt="droppix logo" class="hero-logo">
+    <img src="assets/logos/droppix.svg" alt="droppix logo" class="hero-logo">
     <div class="tag">Second screen for Linux</div>
     <h1><span class="grad">droppix</span></h1>
     <p>Turn an Android tablet into a real second screen for your Linux PC. Not a copy of your screen or a remote view: droppix adds a monitor to your desktop, so windows drag across to it, and your fingers and stylus work on it. Over USB or Wi-Fi, with sound.</p>
@@ -489,7 +489,7 @@ footer a{color:var(--pg-fg2)}
           <div class="dg-menu" id="dgViewMenu" hidden><button id="dgLogItem">Debug log <span>F12</span></button></div>
         </div>
         <div class="dg-head">
-          <img class="dg-logo" src="droppix-logo.svg" alt="">
+          <img class="dg-logo" src="assets/logos/droppix.svg" alt="">
           <span class="dg-name">Droppix</span>
           <button class="dg-btn" id="dgTheme">Theme</button>
         </div>
@@ -1093,7 +1093,7 @@ function dlCopy(btn) {
   const onTabletRegion = w => { const o = tabOrigin(), t = tabDims(), cx = w.x + w.w / 2, cy = w.y + w.h / 2; return cx >= o.x && cx < o.x + t.w && cy >= o.y && cy < o.y + t.h; };
 
   // The panel along the bottom of the PC's screen
-  vdPC.insertAdjacentHTML('beforeend', `<div class="dp-panel"><span class="ic">${ICO('d-grid')}</span><span class="ic on" data-task="notes">${ICO('d-note')}</span><span class="ic on" data-task="sketch">${ICO('p-pen')}</span><span class="ic on"><img src="droppix-logo.svg" alt=""></span><span class="dp-clock" id="dpClock"></span></div>`);
+  vdPC.insertAdjacentHTML('beforeend', `<div class="dp-panel"><span class="ic">${ICO('d-grid')}</span><span class="ic on" data-task="notes">${ICO('d-note')}</span><span class="ic on" data-task="sketch">${ICO('p-pen')}</span><span class="ic on"><img src="assets/logos/droppix.svg" alt=""></span><span class="dp-clock" id="dpClock"></span></div>`);
   const clock = () => { const d = new Date(); $('#dpClock').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   clock(); setInterval(clock, 20000);
 
